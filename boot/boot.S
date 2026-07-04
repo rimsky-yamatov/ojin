@@ -8,3 +8,7 @@
 .align 8
 mb2_header_start:
     .long MB2_MAGIC
+    .long MB2_ARCH_I386
+    .long mb2_header_end - mb2_header_start
+    .long -(MB2_MAGIC + MB2_ARCH_I386 + (mb2_header_end - mb2_header_start))
+
