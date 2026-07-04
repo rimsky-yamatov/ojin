@@ -1,0 +1,3 @@
+ENTRY(_start)
+
+KERNEL_VMA = 0x00100000;
