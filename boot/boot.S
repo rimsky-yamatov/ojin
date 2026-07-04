@@ -12,3 +12,7 @@ mb2_header_start:
     .long mb2_header_end - mb2_header_start
     .long -(MB2_MAGIC + MB2_ARCH_I386 + (mb2_header_end - mb2_header_start))
 
+    .align 8
+fb_tag_start:
+    .short 5
+    # TODO
