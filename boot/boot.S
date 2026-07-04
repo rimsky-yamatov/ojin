@@ -4,3 +4,7 @@
 .set FB_HEIGHT, 768
 .set FB_DEPTH, 32
 
+.section .multiboot, "a"
+.align 8
+mb2_header_start:
+    .long MB2_MAGIC
