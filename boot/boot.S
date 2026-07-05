@@ -18,3 +18,7 @@ fb_tag_start:
     .short 0
     .long fb_tag_end - fb_tag_start
     .long FB_WIDTH
+    .long FB_HEIGHT
+    .long FB_DEPTH
+fb_tag_end:
+
