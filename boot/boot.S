@@ -25,4 +25,3 @@ fb_tag_end:
     .align 8
 info_tag_start:
     .short 1
-    # TODO
