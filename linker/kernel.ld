@@ -14,3 +14,6 @@ SECTIONS
     . = KERNEL_VMA;
     _kernel_start = .;
 
+    .multiboot ALIGN(8) : { *(.multiboot) } :text
+    .text ALIGN(4K) : { *(.text*) } :text
+    .rodata ALIGN(4K) : { *(.rodata*) } :rodata
