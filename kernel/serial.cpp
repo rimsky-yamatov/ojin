@@ -1,3 +1,6 @@
 #include "ojin/serial.h"
 #include "liteclib.h"
 namespace {
+    constexpr u16 COM1 = 0x3F8;
+    bool tx_empty() { return inb(COM1 + 5) & 0x20; }
+}
