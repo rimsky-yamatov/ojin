@@ -25,3 +25,8 @@ fb_tag_end:
     .align 8
 info_tag_start:
     .short 1
+    .short 0
+    .long info_tag_end - info_tag_start
+    .long 6
+    .long 8
+info_tag_end:
