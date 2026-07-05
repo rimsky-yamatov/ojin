@@ -20,3 +20,7 @@ SECTIONS
     .data ALIGN(4K) : { *(.data*) } :data
     .bss ALIGN(4K) : {
         _bss_start = .;
+        *(COMMON)
+        *(.bss*)
+        _bss_end = .;
+    } :data
