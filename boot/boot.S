@@ -15,3 +15,6 @@ mb2_header_start:
     .align 8
 fb_tag_start:
     .short 5
+    .short 0
+    .long fb_tag_end - fb_tag_start
+    .long FB_WIDTH
