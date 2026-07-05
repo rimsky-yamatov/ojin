@@ -4,3 +4,7 @@ namespace {
     constexpr u16 COM1 = 0x3F8;
     bool tx_empty() { return inb(COM1 + 5) & 0x20; }
 }
+namespace serial {
+void init() {
+    outb(COM1 + 1, 0x00);
+    outb(COM1 + 3, 0x80);
