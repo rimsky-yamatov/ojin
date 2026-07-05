@@ -22,3 +22,7 @@ fb_tag_start:
     .long FB_DEPTH
 fb_tag_end:
 
+    .align 8
+info_tag_start:
+    .short 1
+    # TODO
