@@ -31,3 +31,8 @@ info_tag_start:
     .long 8
 info_tag_end:
 
+    .align 8
+    .short 0
+    .short 0
+    .long 8
+mb2_header_end:
