@@ -42,3 +42,4 @@ mb2_header_end:
 stack_bottom:
     .skip 65536
 stack_top:
+
