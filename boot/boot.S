@@ -49,3 +49,7 @@ stack_top:
 _start:
     cli
     mov $stack_top, %esp
+    mov %esp, %ebp
+    push %ebx
+    push %eax
+    # TODO
