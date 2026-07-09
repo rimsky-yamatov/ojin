@@ -14,3 +14,4 @@ void init() {
     outb(COM1 + 2, 0xC7);
     outb(COM1 + 4, 0x0B);
 }
+void putc(char c) {
