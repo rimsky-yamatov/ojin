@@ -24,3 +24,6 @@ SECTIONS
         *(.bss*)
         _bss_end = .;
     } :data
+
+    . = ALIGN(4K);
+    _kernel_end = .;
