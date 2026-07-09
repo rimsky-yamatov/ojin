@@ -15,3 +15,7 @@ void init() {
     outb(COM1 + 4, 0x0B);
 }
 void putc(char c) {
+    if (c == '\n') putc('\r');
+    while (!tx_empty()) {}
+    outb(COM1, (u8)c);
+}
