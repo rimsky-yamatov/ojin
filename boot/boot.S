@@ -52,4 +52,3 @@ _start:
     mov %esp, %ebp
     push %ebx
     push %eax
-    # TODO
