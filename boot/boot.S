@@ -52,3 +52,8 @@ _start:
     mov %esp, %ebp
     push %ebx
     push %eax
+    call kmain
+    cli
+.hang:
+    hlt
+    jmp .hang
