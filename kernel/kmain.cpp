@@ -1,3 +1,7 @@
 #include "ojin/types.h"
 #include "ojin/serial.h"
 #include "ojin/gdt.h"
+#include "ojin/idt.h"
+#include "ojin/pic.h"
+#include "ojin/pit.h"
+#include "ojin/multiboot.h"
