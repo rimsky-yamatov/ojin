@@ -1,3 +1,7 @@
 #pragma once
 #include "ojin/types.h"
 
+enum : u16 {
+    SEL_KERNEL_CODE = 0x08,
+    SEL_KERNEL_DATA = 0x10,
+    SEL_USER_CODE   = 0x18 | 3,
