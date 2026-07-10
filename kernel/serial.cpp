@@ -22,3 +22,10 @@ void putc(char c) {
 void puts(const char* s) { while (*s) putc(*s++); }
 void printf(const char* fmt, ...) {
     char buf[512];
+    __builtin_va_list args;
+    __builtin_va_start(args, fmt);
+    kvsnprintf(buf, sizeof(buf), fmt, args);
+    __builtin_va_end(args);
+    puts(buf);
+}
+    // TODO: finish this
