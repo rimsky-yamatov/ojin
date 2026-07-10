@@ -5,3 +5,6 @@ enum : u16 {
     SEL_KERNEL_CODE = 0x08,
     SEL_KERNEL_DATA = 0x10,
     SEL_USER_CODE   = 0x18 | 3,
+    SEL_USER_DATA   = 0x20 | 3,
+    SEL_TSS         = 0x28,
+};
