@@ -28,3 +28,4 @@ void printf(const char* fmt, ...) {
     __builtin_va_end(args);
     puts(buf);
 }
+}
