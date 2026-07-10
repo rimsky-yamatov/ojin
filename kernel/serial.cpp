@@ -19,3 +19,6 @@ void putc(char c) {
     while (!tx_empty()) {}
     outb(COM1, (u8)c);
 }
+void puts(const char* s) { while (*s) putc(*s++); }
+void printf(const char* fmt, ...) {
+    char buf[512];
