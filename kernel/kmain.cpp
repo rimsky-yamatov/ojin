@@ -5,3 +5,6 @@
 #include "ojin/pic.h"
 #include "ojin/pit.h"
 #include "ojin/multiboot.h"
+#include "ojin/pmm.h"
+#include "ojin/paging.h"
+#include "ojin/heap.h"
