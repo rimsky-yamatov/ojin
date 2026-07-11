@@ -8,3 +8,7 @@ enum : u16 {
     SEL_USER_DATA   = 0x20 | 3,
     SEL_TSS         = 0x28,
 };
+
+struct __attribute__((packed)) TSS {
+    u32 prev_task;
+    u32 esp0;
