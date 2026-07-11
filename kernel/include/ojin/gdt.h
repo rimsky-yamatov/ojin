@@ -16,3 +16,8 @@ struct __attribute__((packed)) TSS {
     u32 esp1, ss1, esp2, ss2;
     u32 cr3, eip, eflags;
     u32 eax, ecx, edx, ebx, esp, ebp, esi, edi;
+    u32 es, cs, ss, ds, fs, gs;
+    u32 ldt;
+    u16 trap;
+    u16 iomap_base;
+};
