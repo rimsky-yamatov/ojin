@@ -12,3 +12,7 @@ enum : u16 {
 struct __attribute__((packed)) TSS {
     u32 prev_task;
     u32 esp0;
+    u32 ss0;
+    u32 esp1, ss1, esp2, ss2;
+    u32 cr3, eip, eflags;
+    u32 eax, ecx, edx, ebx, esp, ebp, esi, edi;
