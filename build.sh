@@ -1,3 +1,7 @@
 #!/bin/bash
 set -e
 cd "$(dirname "$0")"
+CXX="g++"
+CC="gcc"
+CXXFLAGS="-m32 -ffreestanding -fno-pie -fno-exceptions -fno-rtti -fno-stack-protector -fno-threadsafe-statics -mgeneral-regs-only -std=c++17 -Wall -Wextra -Wno-unused-parameter -O2 -Ikernel/include -Ishared -Ifs -Iproc -Igfx"
+ASFLAGS="-m32"
