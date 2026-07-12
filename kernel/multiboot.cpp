@@ -8,3 +8,6 @@ struct __attribute__((packed)) MmapEntry { u64 base_addr; u64 length; u32 type; 
 MultibootData g_data;
 }
 
+namespace multiboot {
+const MultibootData& parse(u32 mb_info_addr) {
+    memset(&g_data, 0, sizeof(g_data));
