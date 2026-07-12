@@ -22,3 +22,7 @@ struct __attribute__((packed)) TSS {
     u16 iomap_base;
 };
 
+namespace gdt {
+    void init();
+    void set_kernel_stack(u32 esp0);
+}
