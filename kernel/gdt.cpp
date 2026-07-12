@@ -15,3 +15,7 @@ void set_entry(int i, u32 base, u32 limit, u8 access, u8 gran) {
     g_gdt[i].granularity = (gran & 0xF0) | ((limit >> 16) & 0x0F);
     g_gdt[i].access = access;
 }
+}
+
+extern "C" void gdt_flush(u32 gdtr_addr);
+extern "C" void tss_flush();
