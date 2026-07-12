@@ -12,3 +12,6 @@ void set_entry(int i, u32 base, u32 limit, u8 access, u8 gran) {
     g_gdt[i].base_mid = (base >> 16) & 0xFF;
     g_gdt[i].base_high = (base >> 24) & 0xFF;
     g_gdt[i].limit_low = limit & 0xFFFF;
+    g_gdt[i].granularity = (gran & 0xF0) | ((limit >> 16) & 0x0F);
+    g_gdt[i].access = access;
+}
