@@ -1,3 +1,7 @@
 #pragma once
 #include "ojin/types.h"
 
+struct MemRegion { u64 base; u64 length; bool usable; };
+struct FramebufferInfo { u64 addr; u32 pitch; u32 width; u32 height; u8 bpp; bool valid; };
+struct MultibootData {
+    static constexpr int MAX_REGIONS = 32;
