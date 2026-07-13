@@ -14,4 +14,3 @@
 #include "ojin/fs.h"
 #include "ojin/process.h"
 #include "ojin/initrd.h"
-    // TODO: finish this
