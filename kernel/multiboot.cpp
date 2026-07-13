@@ -45,3 +45,5 @@ const MultibootData& parse(u32 mb_info_addr) {
         g_data.fb.width, g_data.fb.height, g_data.fb.bpp, g_data.fb.pitch, (u32)g_data.fb.addr);
     return g_data;
 }
+const MultibootData& get() { return g_data; }
+}
