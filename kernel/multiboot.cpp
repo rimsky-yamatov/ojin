@@ -37,3 +37,6 @@ const MultibootData& parse(u32 mb_info_addr) {
             u8 fb_type = *(u8*)(p + 21);
             g_data.fb.valid = (fb_type == 1 && g_data.fb.bpp == 32);
         }
+        u32 advance = (tag->size + 7) & ~7u;
+        ptr += advance;
+    }
