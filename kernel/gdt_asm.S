@@ -8,3 +8,8 @@ gdt_flush:
     mov %ax, %ds
     mov %ax, %es
     mov %ax, %fs
+    mov %ax, %gs
+    mov %ax, %ss
+    ljmp $0x08, $.flush_cs
+.flush_cs:
+    ret
