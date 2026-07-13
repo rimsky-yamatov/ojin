@@ -22,3 +22,8 @@ void set_gate(int n, u32 base, u16 sel, u8 flags) {
 const char* exception_name(u32 n) {
     static const char* names[] = {
         "Divide-by-zero","Debug","NMI","Breakpoint","Overflow","Bound range exceeded",
+        "Invalid opcode","Device not available","Double fault","Coprocessor segment overrun",
+        "Invalid TSS","Segment not present","Stack-segment fault","General protection fault",
+        "Page fault","Reserved","x87 FP exception","Alignment check","Machine check",
+        "SIMD FP exception","Virtualization exception","Control protection exception"
+    };
