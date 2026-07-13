@@ -27,3 +27,7 @@ const MultibootData& parse(u32 mb_info_addr) {
                 r.base = me->base_addr; r.length = me->length; r.usable = (me->type == 1);
                 if (r.usable && r.base + r.length > g_data.highest_usable_addr) g_data.highest_usable_addr = r.base + r.length;
             }
+        } else if (tag->type == 8) {
+            u8* p = ptr + 8;
+            g_data.fb.addr = *(u64*)(p + 0);
+            g_data.fb.pitch = *(u32*)(p + 8);
