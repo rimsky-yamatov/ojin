@@ -19,3 +19,6 @@ void set_gate(int n, u32 base, u16 sel, u8 flags) {
     g_idt[n].always0 = 0;
     g_idt[n].flags = flags;
 }
+const char* exception_name(u32 n) {
+    static const char* names[] = {
+        "Divide-by-zero","Debug","NMI","Breakpoint","Overflow","Bound range exceeded",
