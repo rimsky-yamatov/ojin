@@ -11,3 +11,7 @@ struct MultibootData {
     u64 highest_usable_addr;
 };
 
+namespace multiboot {
+    const MultibootData& parse(u32 mb_info_addr);
+    const MultibootData& get();
+}
