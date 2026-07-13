@@ -11,3 +11,6 @@ MultibootData g_data;
 namespace multiboot {
 const MultibootData& parse(u32 mb_info_addr) {
     memset(&g_data, 0, sizeof(g_data));
+    u32 total_size = *(u32*)mb_info_addr;
+    u8* ptr = (u8*)(mb_info_addr + 8);
+    u8* end = (u8*)(mb_info_addr + total_size);
