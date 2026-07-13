@@ -8,3 +8,5 @@ struct __attribute__((packed)) Registers {
     u32 eip, cs, eflags, useresp, ss;
 };
 
+using isr_handler_t = void (*)(Registers*);
+
