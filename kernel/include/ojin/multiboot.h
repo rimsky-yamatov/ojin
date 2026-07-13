@@ -10,3 +10,4 @@ struct MultibootData {
     FramebufferInfo fb;
     u64 highest_usable_addr;
 };
+
