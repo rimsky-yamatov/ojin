@@ -8,3 +8,6 @@ namespace {
 struct __attribute__((packed)) IDTEntry { u16 base_low; u16 sel; u8 always0; u8 flags; u16 base_high; };
 struct __attribute__((packed)) IDTPtr { u16 limit; u32 base; };
 IDTEntry g_idt[256];
+IDTPtr g_idt_ptr;
+isr_handler_t g_irq_handlers[16] = {};
+schedule_hook_t g_schedule_hook = nullptr;
