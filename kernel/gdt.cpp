@@ -44,3 +44,5 @@ void init() {
     gdt_flush((u32)&g_gdt_ptr);
     tss_flush();
 }
+void set_kernel_stack(u32 esp0) { g_tss.esp0 = esp0; }
+}
