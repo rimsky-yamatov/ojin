@@ -8,3 +8,6 @@ ASFLAGS="-m32"
 mkdir -p build/obj
 OBJS=()
 compile_cpp() {
+    local src="$1"
+    local obj="build/obj/$(echo "$src" | tr '/' '_').o"
+    echo "  cxx: $src"
