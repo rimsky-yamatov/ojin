@@ -5,3 +5,7 @@
 isr\num:
     cli
     push $0
+    push $\num
+    jmp isr_common_stub
+.endm
+    # TODO
