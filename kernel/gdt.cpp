@@ -20,3 +20,8 @@ void set_entry(int i, u32 base, u32 limit, u8 access, u8 gran) {
 extern "C" void gdt_flush(u32 gdtr_addr);
 extern "C" void tss_flush();
 
+namespace gdt {
+void init() {
+    g_gdt_ptr.limit = sizeof(g_gdt) - 1;
+    g_gdt_ptr.base = (u32)&g_gdt;
+    set_entry(0, 0, 0, 0, 0);
