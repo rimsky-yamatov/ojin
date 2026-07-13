@@ -24,3 +24,6 @@ const MultibootData& parse(u32 mb_info_addr) {
             for (u8* e = entries_start; e + entry_size <= entries_end && g_data.region_count < MultibootData::MAX_REGIONS; e += entry_size) {
                 MmapEntry* me = (MmapEntry*)e;
                 MemRegion& r = g_data.regions[g_data.region_count++];
+                r.base = me->base_addr; r.length = me->length; r.usable = (me->type == 1);
+                if (r.usable && r.base + r.length > g_data.highest_usable_addr) g_data.highest_usable_addr = r.base + r.length;
+            }
