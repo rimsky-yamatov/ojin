@@ -20,4 +20,3 @@ void set_entry(int i, u32 base, u32 limit, u8 access, u8 gran) {
 extern "C" void gdt_flush(u32 gdtr_addr);
 extern "C" void tss_flush();
 
-    // TODO: finish this
