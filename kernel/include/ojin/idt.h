@@ -10,3 +10,7 @@ struct __attribute__((packed)) Registers {
 
 using isr_handler_t = void (*)(Registers*);
 
+namespace idt {
+    void init();
+    void set_irq_handler(int irq, isr_handler_t handler);
+}
