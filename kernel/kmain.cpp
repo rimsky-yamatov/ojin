@@ -14,3 +14,7 @@
 #include "ojin/fs.h"
 #include "ojin/process.h"
 #include "ojin/initrd.h"
+#include "ojin/net.h"
+#include "ojin/smp.h"
+#include "ojin/uhci.h"
+#include "framebuffer.h"
