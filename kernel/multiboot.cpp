@@ -31,3 +31,6 @@ const MultibootData& parse(u32 mb_info_addr) {
             u8* p = ptr + 8;
             g_data.fb.addr = *(u64*)(p + 0);
             g_data.fb.pitch = *(u32*)(p + 8);
+            g_data.fb.width = *(u32*)(p + 12);
+            g_data.fb.height = *(u32*)(p + 16);
+            g_data.fb.bpp = *(u8*)(p + 20);
