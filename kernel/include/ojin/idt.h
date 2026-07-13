@@ -14,3 +14,6 @@ namespace idt {
     void init();
     void set_irq_handler(int irq, isr_handler_t handler);
 }
+
+using schedule_hook_t = u32 (*)(u32 current_esp);
+void idt_set_schedule_hook(schedule_hook_t hook);
