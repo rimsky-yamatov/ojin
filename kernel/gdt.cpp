@@ -30,3 +30,9 @@ void init() {
     set_entry(3, 0, 0xFFFFFFFF, 0xFA, 0xC0);
     set_entry(4, 0, 0xFFFFFFFF, 0xF2, 0xC0);
 
+    memset(&g_tss, 0, sizeof(g_tss));
+    g_tss.ss0 = SEL_KERNEL_DATA;
+    g_tss.esp0 = 0;
+    g_tss.iomap_base = sizeof(TSS);
+    g_tss.cs = SEL_KERNEL_CODE;
+    g_tss.ss = g_tss.ds = g_tss.es = g_tss.fs = g_tss.gs = SEL_KERNEL_DATA;
