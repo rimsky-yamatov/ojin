@@ -11,3 +11,7 @@
 #include "ojin/keyboard.h"
 #include "ojin/mouse.h"
 #include "ojin/ata.h"
+#include "ojin/fs.h"
+#include "ojin/process.h"
+#include "ojin/initrd.h"
+    // TODO: finish this
