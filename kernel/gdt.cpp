@@ -40,3 +40,7 @@ void init() {
     u32 tss_base = (u32)&g_tss;
     u32 tss_limit = tss_base + sizeof(TSS);
     set_entry(5, tss_base, tss_limit, 0xE9, 0x00);
+
+    gdt_flush((u32)&g_gdt_ptr);
+    tss_flush();
+}
