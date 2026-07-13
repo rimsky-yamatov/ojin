@@ -17,3 +17,7 @@ isr\num:
     jmp isr_common_stub
 .endm
 
+ISR_NOERR 0
+ISR_NOERR 1
+ISR_NOERR 2
+ISR_NOERR 3
