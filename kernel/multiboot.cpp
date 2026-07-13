@@ -40,3 +40,8 @@ const MultibootData& parse(u32 mb_info_addr) {
         u32 advance = (tag->size + 7) & ~7u;
         ptr += advance;
     }
+    serial::printf("[ojin] multiboot: %d usable regions, highest=%x, fb=%d (%dx%d@%d pitch=%d addr=%x)\n",
+        g_data.region_count, (u32)g_data.highest_usable_addr, g_data.fb.valid,
+        g_data.fb.width, g_data.fb.height, g_data.fb.bpp, g_data.fb.pitch, (u32)g_data.fb.addr);
+    return g_data;
+}
