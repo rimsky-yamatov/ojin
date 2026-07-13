@@ -21,3 +21,6 @@ const MultibootData& parse(u32 mb_info_addr) {
             u32 entry_size = *(u32*)(ptr + 8);
             u8* entries_start = ptr + 16;
             u8* entries_end = ptr + tag->size;
+            for (u8* e = entries_start; e + entry_size <= entries_end && g_data.region_count < MultibootData::MAX_REGIONS; e += entry_size) {
+                MmapEntry* me = (MmapEntry*)e;
+                MemRegion& r = g_data.regions[g_data.region_count++];
