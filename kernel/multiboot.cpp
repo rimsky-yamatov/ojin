@@ -18,3 +18,6 @@ const MultibootData& parse(u32 mb_info_addr) {
         TagHeader* tag = (TagHeader*)ptr;
         if (tag->type == 0) break;
         if (tag->type == 6) {
+            u32 entry_size = *(u32*)(ptr + 8);
+            u8* entries_start = ptr + 16;
+            u8* entries_end = ptr + tag->size;
