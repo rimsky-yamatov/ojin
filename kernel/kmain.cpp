@@ -8,3 +8,6 @@
 #include "ojin/pmm.h"
 #include "ojin/paging.h"
 #include "ojin/heap.h"
+#include "ojin/keyboard.h"
+#include "ojin/mouse.h"
+#include "ojin/ata.h"
