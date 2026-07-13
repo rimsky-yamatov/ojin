@@ -15,3 +15,7 @@ schedule_hook_t g_schedule_hook = nullptr;
 void set_gate(int n, u32 base, u16 sel, u8 flags) {
     g_idt[n].base_low = base & 0xFFFF;
     g_idt[n].base_high = (base >> 16) & 0xFFFF;
+    g_idt[n].sel = sel;
+    g_idt[n].always0 = 0;
+    g_idt[n].flags = flags;
+}
