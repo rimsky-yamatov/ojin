@@ -8,3 +8,4 @@ isr\num:
     push $\num
     jmp isr_common_stub
 .endm
+
