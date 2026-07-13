@@ -36,3 +36,7 @@ void init() {
     g_tss.iomap_base = sizeof(TSS);
     g_tss.cs = SEL_KERNEL_CODE;
     g_tss.ss = g_tss.ds = g_tss.es = g_tss.fs = g_tss.gs = SEL_KERNEL_DATA;
+
+    u32 tss_base = (u32)&g_tss;
+    u32 tss_limit = tss_base + sizeof(TSS);
+    set_entry(5, tss_base, tss_limit, 0xE9, 0x00);
