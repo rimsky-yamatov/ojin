@@ -9,3 +9,10 @@ isr\num:
     jmp isr_common_stub
 .endm
 
+.macro ISR_ERR num
+.global isr\num
+isr\num:
+    cli
+    push $\num
+    jmp isr_common_stub
+.endm
