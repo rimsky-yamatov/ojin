@@ -11,3 +11,7 @@ IDTEntry g_idt[256];
 IDTPtr g_idt_ptr;
 isr_handler_t g_irq_handlers[16] = {};
 schedule_hook_t g_schedule_hook = nullptr;
+
+void set_gate(int n, u32 base, u16 sel, u8 flags) {
+    g_idt[n].base_low = base & 0xFFFF;
+    g_idt[n].base_high = (base >> 16) & 0xFFFF;
