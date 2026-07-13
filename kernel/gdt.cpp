@@ -25,3 +25,7 @@ void init() {
     g_gdt_ptr.limit = sizeof(g_gdt) - 1;
     g_gdt_ptr.base = (u32)&g_gdt;
     set_entry(0, 0, 0, 0, 0);
+    set_entry(1, 0, 0xFFFFFFFF, 0x9A, 0xC0);
+    set_entry(2, 0, 0xFFFFFFFF, 0x92, 0xC0);
+    set_entry(3, 0, 0xFFFFFFFF, 0xFA, 0xC0);
+    set_entry(4, 0, 0xFFFFFFFF, 0xF2, 0xC0);
