@@ -11,3 +11,6 @@ compile_cpp() {
     local src="$1"
     local obj="build/obj/$(echo "$src" | tr '/' '_').o"
     echo "  cxx: $src"
+    $CXX $CXXFLAGS -c "$src" -o "$obj"
+    OBJS+=("$obj")
+}
