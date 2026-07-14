@@ -27,3 +27,6 @@ const char* exception_name(u32 n) {
         "Page fault","Reserved","x87 FP exception","Alignment check","Machine check",
         "SIMD FP exception","Virtualization exception","Control protection exception"
     };
+    if (n < sizeof(names)/sizeof(names[0])) return names[n];
+    return "Unknown exception";
+}
