@@ -55,3 +55,6 @@ ISR_NOERR 31
 irq\irqnum:
     cli
     push $0
+    push $\vecnum
+    jmp irq_common_stub
+.endm
