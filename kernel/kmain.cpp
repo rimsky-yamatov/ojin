@@ -18,3 +18,6 @@
 #include "ojin/smp.h"
 #include "ojin/uhci.h"
 #include "framebuffer.h"
+#include "splash.h"
+#include "wm.h"
+#include "liteclib.h"
