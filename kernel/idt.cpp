@@ -30,3 +30,5 @@ const char* exception_name(u32 n) {
     if (n < sizeof(names)/sizeof(names[0])) return names[n];
     return "Unknown exception";
 }
+}
+
