@@ -50,3 +50,8 @@ ISR_NOERR 29
 ISR_ERR   30
 ISR_NOERR 31
 
+.macro IRQ irqnum, vecnum
+.global irq\irqnum
+irq\irqnum:
+    cli
+    push $0
