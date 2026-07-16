@@ -14,3 +14,7 @@ void init() {
     outb(PIC1_DATA, 4); io_wait();
     outb(PIC2_DATA, 2); io_wait();
     outb(PIC1_DATA, 0x01); io_wait();
+    outb(PIC2_DATA, 0x01); io_wait();
+    outb(PIC1_DATA, mask1);
+    outb(PIC2_DATA, mask2);
+}
