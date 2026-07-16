@@ -11,3 +11,6 @@ void init() {
     outb(PIC2_CMD, 0x11); io_wait();
     outb(PIC1_DATA, 32); io_wait();
     outb(PIC2_DATA, 40); io_wait();
+    outb(PIC1_DATA, 4); io_wait();
+    outb(PIC2_DATA, 2); io_wait();
+    outb(PIC1_DATA, 0x01); io_wait();
