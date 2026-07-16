@@ -14,3 +14,7 @@ compile_cpp() {
     $CXX $CXXFLAGS -c "$src" -o "$obj"
     OBJS+=("$obj")
 }
+compile_asm() {
+    local src="$1"
+    local obj="build/obj/$(echo "$src" | tr '/' '_').o"
+    echo "  asm: $src"
