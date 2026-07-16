@@ -59,3 +59,8 @@ irq\irqnum:
     jmp irq_common_stub
 .endm
 
+IRQ 0, 32
+IRQ 1, 33
+IRQ 2, 34
+IRQ 3, 35
+IRQ 4, 36
