@@ -8,3 +8,6 @@ void init() {
     u8 mask1 = inb(PIC1_DATA);
     u8 mask2 = inb(PIC2_DATA);
     outb(PIC1_CMD, 0x11); io_wait();
+    outb(PIC2_CMD, 0x11); io_wait();
+    outb(PIC1_DATA, 32); io_wait();
+    outb(PIC2_DATA, 40); io_wait();
