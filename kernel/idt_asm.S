@@ -68,3 +68,7 @@ IRQ 5, 37
 IRQ 6, 38
 IRQ 7, 39
 IRQ 8, 40
+IRQ 9, 41
+IRQ 10, 42
+IRQ 11, 43
+    # TODO
