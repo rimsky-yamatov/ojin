@@ -43,3 +43,9 @@ void irq8();void irq9();void irq10();void irq11();void irq12();void irq13();void
 u32 syscall_dispatch(Registers* regs);
 }
 
+namespace idt {
+void init() {
+    g_idt_ptr.limit = sizeof(g_idt) - 1;
+    g_idt_ptr.base = (u32)&g_idt;
+    memset(&g_idt, 0, sizeof(g_idt));
+    void (*isr_table[32])() = { isr0,isr1,isr2,isr3,isr4,isr5,isr6,isr7,isr8,isr9,isr10,isr11,isr12,isr13,isr14,isr15,
