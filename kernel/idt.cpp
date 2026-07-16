@@ -38,3 +38,7 @@ void isr10();void isr11();void isr12();void isr13();void isr14();void isr15();vo
 void isr20();void isr21();void isr22();void isr23();void isr24();void isr25();void isr26();void isr27();void isr28();void isr29();
 void isr30();void isr31();
 void isr128();
+void irq0();void irq1();void irq2();void irq3();void irq4();void irq5();void irq6();void irq7();
+void irq8();void irq9();void irq10();void irq11();void irq12();void irq13();void irq14();void irq15();
+u32 syscall_dispatch(Registers* regs);
+}
