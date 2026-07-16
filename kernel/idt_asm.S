@@ -58,3 +58,4 @@ irq\irqnum:
     push $\vecnum
     jmp irq_common_stub
 .endm
+
