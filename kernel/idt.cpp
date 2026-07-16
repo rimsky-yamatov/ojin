@@ -52,3 +52,8 @@ void init() {
                                  isr16,isr17,isr18,isr19,isr20,isr21,isr22,isr23,isr24,isr25,isr26,isr27,isr28,isr29,isr30,isr31 };
     for (int i = 0; i < 32; i++) set_gate(i, (u32)isr_table[i], SEL_KERNEL_CODE, 0x8E);
     void (*irq_table[16])() = { irq0,irq1,irq2,irq3,irq4,irq5,irq6,irq7,irq8,irq9,irq10,irq11,irq12,irq13,irq14,irq15 };
+    for (int i = 0; i < 16; i++) set_gate(32 + i, (u32)irq_table[i], SEL_KERNEL_CODE, 0x8E);
+    set_gate(128, (u32)isr128, SEL_KERNEL_CODE, 0xEE);
+    asm volatile("lidt (%0)" : : "r"(&g_idt_ptr));
+}
+    // TODO: finish this
