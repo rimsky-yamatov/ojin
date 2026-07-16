@@ -4,3 +4,7 @@ namespace {
     constexpr u16 PIC2_CMD = 0xA0, PIC2_DATA = 0xA1;
 }
 namespace pic {
+void init() {
+    u8 mask1 = inb(PIC1_DATA);
+    u8 mask2 = inb(PIC2_DATA);
+    outb(PIC1_CMD, 0x11); io_wait();
