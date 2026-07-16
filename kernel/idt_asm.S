@@ -82,3 +82,6 @@ isr128:
     push $0
     push $128
     jmp isr_common_stub
+
+.extern isr_handler_dispatch
+.extern irq_handler_dispatch
