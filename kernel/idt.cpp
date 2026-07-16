@@ -56,4 +56,3 @@ void init() {
     set_gate(128, (u32)isr128, SEL_KERNEL_CODE, 0xEE);
     asm volatile("lidt (%0)" : : "r"(&g_idt_ptr));
 }
-    // TODO: finish this
