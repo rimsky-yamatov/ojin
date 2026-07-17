@@ -94,3 +94,7 @@ isr_common_stub:
     mov %ax, %ds
     mov %ax, %es
     mov %ax, %fs
+    mov %ax, %gs
+    push %esp
+    call isr_handler_dispatch
+    add $4, %esp
