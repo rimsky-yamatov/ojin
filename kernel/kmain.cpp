@@ -21,3 +21,6 @@
 #include "splash.h"
 #include "wm.h"
 #include "liteclib.h"
+
+extern "C" u8 _binary_initrd_bin_start[];
+extern "C" u8 _binary_initrd_bin_end[];
