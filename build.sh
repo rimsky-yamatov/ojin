@@ -18,3 +18,6 @@ compile_asm() {
     local src="$1"
     local obj="build/obj/$(echo "$src" | tr '/' '_').o"
     echo "  asm: $src"
+    $CC $ASFLAGS -c "$src" -o "$obj"
+    OBJS+=("$obj")
+}
