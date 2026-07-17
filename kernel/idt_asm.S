@@ -108,3 +108,6 @@ isr_common_stub:
     add $8, %esp
     iret
 
+irq_common_stub:
+    pusha
+    mov %ds, %ax
