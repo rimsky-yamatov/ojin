@@ -21,3 +21,6 @@ compile_asm() {
     $CC $ASFLAGS -c "$src" -o "$obj"
     OBJS+=("$obj")
 }
+echo "== assembling =="
+for f in boot/*.S kernel/*.S drivers/*.S gfx/*.S fs/*.S proc/*.S; do
+    [ -e "$f" ] || continue
