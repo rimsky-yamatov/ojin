@@ -65,3 +65,7 @@ extern "C" u32 isr_handler_dispatch(Registers* regs) {
     if (regs->int_no == 128) return syscall_dispatch(regs);
     if (regs->int_no < 32) {
         serial::printf("\n[ojin] !!! PANIC: CPU exception %d (%s)\n", regs->int_no, exception_name(regs->int_no));
+        serial::printf("[ojin]   err=%x eip=%x cs=%x eflags=%x\n", regs->err_code, regs->eip, regs->cs, regs->eflags);
+        serial::printf("[ojin]   eax=%x ebx=%x ecx=%x edx=%x\n", regs->eax, regs->ebx, regs->ecx, regs->edx);
+        serial::printf("[ojin]   esi=%x edi=%x ebp=%x\n", regs->esi, regs->edi, regs->ebp);
+        if (regs->int_no == 14) {
