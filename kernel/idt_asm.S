@@ -111,3 +111,6 @@ isr_common_stub:
 irq_common_stub:
     pusha
     mov %ds, %ax
+    push %eax
+    mov $0x10, %ax
+    mov %ax, %ds
