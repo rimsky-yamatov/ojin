@@ -23,3 +23,7 @@ void send_eoi(u8 irq) {
     outb(PIC1_CMD, 0x20);
 }
 void set_mask(u8 irq) {
+    u16 port = irq < 8 ? PIC1_DATA : PIC2_DATA;
+    u8 line = irq < 8 ? irq : irq - 8;
+    outb(port, inb(port) | (1 << line));
+}
