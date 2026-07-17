@@ -86,3 +86,8 @@ isr128:
 .extern isr_handler_dispatch
 .extern irq_handler_dispatch
 
+isr_common_stub:
+    pusha
+    mov %ds, %ax
+    push %eax
+    mov $0x10, %ax
