@@ -4,3 +4,8 @@
 Run the prebuilt ISO in QEMU (or import into VirtualBox/VMware as a CD):
 
     qemu-system-i386 -cdrom ojin.iso -m 128M -vga std
+
+Click "Applications" (bottom-left) to launch apps, or use the Terminal
+(commands: help, ls, cd, pwd, cat, write, mkdir, rm, run, cc, edit, ...).
+A sample program is at Documents/hello.c — try:
+
