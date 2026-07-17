@@ -98,3 +98,6 @@ isr_common_stub:
     push %esp
     call isr_handler_dispatch
     add $4, %esp
+    mov %eax, %esp
+    pop %eax
+    mov %ax, %ds
