@@ -101,3 +101,6 @@ isr_common_stub:
     mov %eax, %esp
     pop %eax
     mov %ax, %ds
+    mov %ax, %es
+    mov %ax, %fs
+    mov %ax, %gs
