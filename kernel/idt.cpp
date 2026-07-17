@@ -69,3 +69,6 @@ extern "C" u32 isr_handler_dispatch(Registers* regs) {
         serial::printf("[ojin]   eax=%x ebx=%x ecx=%x edx=%x\n", regs->eax, regs->ebx, regs->ecx, regs->edx);
         serial::printf("[ojin]   esi=%x edi=%x ebp=%x\n", regs->esi, regs->edi, regs->ebp);
         if (regs->int_no == 14) {
+            u32 cr2; asm volatile("mov %%cr2, %0" : "=r"(cr2));
+            serial::printf("[ojin]   page fault addr (cr2)=%x [%s%s%s]\n", cr2,
+                (regs->err_code & 1) ? "present " : "not-present ",
