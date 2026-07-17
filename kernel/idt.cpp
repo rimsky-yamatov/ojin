@@ -75,3 +75,7 @@ extern "C" u32 isr_handler_dispatch(Registers* regs) {
                 (regs->err_code & 2) ? "write " : "read ",
                 (regs->err_code & 4) ? "user" : "supervisor");
         }
+        serial::printf("[ojin] KERNEL_PANIC_HALT\n");
+        asm volatile("cli");
+        for (;;) asm volatile("hlt");
+    }
