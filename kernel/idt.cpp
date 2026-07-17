@@ -61,3 +61,7 @@ void set_irq_handler(int irq, isr_handler_t handler) { if (irq >= 0 && irq < 16)
 
 void idt_set_schedule_hook(schedule_hook_t hook) { g_schedule_hook = hook; }
 
+extern "C" u32 isr_handler_dispatch(Registers* regs) {
+    if (regs->int_no == 128) return syscall_dispatch(regs);
+    if (regs->int_no < 32) {
+        serial::printf("\n[ojin] !!! PANIC: CPU exception %d (%s)\n", regs->int_no, exception_name(regs->int_no));
