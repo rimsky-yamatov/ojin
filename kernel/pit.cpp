@@ -4,3 +4,7 @@ namespace {
     constexpr u16 PIT_CH0 = 0x40, PIT_CMD = 0x43;
     constexpr u32 PIT_BASE_FREQ = 1193182;
     volatile u64 g_ticks = 0;
+    u32 g_freq = 0;
+    pit::tick_callback_t g_callback = nullptr;
+    void on_tick(Registers*) { g_ticks++; if (g_callback) g_callback(); }
+}
