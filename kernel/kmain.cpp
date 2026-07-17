@@ -24,3 +24,7 @@
 
 extern "C" u8 _binary_initrd_bin_start[];
 extern "C" u8 _binary_initrd_bin_end[];
+
+namespace {
+bool test_pmm() {
+    u32 f1 = pmm::alloc_frame(), f2 = pmm::alloc_frame();
