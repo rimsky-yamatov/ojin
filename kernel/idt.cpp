@@ -59,3 +59,5 @@ void init() {
 void set_irq_handler(int irq, isr_handler_t handler) { if (irq >= 0 && irq < 16) g_irq_handlers[irq] = handler; }
 }
 
+void idt_set_schedule_hook(schedule_hook_t hook) { g_schedule_hook = hook; }
+
