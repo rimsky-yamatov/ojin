@@ -104,3 +104,7 @@ isr_common_stub:
     mov %ax, %es
     mov %ax, %fs
     mov %ax, %gs
+    popa
+    add $8, %esp
+    iret
+
