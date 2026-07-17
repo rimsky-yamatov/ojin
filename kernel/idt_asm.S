@@ -91,3 +91,6 @@ isr_common_stub:
     mov %ds, %ax
     push %eax
     mov $0x10, %ax
+    mov %ax, %ds
+    mov %ax, %es
+    mov %ax, %fs
