@@ -56,3 +56,6 @@ void init() {
     set_gate(128, (u32)isr128, SEL_KERNEL_CODE, 0xEE);
     asm volatile("lidt (%0)" : : "r"(&g_idt_ptr));
 }
+void set_irq_handler(int irq, isr_handler_t handler) { if (irq >= 0 && irq < 16) g_irq_handlers[irq] = handler; }
+}
+
