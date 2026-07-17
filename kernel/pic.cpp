@@ -32,3 +32,4 @@ void clear_mask(u8 irq) {
     u8 line = irq < 8 ? irq : irq - 8;
     outb(port, inb(port) & ~(1 << line));
 }
+}
