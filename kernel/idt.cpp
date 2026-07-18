@@ -79,3 +79,6 @@ extern "C" u32 isr_handler_dispatch(Registers* regs) {
         asm volatile("cli");
         for (;;) asm volatile("hlt");
     }
+    return (u32)regs;
+}
+
