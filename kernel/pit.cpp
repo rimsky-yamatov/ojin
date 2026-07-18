@@ -10,3 +10,8 @@ namespace {
 }
 namespace pit {
 void init(u32 frequency_hz) {
+    g_freq = frequency_hz;
+    u32 divisor = PIT_BASE_FREQ / frequency_hz;
+    if (divisor > 0xFFFF) divisor = 0xFFFF;
+    if (divisor == 0) divisor = 1;
+    // FIXME
