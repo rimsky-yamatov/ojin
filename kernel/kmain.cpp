@@ -28,3 +28,6 @@ extern "C" u8 _binary_initrd_bin_end[];
 namespace {
 bool test_pmm() {
     u32 f1 = pmm::alloc_frame(), f2 = pmm::alloc_frame();
+    if (!f1 || !f2 || f1 == f2) return false;
+    *(volatile u32*)f1 = 0x11111111; *(volatile u32*)f2 = 0x22222222;
+    bool ok = (*(volatile u32*)f1 == 0x11111111) && (*(volatile u32*)f2 == 0x22222222);
