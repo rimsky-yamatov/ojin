@@ -86,3 +86,6 @@ extern "C" u32 irq_handler_dispatch(Registers* regs) {
     u32 irq = regs->int_no - 32;
     if (irq < 16 && g_irq_handlers[irq]) g_irq_handlers[irq](regs);
     pic::send_eoi((u8)irq);
+    if (irq == 0 && g_schedule_hook) return g_schedule_hook((u32)regs);
+    return (u32)regs;
+}
