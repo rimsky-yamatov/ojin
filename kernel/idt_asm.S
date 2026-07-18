@@ -118,3 +118,6 @@ irq_common_stub:
     mov %ax, %fs
     mov %ax, %gs
     push %esp
+    call irq_handler_dispatch
+    add $4, %esp
+    mov %eax, %esp
