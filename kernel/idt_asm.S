@@ -121,3 +121,6 @@ irq_common_stub:
     call irq_handler_dispatch
     add $4, %esp
     mov %eax, %esp
+    pop %eax
+    mov %ax, %ds
+    mov %ax, %es
