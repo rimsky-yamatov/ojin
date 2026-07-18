@@ -8,3 +8,5 @@ namespace {
     pit::tick_callback_t g_callback = nullptr;
     void on_tick(Registers*) { g_ticks++; if (g_callback) g_callback(); }
 }
+namespace pit {
+void init(u32 frequency_hz) {
