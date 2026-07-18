@@ -24,3 +24,7 @@ compile_asm() {
 echo "== assembling =="
 for f in boot/*.S kernel/*.S drivers/*.S gfx/*.S fs/*.S proc/*.S; do
     [ -e "$f" ] || continue
+    [ "$f" = "boot/ap_trampoline.S" ] && continue
+    compile_asm "$f"
+done
+echo "== compiling kernel C++ =="
