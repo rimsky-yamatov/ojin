@@ -28,3 +28,6 @@ void init(const MultibootData& mb) {
     u64 highest = mb.highest_usable_addr;
     u64 frames64 = highest / FRAME_SIZE;
     g_total_frames = (frames64 > MAX_FRAMES) ? MAX_FRAMES : (u32)frames64;
+    memset(g_bitmap, 0xFF, sizeof(g_bitmap));
+    g_free_frames = 0;
+    for (int i = 0; i < mb.region_count; i++) {
