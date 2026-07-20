@@ -31,3 +31,6 @@ void init(const MultibootData& mb) {
     memset(g_bitmap, 0xFF, sizeof(g_bitmap));
     g_free_frames = 0;
     for (int i = 0; i < mb.region_count; i++) {
+        const MemRegion& r = mb.regions[i];
+        if (!r.usable) continue;
+        u64 start = (r.base + FRAME_SIZE - 1) & ~(u64)(FRAME_SIZE - 1);
