@@ -39,3 +39,4 @@ void init(const MultibootData& mb) {
             u32 idx = (u32)(addr / FRAME_SIZE);
             if (idx < g_total_frames) mark_free(idx);
         }
+    }
