@@ -69,3 +69,5 @@ u32 alloc_frames_contiguous(u32 count) {
         for (u32 i = 0; i < count; i++) if (is_used(start + i)) { all_free = false; break; }
         if (all_free) { for (u32 i = 0; i < count; i++) mark_used(start + i); return start * FRAME_SIZE; }
     }
+    return 0;
+}
