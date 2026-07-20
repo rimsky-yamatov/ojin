@@ -20,3 +20,6 @@ void init(u32 frequency_hz) {
     idt::set_irq_handler(0, on_tick);
 }
 u64 ticks() { return g_ticks; }
+u32 frequency() { return g_freq; }
+void set_tick_callback(tick_callback_t cb) { g_callback = cb; }
+}
