@@ -61,3 +61,6 @@ u32 alloc_frame() {
     }
     return 0;
 }
+void free_frame(u32 phys_addr) { mark_free(phys_addr / FRAME_SIZE); }
+u32 alloc_frames_contiguous(u32 count) {
+    if (count == 0) return 0;
