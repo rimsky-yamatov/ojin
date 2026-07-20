@@ -14,3 +14,7 @@ namespace {
         return f;
     }
     bool do_map(u32 pgdir_phys, u32 virt, u32 phys, u32 flags) {
+        u32* pd = pd_ptr(pgdir_phys);
+        u32 pdi = virt >> 22;
+        u32 pti = (virt >> 12) & 0x3FF;
+        if (!(pd[pdi] & paging::PTE_PRESENT)) {
