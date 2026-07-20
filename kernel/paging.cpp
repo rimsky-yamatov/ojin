@@ -28,3 +28,5 @@ namespace {
         pt[pti] = (phys & ~0xFFFu) | flags | paging::PTE_PRESENT;
         return true;
     }
+}
+
