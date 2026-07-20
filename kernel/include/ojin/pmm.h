@@ -8,3 +8,6 @@ namespace pmm {
     u32  alloc_frame();
     void free_frame(u32 phys_addr);
     u32  alloc_frames_contiguous(u32 count);
+    u32  free_frame_count();
+    u32  total_frame_count();
+}
