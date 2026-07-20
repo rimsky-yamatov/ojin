@@ -49,3 +49,5 @@ void init(const MultibootData& mb) {
         serial::printf("[ojin] PANIC: kernel image (end=%x) grew into the heap arena\n", kend);
         asm volatile("cli"); for (;;) asm volatile("hlt");
     }
+    for (u32 addr = memlayout::KERNEL_HEAP_START; addr < memlayout::KERNEL_HEAP_END; addr += FRAME_SIZE) mark_used(addr / FRAME_SIZE);
+
