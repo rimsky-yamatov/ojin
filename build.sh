@@ -34,3 +34,7 @@ for f in kernel/*.cpp drivers/*.cpp gfx/*.cpp fs/*.cpp proc/*.cpp net/*.cpp shar
 done
 echo "== linking kernel.elf =="
 if [ ! -f build/initrd_embed.o ]; then
+    printf '\x00' > build/initrd.bin
+    (cd build && objcopy -I binary -O elf32-i386 -B i386 initrd.bin initrd_embed.o)
+fi
+$CXX -m32 -ffreestanding -nostdlib -static -T linker/kernel.ld -o build/kernel.elf \
