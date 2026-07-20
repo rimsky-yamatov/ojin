@@ -28,4 +28,3 @@ void init(const MultibootData& mb) {
     u64 highest = mb.highest_usable_addr;
     u64 frames64 = highest / FRAME_SIZE;
     g_total_frames = (frames64 > MAX_FRAMES) ? MAX_FRAMES : (u32)frames64;
-    // XXX not done yet
