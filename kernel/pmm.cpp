@@ -54,3 +54,8 @@ void init(const MultibootData& mb) {
     serial::printf("[ojin] pmm: total_frames=%d free_frames=%d (%d MB free) kernel=[%x-%x]\n",
         g_total_frames, g_free_frames, (g_free_frames * FRAME_SIZE) / (1024*1024), kstart, kend);
 }
+u32 alloc_frame() {
+    for (u32 tries = 0; tries < g_total_frames; tries++) {
+        u32 idx = (g_next_hint + tries) % g_total_frames;
+        if (!is_used(idx)) { mark_used(idx); g_next_hint = idx + 1; return idx * FRAME_SIZE; }
+    }
