@@ -31,3 +31,6 @@ bool test_pmm() {
     if (!f1 || !f2 || f1 == f2) return false;
     *(volatile u32*)f1 = 0x11111111; *(volatile u32*)f2 = 0x22222222;
     bool ok = (*(volatile u32*)f1 == 0x11111111) && (*(volatile u32*)f2 == 0x22222222);
+    pmm::free_frame(f1); pmm::free_frame(f2);
+    return ok;
+}
