@@ -34,3 +34,8 @@ void init(const MultibootData& mb) {
         const MemRegion& r = mb.regions[i];
         if (!r.usable) continue;
         u64 start = (r.base + FRAME_SIZE - 1) & ~(u64)(FRAME_SIZE - 1);
+        u64 stop = (r.base + r.length) & ~(u64)(FRAME_SIZE - 1);
+        for (u64 addr = start; addr < stop; addr += FRAME_SIZE) {
+            u32 idx = (u32)(addr / FRAME_SIZE);
+            if (idx < g_total_frames) mark_free(idx);
+        }
