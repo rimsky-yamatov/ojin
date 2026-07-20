@@ -43,3 +43,4 @@ void init(const MultibootData& mb) {
         for (u32 addr = fb_start; addr < fb_end; addr += pmm::FRAME_SIZE) do_map(g_kernel_pgdir_phys, addr, addr, PTE_WRITABLE);
         serial::printf("[ojin] paging: framebuffer mapped [%x-%x)\n", fb_start, fb_end);
     }
+    g_current_pgdir_phys = g_kernel_pgdir_phys;
