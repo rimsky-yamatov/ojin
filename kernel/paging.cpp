@@ -24,3 +24,7 @@ namespace {
         } else if ((flags & paging::PTE_USER) && !(pd[pdi] & paging::PTE_USER)) {
             pd[pdi] |= paging::PTE_USER;
         }
+        u32* pt = pt_ptr(pd[pdi] & ~0xFFFu);
+        pt[pti] = (phys & ~0xFFFu) | flags | paging::PTE_PRESENT;
+        return true;
+    }
