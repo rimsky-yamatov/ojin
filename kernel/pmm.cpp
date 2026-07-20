@@ -71,3 +71,6 @@ u32 alloc_frames_contiguous(u32 count) {
     }
     return 0;
 }
+u32 free_frame_count() { return g_free_frames; }
+u32 total_frame_count() { return g_total_frames; }
+}
