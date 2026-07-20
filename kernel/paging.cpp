@@ -44,3 +44,6 @@ void init(const MultibootData& mb) {
         serial::printf("[ojin] paging: framebuffer mapped [%x-%x)\n", fb_start, fb_end);
     }
     g_current_pgdir_phys = g_kernel_pgdir_phys;
+    asm volatile("mov %0, %%cr3" : : "r"(g_kernel_pgdir_phys) : "memory");
+    u32 cr0; asm volatile("mov %%cr0, %0" : "=r"(cr0));
+    cr0 |= 0x80000000u;
