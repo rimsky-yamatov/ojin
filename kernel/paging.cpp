@@ -13,3 +13,4 @@ namespace {
         if (f) memset((void*)f, 0, pmm::FRAME_SIZE);
         return f;
     }
+    bool do_map(u32 pgdir_phys, u32 virt, u32 phys, u32 flags) {
