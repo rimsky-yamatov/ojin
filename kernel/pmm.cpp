@@ -16,3 +16,7 @@ namespace {
         if (idx >= g_total_frames) return;
         if (!(g_bitmap[idx/8] & (1 << (idx%8)))) { g_bitmap[idx/8] |= (1 << (idx%8)); g_free_frames--; }
     }
+    inline void mark_free(u32 idx) {
+        if (idx >= g_total_frames) return;
+        if (g_bitmap[idx/8] & (1 << (idx%8))) { g_bitmap[idx/8] &= (u8)~(1 << (idx%8)); g_free_frames++; }
+    }
