@@ -22,3 +22,4 @@ namespace {
     }
     inline bool is_used(u32 idx) { return g_bitmap[idx/8] & (1 << (idx%8)); }
 }
+
