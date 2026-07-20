@@ -8,3 +8,8 @@ namespace {
     u32 g_current_pgdir_phys = 0;
     inline u32* pd_ptr(u32 phys) { return (u32*)phys; }
     inline u32* pt_ptr(u32 phys) { return (u32*)phys; }
+    u32 alloc_table_frame() {
+        u32 f = pmm::alloc_frame();
+        if (f) memset((void*)f, 0, pmm::FRAME_SIZE);
+        return f;
+    }
