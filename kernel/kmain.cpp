@@ -45,3 +45,5 @@ bool test_heap() {
         memset(p, pattern, size);
         blocks[i] = { p, size, pattern };
     }
+    bool ok = true;
+    for (int i = 0; i < N; i++) for (u32 j = 0; j < blocks[i].size; j++) if (blocks[i].p[j] != blocks[i].pattern) ok = false;
