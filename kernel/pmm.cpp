@@ -59,3 +59,5 @@ u32 alloc_frame() {
         u32 idx = (g_next_hint + tries) % g_total_frames;
         if (!is_used(idx)) { mark_used(idx); g_next_hint = idx + 1; return idx * FRAME_SIZE; }
     }
+    return 0;
+}
