@@ -41,3 +41,7 @@ bool test_heap() {
         u32 size = 16 + (u32)(i * 137) % 4000;
         u8* p = (u8*)heap::kmalloc(size);
         if (!p) return false;
+        u8 pattern = (u8)(0xA0 + i);
+        memset(p, pattern, size);
+        blocks[i] = { p, size, pattern };
+    }
