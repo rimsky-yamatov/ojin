@@ -14,3 +14,8 @@ void init(u32 frequency_hz) {
     u32 divisor = PIT_BASE_FREQ / frequency_hz;
     if (divisor > 0xFFFF) divisor = 0xFFFF;
     if (divisor == 0) divisor = 1;
+    outb(PIT_CMD, 0x36);
+    outb(PIT_CH0, divisor & 0xFF);
+    outb(PIT_CH0, (divisor >> 8) & 0xFF);
+    idt::set_irq_handler(0, on_tick);
+}
