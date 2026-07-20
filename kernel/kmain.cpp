@@ -34,3 +34,6 @@ bool test_pmm() {
     pmm::free_frame(f1); pmm::free_frame(f2);
     return ok;
 }
+bool test_heap() {
+    constexpr int N = 12;
+    struct { u8* p; u32 size; u8 pattern; } blocks[N];
