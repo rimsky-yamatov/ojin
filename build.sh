@@ -31,3 +31,6 @@ echo "== compiling kernel C++ =="
 for f in kernel/*.cpp drivers/*.cpp gfx/*.cpp fs/*.cpp proc/*.cpp net/*.cpp shared/*.cpp; do
     [ -e "$f" ] || continue
     compile_cpp "$f"
+done
+echo "== linking kernel.elf =="
+if [ ! -f build/initrd_embed.o ]; then
