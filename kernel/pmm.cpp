@@ -64,3 +64,8 @@ u32 alloc_frame() {
 void free_frame(u32 phys_addr) { mark_free(phys_addr / FRAME_SIZE); }
 u32 alloc_frames_contiguous(u32 count) {
     if (count == 0) return 0;
+    for (u32 start = 0; start + count <= g_total_frames; start++) {
+        bool all_free = true;
+        for (u32 i = 0; i < count; i++) if (is_used(start + i)) { all_free = false; break; }
+        if (all_free) { for (u32 i = 0; i < count; i++) mark_used(start + i); return start * FRAME_SIZE; }
+    }
