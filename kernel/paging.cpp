@@ -30,3 +30,7 @@ namespace {
     }
 }
 
+namespace paging {
+void init(const MultibootData& mb) {
+    g_kernel_pgdir_phys = alloc_table_frame();
+    u32 ram_limit = pmm::total_frame_count() * pmm::FRAME_SIZE;
