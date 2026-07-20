@@ -20,4 +20,3 @@ void init(u32 frequency_hz) {
     idt::set_irq_handler(0, on_tick);
 }
 u64 ticks() { return g_ticks; }
-    // XXX not done yet
