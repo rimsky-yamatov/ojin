@@ -47,3 +47,6 @@ void init(const MultibootData& mb) {
     asm volatile("mov %0, %%cr3" : : "r"(g_kernel_pgdir_phys) : "memory");
     u32 cr0; asm volatile("mov %%cr0, %0" : "=r"(cr0));
     cr0 |= 0x80000000u;
+    asm volatile("mov %0, %%cr0" : : "r"(cr0) : "memory");
+    serial::printf("[ojin] paging: identity-mapped [0-%x), enabled, cr3=%x\n", ram_limit_aligned, g_kernel_pgdir_phys);
+}
