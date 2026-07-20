@@ -34,3 +34,7 @@ namespace paging {
 void init(const MultibootData& mb) {
     g_kernel_pgdir_phys = alloc_table_frame();
     u32 ram_limit = pmm::total_frame_count() * pmm::FRAME_SIZE;
+    u32 ram_limit_aligned = (ram_limit + 0x3FFFFF) & ~0x3FFFFFu;
+    for (u32 addr = 0; addr < ram_limit_aligned; addr += pmm::FRAME_SIZE) do_map(g_kernel_pgdir_phys, addr, addr, PTE_WRITABLE);
+    if (mb.fb.valid) {
+        u32 fb_start = (u32)(mb.fb.addr) & ~0xFFFu;
