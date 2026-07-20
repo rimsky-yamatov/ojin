@@ -21,3 +21,6 @@ namespace {
             u32 pt_phys = alloc_table_frame();
             if (!pt_phys) return false;
             pd[pdi] = pt_phys | paging::PTE_PRESENT | paging::PTE_WRITABLE | (flags & paging::PTE_USER);
+        } else if ((flags & paging::PTE_USER) && !(pd[pdi] & paging::PTE_USER)) {
+            pd[pdi] |= paging::PTE_USER;
+        }
