@@ -38,3 +38,6 @@ if [ ! -f build/initrd_embed.o ]; then
     (cd build && objcopy -I binary -O elf32-i386 -B i386 initrd.bin initrd_embed.o)
 fi
 $CXX -m32 -ffreestanding -nostdlib -static -T linker/kernel.ld -o build/kernel.elf \
+    "${OBJS[@]}" build/initrd_embed.o -lgcc
+echo "== build OK: $(du -h build/kernel.elf | cut -f1) =="
+grub-file --is-x86-multiboot2 build/kernel.elf && echo "MULTIBOOT2: OK" || { echo "MULTIBOOT2: FAIL"; exit 1; }
