@@ -28,3 +28,6 @@ for f in boot/*.S kernel/*.S drivers/*.S gfx/*.S fs/*.S proc/*.S; do
     compile_asm "$f"
 done
 echo "== compiling kernel C++ =="
+for f in kernel/*.cpp drivers/*.cpp gfx/*.cpp fs/*.cpp proc/*.cpp net/*.cpp shared/*.cpp; do
+    [ -e "$f" ] || continue
+    compile_cpp "$f"
