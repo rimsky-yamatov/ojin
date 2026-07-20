@@ -12,3 +12,6 @@ namespace paging {
     bool map_page(u32 page_dir_phys, u32 virt, u32 phys, u32 flags);
     void unmap_page(u32 page_dir_phys, u32 virt);
     void switch_address_space(u32 page_dir_phys);
+    u32  current_address_space();
+    u32  kernel_address_space();
+}
