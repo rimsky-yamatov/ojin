@@ -37,3 +37,7 @@ bool test_pmm() {
 bool test_heap() {
     constexpr int N = 12;
     struct { u8* p; u32 size; u8 pattern; } blocks[N];
+    for (int i = 0; i < N; i++) {
+        u32 size = 16 + (u32)(i * 137) % 4000;
+        u8* p = (u8*)heap::kmalloc(size);
+        if (!p) return false;
