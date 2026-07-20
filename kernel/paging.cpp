@@ -18,3 +18,6 @@ namespace {
         u32 pdi = virt >> 22;
         u32 pti = (virt >> 12) & 0x3FF;
         if (!(pd[pdi] & paging::PTE_PRESENT)) {
+            u32 pt_phys = alloc_table_frame();
+            if (!pt_phys) return false;
+            pd[pdi] = pt_phys | paging::PTE_PRESENT | paging::PTE_WRITABLE | (flags & paging::PTE_USER);
