@@ -11,3 +11,8 @@ namespace {
     u8 g_bitmap[MAX_FRAMES / 8];
     u32 g_total_frames = 0;
     u32 g_free_frames = 0;
+    u32 g_next_hint = 0;
+    inline void mark_used(u32 idx) {
+        if (idx >= g_total_frames) return;
+        if (!(g_bitmap[idx/8] & (1 << (idx%8)))) { g_bitmap[idx/8] |= (1 << (idx%8)); g_free_frames--; }
+    }
