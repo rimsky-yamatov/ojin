@@ -40,3 +40,7 @@ void init(const MultibootData& mb) {
             if (idx < g_total_frames) mark_free(idx);
         }
     }
+    for (u32 addr = 0; addr < 0x100000; addr += FRAME_SIZE) mark_used(addr / FRAME_SIZE);
+    u32 kstart = (u32)_kernel_start & ~(FRAME_SIZE - 1);
+    u32 kend = ((u32)_kernel_end + FRAME_SIZE - 1) & ~(FRAME_SIZE - 1);
+    for (u32 addr = kstart; addr < kend; addr += FRAME_SIZE) mark_used(addr / FRAME_SIZE);
