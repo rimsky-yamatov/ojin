@@ -51,3 +51,6 @@ void init(const MultibootData& mb) {
     }
     for (u32 addr = memlayout::KERNEL_HEAP_START; addr < memlayout::KERNEL_HEAP_END; addr += FRAME_SIZE) mark_used(addr / FRAME_SIZE);
 
+    serial::printf("[ojin] pmm: total_frames=%d free_frames=%d (%d MB free) kernel=[%x-%x]\n",
+        g_total_frames, g_free_frames, (g_free_frames * FRAME_SIZE) / (1024*1024), kstart, kend);
+}
