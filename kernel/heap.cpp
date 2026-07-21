@@ -14,3 +14,7 @@ namespace {
     void* block_data(BlockHeader* b) { return (void*)((u8*)b + sizeof(BlockHeader)); }
     BlockHeader* data_block(void* p) { return (BlockHeader*)((u8*)p - sizeof(BlockHeader)); }
     void split_block(BlockHeader* b, u32 needed_total) {
+        u32 remainder = b->size - needed_total;
+        if (remainder <= sizeof(BlockHeader) + ALIGN) return;
+        BlockHeader* nb = (BlockHeader*)((u8*)b + needed_total);
+        nb->magic = MAGIC; nb->size = remainder; nb->free = true;
