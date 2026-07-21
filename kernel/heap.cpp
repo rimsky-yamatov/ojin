@@ -3,3 +3,8 @@
 #include "ojin/serial.h"
 #include "liteclib.h"
 
+namespace {
+    constexpr u32 MAGIC = 0x4F4A4B48;
+    constexpr u32 ALIGN = 16;
+    struct BlockHeader { u32 magic; u32 size; bool free; BlockHeader* next; BlockHeader* prev; };
+    BlockHeader* g_head = nullptr;
