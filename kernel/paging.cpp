@@ -50,3 +50,9 @@ void init(const MultibootData& mb) {
     asm volatile("mov %0, %%cr0" : : "r"(cr0) : "memory");
     serial::printf("[ojin] paging: identity-mapped [0-%x), enabled, cr3=%x\n", ram_limit_aligned, g_kernel_pgdir_phys);
 }
+u32 create_address_space() {
+    u32 new_pd_phys = alloc_table_frame();
+    if (!new_pd_phys) return 0;
+    memcpy(pd_ptr(new_pd_phys), pd_ptr(g_kernel_pgdir_phys), pmm::FRAME_SIZE);
+    return new_pd_phys;
+}
