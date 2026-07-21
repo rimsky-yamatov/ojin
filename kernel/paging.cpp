@@ -57,3 +57,7 @@ u32 create_address_space() {
     return new_pd_phys;
 }
 bool map_page(u32 page_dir_phys, u32 virt, u32 phys, u32 flags) {
+    bool ok = do_map(page_dir_phys, virt, phys, flags);
+    if (ok && page_dir_phys == g_current_pgdir_phys) asm volatile("invlpg (%0)" : : "r"(virt) : "memory");
+    return ok;
+}
