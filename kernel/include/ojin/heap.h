@@ -4,3 +4,6 @@ namespace heap {
     void init();
     void* kmalloc(u32 size);
     void  kfree(void* ptr);
+    u32   bytes_free();
+    u32   bytes_total();
+}
