@@ -11,3 +11,6 @@ namespace {
     u32 g_bytes_free = 0;
     u32 g_bytes_total = 0;
     inline u32 align_up(u32 n, u32 a) { return (n + a - 1) & ~(a - 1); }
+    void* block_data(BlockHeader* b) { return (void*)((u8*)b + sizeof(BlockHeader)); }
+    BlockHeader* data_block(void* p) { return (BlockHeader*)((u8*)p - sizeof(BlockHeader)); }
+    void split_block(BlockHeader* b, u32 needed_total) {
