@@ -56,3 +56,4 @@ u32 create_address_space() {
     memcpy(pd_ptr(new_pd_phys), pd_ptr(g_kernel_pgdir_phys), pmm::FRAME_SIZE);
     return new_pd_phys;
 }
+bool map_page(u32 page_dir_phys, u32 virt, u32 phys, u32 flags) {
