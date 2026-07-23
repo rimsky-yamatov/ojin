@@ -34,3 +34,6 @@ void init() {
     g_bytes_free = memlayout::KERNEL_HEAP_SIZE;
     serial::printf("[ojin] heap: arena [%x-%x) (%d MB)\n", memlayout::KERNEL_HEAP_START, memlayout::KERNEL_HEAP_END, memlayout::KERNEL_HEAP_SIZE/(1024*1024));
 }
+void* kmalloc(u32 size) {
+    if (size == 0) return nullptr;
+    u32 needed = align_up(sizeof(BlockHeader) + size, ALIGN);
