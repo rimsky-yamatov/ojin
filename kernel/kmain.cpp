@@ -47,3 +47,6 @@ bool test_heap() {
     }
     bool ok = true;
     for (int i = 0; i < N; i++) for (u32 j = 0; j < blocks[i].size; j++) if (blocks[i].p[j] != blocks[i].pattern) ok = false;
+    for (int i = 0; i < N; i++) heap::kfree(blocks[i].p);
+    return ok;
+}
