@@ -23,3 +23,4 @@ namespace {
         b->next = nb;
         b->size = needed_total;
     }
+}
