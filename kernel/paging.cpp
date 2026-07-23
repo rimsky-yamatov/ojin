@@ -61,3 +61,6 @@ bool map_page(u32 page_dir_phys, u32 virt, u32 phys, u32 flags) {
     if (ok && page_dir_phys == g_current_pgdir_phys) asm volatile("invlpg (%0)" : : "r"(virt) : "memory");
     return ok;
 }
+void unmap_page(u32 page_dir_phys, u32 virt) {
+    u32* pd = pd_ptr(page_dir_phys);
+    u32 pdi = virt >> 22;
