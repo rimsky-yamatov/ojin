@@ -24,3 +24,4 @@ namespace {
         b->size = needed_total;
     }
 }
+
