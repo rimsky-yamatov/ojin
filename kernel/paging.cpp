@@ -69,3 +69,4 @@ void unmap_page(u32 page_dir_phys, u32 virt) {
     pt[(virt >> 12) & 0x3FF] = 0;
     if (page_dir_phys == g_current_pgdir_phys) asm volatile("invlpg (%0)" : : "r"(virt) : "memory");
 }
+void switch_address_space(u32 page_dir_phys) {
