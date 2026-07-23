@@ -7,3 +7,6 @@ namespace heap {
     u32   bytes_free();
     u32   bytes_total();
 }
+void* operator new(size_t size);
+void* operator new[](size_t size);
+void operator delete(void* p) noexcept;
