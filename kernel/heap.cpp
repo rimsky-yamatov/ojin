@@ -18,3 +18,8 @@ namespace {
         if (remainder <= sizeof(BlockHeader) + ALIGN) return;
         BlockHeader* nb = (BlockHeader*)((u8*)b + needed_total);
         nb->magic = MAGIC; nb->size = remainder; nb->free = true;
+        nb->next = b->next; nb->prev = b;
+        if (b->next) b->next->prev = nb;
+        b->next = nb;
+        b->size = needed_total;
+    }
