@@ -74,3 +74,6 @@ void switch_address_space(u32 page_dir_phys) {
     g_current_pgdir_phys = page_dir_phys;
     asm volatile("mov %0, %%cr3" : : "r"(page_dir_phys) : "memory");
 }
+u32 current_address_space() { return g_current_pgdir_phys; }
+u32 kernel_address_space() { return g_kernel_pgdir_phys; }
+}
