@@ -31,3 +31,6 @@ void init() {
     g_head->magic = MAGIC; g_head->size = memlayout::KERNEL_HEAP_SIZE; g_head->free = true;
     g_head->next = nullptr; g_head->prev = nullptr;
     g_bytes_total = memlayout::KERNEL_HEAP_SIZE;
+    g_bytes_free = memlayout::KERNEL_HEAP_SIZE;
+    serial::printf("[ojin] heap: arena [%x-%x) (%d MB)\n", memlayout::KERNEL_HEAP_START, memlayout::KERNEL_HEAP_END, memlayout::KERNEL_HEAP_SIZE/(1024*1024));
+}
