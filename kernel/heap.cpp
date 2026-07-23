@@ -25,3 +25,9 @@ namespace {
     }
 }
 
+namespace heap {
+void init() {
+    g_head = (BlockHeader*)memlayout::KERNEL_HEAP_START;
+    g_head->magic = MAGIC; g_head->size = memlayout::KERNEL_HEAP_SIZE; g_head->free = true;
+    g_head->next = nullptr; g_head->prev = nullptr;
+    g_bytes_total = memlayout::KERNEL_HEAP_SIZE;
