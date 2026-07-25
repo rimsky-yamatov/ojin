@@ -48,3 +48,4 @@ void* kmalloc(u32 size) {
             g_bytes_free -= b->size;
             return block_data(b);
         }
+    }
