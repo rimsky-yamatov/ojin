@@ -42,3 +42,5 @@ void* kmalloc(u32 size) {
             serial::printf("[ojin] PANIC: heap corruption at %x\n", (u32)b);
             asm volatile("cli"); for (;;) asm volatile("hlt");
         }
+        if (b->free && b->size >= needed) {
+            split_block(b, needed);
