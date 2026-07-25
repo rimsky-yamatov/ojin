@@ -44,3 +44,7 @@ void* kmalloc(u32 size) {
         }
         if (b->free && b->size >= needed) {
             split_block(b, needed);
+            b->free = false;
+            g_bytes_free -= b->size;
+            return block_data(b);
+        }
