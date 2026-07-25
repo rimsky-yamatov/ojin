@@ -50,3 +50,7 @@ bool test_heap() {
     for (int i = 0; i < N; i++) heap::kfree(blocks[i].p);
     return ok;
 }
+bool test_ata() {
+    if (!ata::init()) return false;
+    static u8 wbuf[2048], rbuf[2048];
+    for (int i = 0; i < 2048; i++) wbuf[i] = (u8)(i * 31 + 7);
