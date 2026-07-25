@@ -37,3 +37,8 @@ void init() {
 void* kmalloc(u32 size) {
     if (size == 0) return nullptr;
     u32 needed = align_up(sizeof(BlockHeader) + size, ALIGN);
+    for (BlockHeader* b = g_head; b; b = b->next) {
+        if (b->magic != MAGIC) {
+            serial::printf("[ojin] PANIC: heap corruption at %x\n", (u32)b);
+            asm volatile("cli"); for (;;) asm volatile("hlt");
+        }
