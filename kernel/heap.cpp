@@ -49,3 +49,6 @@ void* kmalloc(u32 size) {
             return block_data(b);
         }
     }
+    serial::printf("[ojin] heap: OOM requesting %d bytes (free=%d)\n", size, g_bytes_free);
+    return nullptr;
+}
