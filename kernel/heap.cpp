@@ -52,3 +52,10 @@ void* kmalloc(u32 size) {
     serial::printf("[ojin] heap: OOM requesting %d bytes (free=%d)\n", size, g_bytes_free);
     return nullptr;
 }
+void kfree(void* ptr) {
+    if (!ptr) return;
+    BlockHeader* b = data_block(ptr);
+    if (b->magic != MAGIC) {
+        serial::printf("[ojin] PANIC: kfree on bad pointer %x\n", (u32)ptr);
+        asm volatile("cli"); for (;;) asm volatile("hlt");
+    }
