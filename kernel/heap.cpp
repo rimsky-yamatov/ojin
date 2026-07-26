@@ -59,3 +59,4 @@ void kfree(void* ptr) {
         serial::printf("[ojin] PANIC: kfree on bad pointer %x\n", (u32)ptr);
         asm volatile("cli"); for (;;) asm volatile("hlt");
     }
+    if (b->free) return;
