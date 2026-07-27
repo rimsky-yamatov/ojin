@@ -54,3 +54,7 @@ bool test_ata() {
     if (!ata::init()) return false;
     static u8 wbuf[2048], rbuf[2048];
     for (int i = 0; i < 2048; i++) wbuf[i] = (u8)(i * 31 + 7);
+    if (!ata::write_sectors(100, 4, wbuf)) return false;
+    if (!ata::read_sectors(100, 4, rbuf)) return false;
+    return memcmp(wbuf, rbuf, sizeof(wbuf)) == 0;
+}
