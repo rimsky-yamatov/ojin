@@ -60,3 +60,6 @@ void kfree(void* ptr) {
         asm volatile("cli"); for (;;) asm volatile("hlt");
     }
     if (b->free) return;
+    b->free = true;
+    g_bytes_free += b->size;
+    if (b->next && b->next->free) {
