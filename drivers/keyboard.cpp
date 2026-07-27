@@ -21,3 +21,7 @@ namespace {
     };
     constexpr int QUEUE_CAP = 64;
     KeyEvent g_queue[QUEUE_CAP];
+    int g_head = 0, g_tail = 0;
+    bool g_shift = false, g_ctrl = false, g_alt = false;
+    bool g_extended = false;
+
