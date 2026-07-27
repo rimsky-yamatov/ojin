@@ -67,3 +67,8 @@ void kfree(void* ptr) {
         b->size += n->size; b->next = n->next;
         if (n->next) n->next->prev = b;
     }
+    if (b->prev && b->prev->free) {
+        BlockHeader* p = b->prev;
+        p->size += b->size; p->next = b->next;
+        if (b->next) b->next->prev = p;
+    }
