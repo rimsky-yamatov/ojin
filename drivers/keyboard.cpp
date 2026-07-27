@@ -19,3 +19,5 @@ namespace {
         0,0,0,0,0,0,0,0,0,0,0,0,
         '7','8','9','-','4','5','6','+','1','2','3','0','.'
     };
+    constexpr int QUEUE_CAP = 64;
+    KeyEvent g_queue[QUEUE_CAP];
