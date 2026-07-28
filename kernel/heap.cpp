@@ -80,3 +80,6 @@ u32 bytes_total() { return g_bytes_total; }
 void* operator new(size_t size) { return heap::kmalloc((u32)size); }
 void* operator new[](size_t size) { return heap::kmalloc((u32)size); }
 void operator delete(void* p) noexcept { heap::kfree(p); }
+void operator delete[](void* p) noexcept { heap::kfree(p); }
+void operator delete(void* p, size_t) noexcept { heap::kfree(p); }
+void operator delete[](void* p, size_t) noexcept { heap::kfree(p); }
