@@ -73,3 +73,6 @@ void kfree(void* ptr) {
         if (b->next) b->next->prev = p;
     }
 }
+u32 bytes_free() { return g_bytes_free; }
+u32 bytes_total() { return g_bytes_total; }
+}
