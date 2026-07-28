@@ -30,3 +30,4 @@ namespace {
         if (next == g_head) return;
         g_queue[g_tail] = ev; g_tail = next;
     }
+    void handle_extended(u8 code, bool released) {
