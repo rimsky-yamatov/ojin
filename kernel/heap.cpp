@@ -76,3 +76,7 @@ void kfree(void* ptr) {
 u32 bytes_free() { return g_bytes_free; }
 u32 bytes_total() { return g_bytes_total; }
 }
+
+void* operator new(size_t size) { return heap::kmalloc((u32)size); }
+void* operator new[](size_t size) { return heap::kmalloc((u32)size); }
+void operator delete(void* p) noexcept { heap::kfree(p); }
