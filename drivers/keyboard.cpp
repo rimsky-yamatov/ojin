@@ -25,3 +25,8 @@ namespace {
     bool g_shift = false, g_ctrl = false, g_alt = false;
     bool g_extended = false;
 
+    void push(const KeyEvent& ev) {
+        int next = (g_tail + 1) % QUEUE_CAP;
+        if (next == g_head) return;
+        g_queue[g_tail] = ev; g_tail = next;
+    }
