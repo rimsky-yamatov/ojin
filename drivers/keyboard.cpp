@@ -38,3 +38,9 @@ namespace {
             case 0x4B: ev.special = KEY_LEFT; break;
             case 0x4D: ev.special = KEY_RIGHT; break;
             case 0x53: ev.special = KEY_DELETE; break;
+            case 0x47: ev.special = KEY_HOME; break;
+            case 0x4F: ev.special = KEY_END; break;
+            case 0x1D: g_ctrl = !released; return;
+            case 0x38: g_alt = !released; return;
+            default: return;
+        }
