@@ -31,3 +31,7 @@ namespace {
         g_queue[g_tail] = ev; g_tail = next;
     }
     void handle_extended(u8 code, bool released) {
+        KeyEvent ev{}; ev.pressed = !released; ev.shift = g_shift; ev.ctrl = g_ctrl; ev.alt = g_alt;
+        switch (code) {
+            case 0x48: ev.special = KEY_UP; break;
+            case 0x50: ev.special = KEY_DOWN; break;
