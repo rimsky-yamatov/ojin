@@ -72,3 +72,5 @@ void kfree(void* ptr) {
         p->size += b->size; p->next = b->next;
         if (b->next) b->next->prev = p;
     }
+}
+    // TODO: finish this
