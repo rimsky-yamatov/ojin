@@ -35,3 +35,6 @@ namespace {
         switch (code) {
             case 0x48: ev.special = KEY_UP; break;
             case 0x50: ev.special = KEY_DOWN; break;
+            case 0x4B: ev.special = KEY_LEFT; break;
+            case 0x4D: ev.special = KEY_RIGHT; break;
+            case 0x53: ev.special = KEY_DELETE; break;
