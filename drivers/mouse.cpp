@@ -1,3 +1,9 @@
 #include "ojin/mouse.h"
 #include "ojin/idt.h"
 
+namespace {
+    constexpr u16 PS2_DATA = 0x60, PS2_STATUS = 0x64, PS2_CMD = 0x64;
+    void wait_write() { for (int i = 0; i < 100000; i++) if (!(inb(PS2_STATUS) & 0x02)) return; }
+    void wait_read() { for (int i = 0; i < 100000; i++) if (inb(PS2_STATUS) & 0x01) return; }
+    void mouse_write(u8 val) { wait_write(); outb(PS2_CMD, 0xD4); wait_write(); outb(PS2_DATA, val); }
+    u8 mouse_read() { wait_read(); return inb(PS2_DATA); }
