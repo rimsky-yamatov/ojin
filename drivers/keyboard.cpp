@@ -48,3 +48,7 @@ namespace {
     }
     void on_irq1(Registers*) {
         u8 code = inb(KBD_DATA);
+        if (code == 0xE0) { g_extended = true; return; }
+        if (g_extended) { g_extended = false; handle_extended(code & 0x7F, code & 0x80); return; }
+        bool released = code & 0x80;
+        u8 make = code & 0x7F;
