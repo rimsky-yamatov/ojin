@@ -58,3 +58,6 @@ bool test_ata() {
     if (!ata::read_sectors(100, 4, rbuf)) return false;
     return memcmp(wbuf, rbuf, sizeof(wbuf)) == 0;
 }
+void spawn_from_fs(const char* path, const char* name) {
+    u32 type, size;
+    if (!fs::stat(path, type, size) || type != fs::TYPE_FILE) { serial::printf("[ojin] kmain: %s not found\n", path); return; }
