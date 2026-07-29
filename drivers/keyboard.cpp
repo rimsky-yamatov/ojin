@@ -46,3 +46,5 @@ namespace {
         }
         push(ev);
     }
+    void on_irq1(Registers*) {
+        u8 code = inb(KBD_DATA);
