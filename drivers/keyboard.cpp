@@ -52,3 +52,6 @@ namespace {
         if (g_extended) { g_extended = false; handle_extended(code & 0x7F, code & 0x80); return; }
         bool released = code & 0x80;
         u8 make = code & 0x7F;
+        if (make == 0x2A || make == 0x36) { g_shift = !released; return; }
+        if (make == 0x1D) { g_ctrl = !released; return; }
+        if (make == 0x38) { g_alt = !released; return; }
