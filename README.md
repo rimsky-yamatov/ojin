@@ -14,3 +14,9 @@ A sample program is at Documents/hello.c — try:
 
 To get a persistent disk (files survive reboots), add a second drive:
 
+    qemu-system-i386 -cdrom ojin.iso -m 128M -vga std \
+      -drive file=disk.img,if=ide,index=0,media=disk,format=raw
+    # (create disk.img first: qemu-img create -f raw disk.img 32M)
+
+## Rebuilding from source
+Requires: gcc-multilib/g++-multilib, grub-pc-bin, xorriso, mtools.
