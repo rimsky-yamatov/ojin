@@ -61,3 +61,7 @@ bool test_ata() {
 void spawn_from_fs(const char* path, const char* name) {
     u32 type, size;
     if (!fs::stat(path, type, size) || type != fs::TYPE_FILE) { serial::printf("[ojin] kmain: %s not found\n", path); return; }
+    void* buf = heap::kmalloc(size ? size : 1);
+    if (!buf) return;
+    int fd = fs::open(path, false);
+    // XXX not done yet
