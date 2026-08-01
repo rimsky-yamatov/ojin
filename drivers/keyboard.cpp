@@ -55,3 +55,6 @@ namespace {
         if (make == 0x2A || make == 0x36) { g_shift = !released; return; }
         if (make == 0x1D) { g_ctrl = !released; return; }
         if (make == 0x38) { g_alt = !released; return; }
+        KeyEvent ev{}; ev.pressed = !released; ev.shift = g_shift; ev.ctrl = g_ctrl; ev.alt = g_alt;
+        switch (make) {
+            case 0x0E: ev.special = KEY_BACKSPACE; break;
