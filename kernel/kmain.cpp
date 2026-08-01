@@ -64,4 +64,3 @@ void spawn_from_fs(const char* path, const char* name) {
     void* buf = heap::kmalloc(size ? size : 1);
     if (!buf) return;
     int fd = fs::open(path, false);
-    // XXX not done yet
