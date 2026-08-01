@@ -58,3 +58,8 @@ namespace {
         KeyEvent ev{}; ev.pressed = !released; ev.shift = g_shift; ev.ctrl = g_ctrl; ev.alt = g_alt;
         switch (make) {
             case 0x0E: ev.special = KEY_BACKSPACE; break;
+            case 0x0F: ev.special = KEY_TAB; break;
+            case 0x1C: ev.special = KEY_ENTER; break;
+            case 0x01: ev.special = KEY_ESCAPE; break;
+            default: if (make < sizeof(unshifted)) ev.ascii = g_shift ? shifted[make] : unshifted[make];
+        }
