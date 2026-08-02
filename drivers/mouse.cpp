@@ -24,3 +24,6 @@ namespace {
         if (flags & 0x20) dy -= 256;
         dy = -dy;
         g_state.x += dx; g_state.y += dy;
+        if (g_state.x < 0) g_state.x = 0;
+        if (g_state.y < 0) g_state.y = 0;
+        if (g_state.x >= g_screen_w) g_state.x = g_screen_w - 1;
