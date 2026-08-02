@@ -21,3 +21,6 @@ namespace {
         u8 flags = g_packet[0];
         i32 dx = g_packet[1], dy = g_packet[2];
         if (flags & 0x10) dx -= 256;
+        if (flags & 0x20) dy -= 256;
+        dy = -dy;
+        g_state.x += dx; g_state.y += dy;
