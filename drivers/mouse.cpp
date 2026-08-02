@@ -18,3 +18,6 @@ namespace {
         g_packet[g_packet_idx++] = data;
         if (g_packet_idx < 3) return;
         g_packet_idx = 0;
+        u8 flags = g_packet[0];
+        i32 dx = g_packet[1], dy = g_packet[2];
+        if (flags & 0x10) dx -= 256;
