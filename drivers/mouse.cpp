@@ -12,3 +12,9 @@ namespace {
     MouseState g_state;
     i32 g_screen_w = 1024, g_screen_h = 768;
 
+    void on_irq12(Registers*) {
+        u8 data = inb(PS2_DATA);
+        if (g_packet_idx == 0 && !(data & 0x08)) return;
+        g_packet[g_packet_idx++] = data;
+        if (g_packet_idx < 3) return;
+        g_packet_idx = 0;
