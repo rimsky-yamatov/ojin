@@ -66,3 +66,4 @@ namespace {
         if (ev.ascii == 0 && ev.special == KEY_NONE) return;
         push(ev);
     }
+}
