@@ -74,3 +74,4 @@ bool poll_event(KeyEvent& out) {
     out = g_queue[g_head]; g_head = (g_head + 1) % QUEUE_CAP;
     return true;
 }
+}
