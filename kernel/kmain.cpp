@@ -64,3 +64,6 @@ void spawn_from_fs(const char* path, const char* name) {
     void* buf = heap::kmalloc(size ? size : 1);
     if (!buf) return;
     int fd = fs::open(path, false);
+    if (fd >= 0) { fs::read(fd, buf, size); fs::close(fd); process::spawn(buf, size, name); }
+    heap::kfree(buf);
+}
