@@ -63,3 +63,6 @@ namespace {
             case 0x01: ev.special = KEY_ESCAPE; break;
             default: if (make < sizeof(unshifted)) ev.ascii = g_shift ? shifted[make] : unshifted[make];
         }
+        if (ev.ascii == 0 && ev.special == KEY_NONE) return;
+        push(ev);
+    }
