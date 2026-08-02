@@ -11,3 +11,4 @@ namespace {
     u8 g_packet[3]; int g_packet_idx = 0;
     MouseState g_state;
     i32 g_screen_w = 1024, g_screen_h = 768;
+
