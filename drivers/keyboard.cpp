@@ -67,3 +67,10 @@ namespace {
         push(ev);
     }
 }
+namespace keyboard {
+void init() { idt::set_irq_handler(1, on_irq1); }
+bool poll_event(KeyEvent& out) {
+    if (g_head == g_tail) return false;
+    out = g_queue[g_head]; g_head = (g_head + 1) % QUEUE_CAP;
+    return true;
+}
