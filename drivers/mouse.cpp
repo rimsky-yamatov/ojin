@@ -27,3 +27,7 @@ namespace {
         if (g_state.x < 0) g_state.x = 0;
         if (g_state.y < 0) g_state.y = 0;
         if (g_state.x >= g_screen_w) g_state.x = g_screen_w - 1;
+        if (g_state.y >= g_screen_h) g_state.y = g_screen_h - 1;
+        g_state.left = flags & 0x01; g_state.right = flags & 0x02; g_state.middle = flags & 0x04;
+    }
+}
