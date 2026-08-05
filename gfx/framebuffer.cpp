@@ -19,3 +19,4 @@ void init(const FramebufferInfo& info) {
     g_height = info.height;
     g_backbuffer = (u32*)heap::kmalloc(g_width * g_height * sizeof(u32));
 }
+
