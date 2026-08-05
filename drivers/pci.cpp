@@ -10,3 +10,4 @@ namespace {
         dev.prog_if = (classreg >> 8) & 0xFF; dev.subclass = (classreg >> 16) & 0xFF; dev.class_code = (classreg >> 24) & 0xFF;
         for (int i = 0; i < 6; i++) dev.bar[i] = pci::config_read32(bus, slot, func, 0x10 + i * 4);
     }
+}
