@@ -9,3 +9,5 @@ namespace {
     u32 g_width = 0;
     u32 g_height = 0;
 }
+
+namespace fb {
