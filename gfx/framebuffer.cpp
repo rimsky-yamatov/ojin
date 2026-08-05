@@ -5,3 +5,7 @@
 namespace {
     u32* g_fb = nullptr;
     u32* g_backbuffer = nullptr;
+    u32 g_pitch_px = 0;
+    u32 g_width = 0;
+    u32 g_height = 0;
+}
