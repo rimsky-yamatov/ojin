@@ -11,3 +11,5 @@ namespace {
         for (int i = 0; i < 6; i++) dev.bar[i] = pci::config_read32(bus, slot, func, 0x10 + i * 4);
     }
 }
+
+    // TODO: finish this
