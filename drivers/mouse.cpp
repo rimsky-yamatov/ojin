@@ -45,3 +45,5 @@ void init(i32 screen_w, i32 screen_h) {
     mouse_write(0xF4); mouse_read();
     idt::set_irq_handler(12, on_irq12);
 }
+MouseState get_state() { return g_state; }
+}
