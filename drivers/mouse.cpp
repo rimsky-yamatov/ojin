@@ -31,3 +31,6 @@ namespace {
         g_state.left = flags & 0x01; g_state.right = flags & 0x02; g_state.middle = flags & 0x04;
     }
 }
+namespace mouse {
+void init(i32 screen_w, i32 screen_h) {
+    g_screen_w = screen_w; g_screen_h = screen_h;
