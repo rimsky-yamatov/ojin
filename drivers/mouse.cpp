@@ -34,3 +34,6 @@ namespace {
 namespace mouse {
 void init(i32 screen_w, i32 screen_h) {
     g_screen_w = screen_w; g_screen_h = screen_h;
+    g_state.x = screen_w / 2; g_state.y = screen_h / 2;
+    wait_write(); outb(PS2_CMD, 0xA8);
+    wait_write(); outb(PS2_CMD, 0x20);
