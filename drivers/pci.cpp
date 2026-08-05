@@ -23,3 +23,4 @@ void config_write32(u8 bus, u8 slot, u8 func, u8 offset, u32 value) {
     outl(CONFIG_ADDRESS, address);
     outl(CONFIG_DATA, value);
 }
+bool find_device(u16 vendor_id, u16 device_id, PciDevice& out) {
