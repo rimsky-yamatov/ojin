@@ -67,3 +67,6 @@ void spawn_from_fs(const char* path, const char* name) {
     if (fd >= 0) { fs::read(fd, buf, size); fs::close(fd); process::spawn(buf, size, name); }
     heap::kfree(buf);
 }
+void on_tick() { wm::tick(); net::poll(); }
+}
+
