@@ -11,3 +11,7 @@ namespace {
 }
 
 namespace fb {
+
+void init(const FramebufferInfo& info) {
+    g_fb = (u32*)(u32)info.addr;
+    g_pitch_px = info.pitch / 4;
