@@ -12,3 +12,9 @@ namespace {
     }
 }
 
+namespace pci {
+u32 config_read32(u8 bus, u8 slot, u8 func, u8 offset) {
+    u32 address = (1u << 31) | ((u32)bus << 16) | ((u32)slot << 11) | ((u32)func << 8) | (offset & 0xFC);
+    outl(CONFIG_ADDRESS, address);
+    return inl(CONFIG_DATA);
+}
