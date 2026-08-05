@@ -37,3 +37,6 @@ void init(i32 screen_w, i32 screen_h) {
     g_state.x = screen_w / 2; g_state.y = screen_h / 2;
     wait_write(); outb(PS2_CMD, 0xA8);
     wait_write(); outb(PS2_CMD, 0x20);
+    u8 status = mouse_read();
+    status |= 0x02; status &= ~0x20u;
+    wait_write(); outb(PS2_CMD, 0x60);
