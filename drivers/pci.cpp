@@ -23,4 +23,3 @@ void config_write32(u8 bus, u8 slot, u8 func, u8 offset, u32 value) {
     outl(CONFIG_ADDRESS, address);
     outl(CONFIG_DATA, value);
 }
-    // TODO: finish this
