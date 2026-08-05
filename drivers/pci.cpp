@@ -27,3 +27,7 @@ bool find_device(u16 vendor_id, u16 device_id, PciDevice& out) {
     for (u32 bus = 0; bus < 256; bus++) {
         for (u32 slot = 0; slot < 32; slot++) {
             u32 id = config_read32((u8)bus, (u8)slot, 0, 0x00);
+            u16 vid = id & 0xFFFF;
+            if (vid == 0xFFFF) continue;
+            u8 header = (config_read32((u8)bus, (u8)slot, 0, 0x0C) >> 16) & 0xFF;
+            u8 max_func = (header & 0x80) ? 8 : 1;
