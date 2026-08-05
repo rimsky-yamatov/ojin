@@ -38,3 +38,6 @@ bool find_device(u16 vendor_id, u16 device_id, PciDevice& out) {
                     fill_device((u8)bus, (u8)slot, (u8)func, out);
                     return true;
                 }
+            }
+        }
+    }
