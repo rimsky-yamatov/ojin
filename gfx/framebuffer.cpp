@@ -15,3 +15,7 @@ namespace fb {
 void init(const FramebufferInfo& info) {
     g_fb = (u32*)(u32)info.addr;
     g_pitch_px = info.pitch / 4;
+    g_width = info.width;
+    g_height = info.height;
+    g_backbuffer = (u32*)heap::kmalloc(g_width * g_height * sizeof(u32));
+}
