@@ -40,3 +40,8 @@ void init(i32 screen_w, i32 screen_h) {
     u8 status = mouse_read();
     status |= 0x02; status &= ~0x20u;
     wait_write(); outb(PS2_CMD, 0x60);
+    wait_write(); outb(PS2_DATA, status);
+    mouse_write(0xF6); mouse_read();
+    mouse_write(0xF4); mouse_read();
+    idt::set_irq_handler(12, on_irq12);
+}
