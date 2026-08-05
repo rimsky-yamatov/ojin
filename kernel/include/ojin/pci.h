@@ -7,3 +7,4 @@ struct PciDevice {
     u8 class_code, subclass, prog_if;
     u32 bar[6];
 };
+
