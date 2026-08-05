@@ -34,3 +34,7 @@ bool find_device(u16 vendor_id, u16 device_id, PciDevice& out) {
             for (u32 func = 0; func < max_func; func++) {
                 u32 id2 = config_read32((u8)bus, (u8)slot, (u8)func, 0x00);
                 if ((id2 & 0xFFFF) == 0xFFFF) continue;
+                if ((id2 & 0xFFFF) == vendor_id && ((id2 >> 16) & 0xFFFF) == device_id) {
+                    fill_device((u8)bus, (u8)slot, (u8)func, out);
+                    return true;
+                }
