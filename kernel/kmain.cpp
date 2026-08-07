@@ -70,3 +70,7 @@ void spawn_from_fs(const char* path, const char* name) {
 void on_tick() { wm::tick(); net::poll(); }
 }
 
+extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
+    serial::init();
+    serial::printf("[ojin] kmain reached. magic=%x info=%x\n", mb_magic, mb_info_addr);
+
