@@ -24,3 +24,7 @@ u32 width() {
     return g_width;
 }
 
+u32 height() {
+    return g_height;
+}
+
