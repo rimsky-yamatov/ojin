@@ -41,3 +41,5 @@ bool find_device(u16 vendor_id, u16 device_id, PciDevice& out) {
             }
         }
     }
+    return false;
+}
