@@ -43,3 +43,7 @@ bool find_device(u16 vendor_id, u16 device_id, PciDevice& out) {
     }
     return false;
 }
+bool find_by_class(u8 class_code, u8 subclass, u8 prog_if, PciDevice& out) {
+    for (u32 bus = 0; bus < 256; bus++) {
+        for (u32 slot = 0; slot < 32; slot++) {
+            u32 id = config_read32((u8)bus, (u8)slot, 0, 0x00);
