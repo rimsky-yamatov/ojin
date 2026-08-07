@@ -11,3 +11,6 @@ namespace fb {
     void fill_rect(i32 x, i32 y, i32 w, i32 h, u32 color);
     void draw_rect(i32 x, i32 y, i32 w, i32 h, u32 color);
     void draw_line(i32 x0, i32 y0, i32 x1, i32 y1, u32 color);
+    void clear(u32 color);
+    void blit(i32 x, i32 y, i32 w, i32 h, const u32* src);
+    void draw_char(i32 x, i32 y, char c, u32 fg, u32 bg, bool opaque_bg);
