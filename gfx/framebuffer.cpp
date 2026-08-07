@@ -31,3 +31,8 @@ u32 height() {
 u32 rgb(u8 r, u8 g, u8 b) {
     return ((u32)r << 16) | ((u32)g << 8) | (u32)b;
 }
+
+void put_pixel(i32 x, i32 y, u32 color) {
+    if (!g_backbuffer) return;
+    if (x < 0 || y < 0) return;
+    if ((u32)x >= g_width || (u32)y >= g_height) return;
