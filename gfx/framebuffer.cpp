@@ -28,3 +28,6 @@ u32 height() {
     return g_height;
 }
 
+u32 rgb(u8 r, u8 g, u8 b) {
+    return ((u32)r << 16) | ((u32)g << 8) | (u32)b;
+}
