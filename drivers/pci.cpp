@@ -54,3 +54,8 @@ bool find_by_class(u8 class_code, u8 subclass, u8 prog_if, PciDevice& out) {
                 u32 id2 = config_read32((u8)bus, (u8)slot, (u8)func, 0x00);
                 if ((id2 & 0xFFFF) == 0xFFFF) continue;
                 u32 classreg = config_read32((u8)bus, (u8)slot, (u8)func, 0x08);
+                u8 pif = (classreg >> 8) & 0xFF, sub = (classreg >> 16) & 0xFF, cls = (classreg >> 24) & 0xFF;
+                if (cls == class_code && sub == subclass && (prog_if == 0xFF || pif == prog_if)) {
+                    fill_device((u8)bus, (u8)slot, (u8)func, out);
+                    return true;
+                }
