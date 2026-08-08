@@ -40,3 +40,7 @@ void put_pixel(i32 x, i32 y, u32 color) {
     g_backbuffer[(u32)y * g_width + (u32)x] = color;
 }
 
+void fill_rect(i32 x, i32 y, i32 w, i32 h, u32 color) {
+    if (!g_backbuffer) return;
+    if (w <= 0 || h <= 0) return;
+
