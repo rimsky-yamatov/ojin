@@ -18,3 +18,6 @@ namespace fb {
     int  char_width();
     int  char_height();
     void draw_bitmap_1bpp(i32 x, i32 y, const u8* bits, int w, int h, int stride, u32 fg);
+    void begin_frame(u32 color);
+    void end_frame();
+}
