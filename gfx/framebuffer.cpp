@@ -36,3 +36,6 @@ void put_pixel(i32 x, i32 y, u32 color) {
     if (!g_backbuffer) return;
     if (x < 0 || y < 0) return;
     if ((u32)x >= g_width || (u32)y >= g_height) return;
+
+    g_backbuffer[(u32)y * g_width + (u32)x] = color;
+}
