@@ -39,3 +39,4 @@ void put_pixel(i32 x, i32 y, u32 color) {
 
     g_backbuffer[(u32)y * g_width + (u32)x] = color;
 }
+
