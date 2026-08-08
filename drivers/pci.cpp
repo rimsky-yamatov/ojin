@@ -50,3 +50,7 @@ bool find_by_class(u8 class_code, u8 subclass, u8 prog_if, PciDevice& out) {
             if ((id & 0xFFFF) == 0xFFFF) continue;
             u8 header = (config_read32((u8)bus, (u8)slot, 0, 0x0C) >> 16) & 0xFF;
             u8 max_func = (header & 0x80) ? 8 : 1;
+            for (u32 func = 0; func < max_func; func++) {
+                u32 id2 = config_read32((u8)bus, (u8)slot, (u8)func, 0x00);
+                if ((id2 & 0xFFFF) == 0xFFFF) continue;
+                u32 classreg = config_read32((u8)bus, (u8)slot, (u8)func, 0x08);
