@@ -14,3 +14,7 @@ namespace fb {
     void clear(u32 color);
     void blit(i32 x, i32 y, i32 w, i32 h, const u32* src);
     void draw_char(i32 x, i32 y, char c, u32 fg, u32 bg, bool opaque_bg);
+    void draw_text(i32 x, i32 y, const char* s, u32 fg, u32 bg, bool opaque_bg);
+    int  char_width();
+    int  char_height();
+    void draw_bitmap_1bpp(i32 x, i32 y, const u8* bits, int w, int h, int stride, u32 fg);
