@@ -48,3 +48,6 @@ void fill_rect(i32 x, i32 y, i32 w, i32 h, u32 color) {
     i32 y0 = y < 0 ? 0 : y;
     i32 x1 = x + w;
     i32 y1 = y + h;
+
+    if (x1 > (i32)g_width) x1 = (i32)g_width;
+    if (y1 > (i32)g_height) y1 = (i32)g_height;
