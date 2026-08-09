@@ -60,3 +60,7 @@ bool find_by_class(u8 class_code, u8 subclass, u8 prog_if, PciDevice& out) {
                     return true;
                 }
             }
+        }
+    }
+    return false;
+}
