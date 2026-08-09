@@ -11,3 +11,7 @@ namespace {
     void small_delay() { for (int i = 0; i < 4; i++) inb(CTRL); }
     bool wait_not_busy() { for (u32 i = 0; i < 1000000; i++) if (!(inb(REG_STATUS) & STATUS_BSY)) return true; return false; }
     bool wait_drq() { for (u32 i = 0; i < 1000000; i++) { u8 st = inb(REG_STATUS); if (st & STATUS_ERR) return false; if (st & STATUS_DRQ) return true; } return false; }
+    void select_lba28(u32 lba, u8 sector_count) {
+        outb(REG_DRIVE, 0xE0 | ((lba >> 24) & 0x0F)); small_delay();
+        outb(REG_SECCOUNT, sector_count);
+        outb(REG_LBA_LO, (u8)(lba & 0xFF));
