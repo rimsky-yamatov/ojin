@@ -51,3 +51,8 @@ void fill_rect(i32 x, i32 y, i32 w, i32 h, u32 color) {
 
     if (x1 > (i32)g_width) x1 = (i32)g_width;
     if (y1 > (i32)g_height) y1 = (i32)g_height;
+
+    if (x0 >= x1 || y0 >= y1) return;
+
+    for (i32 yy = y0; yy < y1; yy++) {
+        u32* row = g_backbuffer + (u32)yy * g_width;
