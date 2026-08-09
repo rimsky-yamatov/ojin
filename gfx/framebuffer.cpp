@@ -44,3 +44,7 @@ void fill_rect(i32 x, i32 y, i32 w, i32 h, u32 color) {
     if (!g_backbuffer) return;
     if (w <= 0 || h <= 0) return;
 
+    i32 x0 = x < 0 ? 0 : x;
+    i32 y0 = y < 0 ? 0 : y;
+    i32 x1 = x + w;
+    i32 y1 = y + h;
