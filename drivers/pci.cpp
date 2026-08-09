@@ -59,3 +59,4 @@ bool find_by_class(u8 class_code, u8 subclass, u8 prog_if, PciDevice& out) {
                     fill_device((u8)bus, (u8)slot, (u8)func, out);
                     return true;
                 }
+            }
