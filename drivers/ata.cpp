@@ -15,3 +15,6 @@ namespace {
         outb(REG_DRIVE, 0xE0 | ((lba >> 24) & 0x0F)); small_delay();
         outb(REG_SECCOUNT, sector_count);
         outb(REG_LBA_LO, (u8)(lba & 0xFF));
+        outb(REG_LBA_MID, (u8)((lba >> 8) & 0xFF));
+        outb(REG_LBA_HI, (u8)((lba >> 16) & 0xFF));
+    }
