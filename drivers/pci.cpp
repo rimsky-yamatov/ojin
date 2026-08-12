@@ -64,3 +64,8 @@ bool find_by_class(u8 class_code, u8 subclass, u8 prog_if, PciDevice& out) {
     }
     return false;
 }
+void enable_bus_mastering(const PciDevice& dev) {
+    u32 cmd = config_read32(dev.bus, dev.slot, dev.func, 0x04);
+    cmd |= 0x04 | 0x01;
+    config_write32(dev.bus, dev.slot, dev.func, 0x04, cmd);
+}
