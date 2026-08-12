@@ -81,3 +81,7 @@ void draw_line(i32 x0, i32 y0, i32 x1, i32 y1, u32 color) {
 
     for (;;) {
         put_pixel(x0, y0, color);
+
+        if (x0 == x1 && y0 == y1) break;
+
+        i32 e2 = 2 * err;
