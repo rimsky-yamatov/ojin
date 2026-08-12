@@ -18,3 +18,4 @@ namespace {
         outb(REG_LBA_MID, (u8)((lba >> 8) & 0xFF));
         outb(REG_LBA_HI, (u8)((lba >> 16) & 0xFF));
     }
+}
