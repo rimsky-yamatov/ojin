@@ -74,3 +74,6 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     serial::init();
     serial::printf("[ojin] kmain reached. magic=%x info=%x\n", mb_magic, mb_info_addr);
 
+    gdt::init(); idt::init(); pic::init(); pit::init(100);
+    asm volatile("sti");
+
