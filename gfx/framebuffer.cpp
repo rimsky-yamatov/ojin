@@ -57,3 +57,7 @@ void fill_rect(i32 x, i32 y, i32 w, i32 h, u32 color) {
     for (i32 yy = y0; yy < y1; yy++) {
         u32* row = g_backbuffer + (u32)yy * g_width;
 
+        for (i32 xx = x0; xx < x1; xx++) {
+            row[xx] = color;
+        }
+    }
