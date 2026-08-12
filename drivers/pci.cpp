@@ -69,3 +69,4 @@ void enable_bus_mastering(const PciDevice& dev) {
     cmd |= 0x04 | 0x01;
     config_write32(dev.bus, dev.slot, dev.func, 0x04, cmd);
 }
+}
