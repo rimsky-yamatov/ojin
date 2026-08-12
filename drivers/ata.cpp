@@ -28,4 +28,3 @@ bool init() {
     if (status == 0) { serial::printf("[ojin] ata: no primary master present\n"); return false; }
     if (!wait_not_busy()) { serial::printf("[ojin] ata: identify timed out\n"); return false; }
     u8 mid = inb(REG_LBA_MID), hi = inb(REG_LBA_HI);
-    // FIXME
