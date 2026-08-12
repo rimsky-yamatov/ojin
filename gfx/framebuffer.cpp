@@ -66,3 +66,8 @@ void fill_rect(i32 x, i32 y, i32 w, i32 h, u32 color) {
 void draw_rect(i32 x, i32 y, i32 w, i32 h, u32 color) {
     if (w <= 0 || h <= 0) return;
 
+    fill_rect(x, y, w, 1, color);
+    fill_rect(x, y + h - 1, w, 1, color);
+    fill_rect(x, y, 1, h, color);
+    fill_rect(x + w - 1, y, 1, h, color);
+}
