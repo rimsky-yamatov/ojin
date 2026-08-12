@@ -71,3 +71,7 @@ void draw_rect(i32 x, i32 y, i32 w, i32 h, u32 color) {
     fill_rect(x, y, 1, h, color);
     fill_rect(x + w - 1, y, 1, h, color);
 }
+
+void draw_line(i32 x0, i32 y0, i32 x1, i32 y1, u32 color) {
+    i32 dx = x1 > x0 ? x1 - x0 : x0 - x1;
+    i32 dy = y1 > y0 ? y1 - y0 : y0 - y1;
