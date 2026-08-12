@@ -19,3 +19,8 @@ namespace {
         outb(REG_LBA_HI, (u8)((lba >> 16) & 0xFF));
     }
 }
+namespace ata {
+bool init() {
+    outb(REG_DRIVE, 0xE0); small_delay();
+    outb(REG_SECCOUNT, 0); outb(REG_LBA_LO, 0); outb(REG_LBA_MID, 0); outb(REG_LBA_HI, 0);
+    outb(REG_COMMAND, 0xEC);
