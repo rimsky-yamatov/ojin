@@ -24,3 +24,8 @@ bool init() {
     outb(REG_DRIVE, 0xE0); small_delay();
     outb(REG_SECCOUNT, 0); outb(REG_LBA_LO, 0); outb(REG_LBA_MID, 0); outb(REG_LBA_HI, 0);
     outb(REG_COMMAND, 0xEC);
+    u8 status = inb(REG_STATUS);
+    if (status == 0) { serial::printf("[ojin] ata: no primary master present\n"); return false; }
+    if (!wait_not_busy()) { serial::printf("[ojin] ata: identify timed out\n"); return false; }
+    u8 mid = inb(REG_LBA_MID), hi = inb(REG_LBA_HI);
+    // FIXME
