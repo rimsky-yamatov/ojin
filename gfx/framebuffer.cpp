@@ -110,3 +110,7 @@ void clear(u32 color) {
     }
 }
 
+void blit(i32 x, i32 y, i32 w, i32 h, const u32* src) {
+    if (!g_backbuffer || !src) return;
+    if (w <= 0 || h <= 0) return;
+
