@@ -31,3 +31,6 @@ bool init() {
     if (mid != 0 || hi != 0) { serial::printf("[ojin] ata: not a plain ATA disk\n"); return false; }
     if (!wait_drq()) { serial::printf("[ojin] ata: identify DRQ never set\n"); return false; }
     u16 id[256];
+    for (int i = 0; i < 256; i++) id[i] = inw(REG_DATA);
+    g_total_sectors = ((u32)id[61] << 16) | id[60];
+    g_present = true;
