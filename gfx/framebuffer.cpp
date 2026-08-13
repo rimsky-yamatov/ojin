@@ -108,3 +108,5 @@ void clear(u32 color) {
             row[x] = color;
         }
     }
+}
+
