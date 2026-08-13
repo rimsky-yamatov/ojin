@@ -114,3 +114,10 @@ void blit(i32 x, i32 y, i32 w, i32 h, const u32* src) {
     if (!g_backbuffer || !src) return;
     if (w <= 0 || h <= 0) return;
 
+    i32 sx0 = 0;
+    i32 sy0 = 0;
+    i32 dx0 = x;
+    i32 dy0 = y;
+    i32 dx1 = x + w;
+    i32 dy1 = y + h;
+    // TODO: finish this
