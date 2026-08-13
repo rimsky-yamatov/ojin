@@ -20,3 +20,9 @@ To get a persistent disk (files survive reboots), add a second drive:
 
 ## Rebuilding from source
 Requires: gcc-multilib/g++-multilib, grub-pc-bin, xorriso, mtools.
+
+    ./build_all.sh   # produces build/ojin.iso
+
+## What's inside
+- i386 protected-mode kernel in freestanding C++17: GDT/IDT/PIC/PIT,
+  physical/virtual memory management (paging), a heap allocator
