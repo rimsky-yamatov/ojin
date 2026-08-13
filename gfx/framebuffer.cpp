@@ -120,4 +120,3 @@ void blit(i32 x, i32 y, i32 w, i32 h, const u32* src) {
     i32 dy0 = y;
     i32 dx1 = x + w;
     i32 dy1 = y + h;
-    // TODO: finish this
