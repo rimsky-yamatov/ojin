@@ -37,3 +37,7 @@ bool init() {
     serial::printf("[ojin] ata: primary master OK, %d sectors (%d MB)\n", g_total_sectors, g_total_sectors / 2048);
     return true;
 }
+bool read_sectors(u32 lba, u32 count, void* buf) {
+    if (!g_present) return false;
+    u8* p = (u8*)buf;
+    while (count > 0) {
