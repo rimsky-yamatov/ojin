@@ -28,3 +28,6 @@ bool init() {
     if (status == 0) { serial::printf("[ojin] ata: no primary master present\n"); return false; }
     if (!wait_not_busy()) { serial::printf("[ojin] ata: identify timed out\n"); return false; }
     u8 mid = inb(REG_LBA_MID), hi = inb(REG_LBA_HI);
+    if (mid != 0 || hi != 0) { serial::printf("[ojin] ata: not a plain ATA disk\n"); return false; }
+    if (!wait_drq()) { serial::printf("[ojin] ata: identify DRQ never set\n"); return false; }
+    u16 id[256];
