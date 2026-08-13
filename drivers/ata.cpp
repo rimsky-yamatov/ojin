@@ -41,3 +41,6 @@ bool read_sectors(u32 lba, u32 count, void* buf) {
     if (!g_present) return false;
     u8* p = (u8*)buf;
     while (count > 0) {
+        u8 chunk = (count > 255) ? 255 : (u8)count;
+        select_lba28(lba, chunk);
+        outb(REG_COMMAND, 0x20);
