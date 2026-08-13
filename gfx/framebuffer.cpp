@@ -104,3 +104,7 @@ void clear(u32 color) {
     for (u32 y = 0; y < g_height; y++) {
         u32* row = g_backbuffer + y * g_width;
 
+        for (u32 x = 0; x < g_width; x++) {
+            row[x] = color;
+        }
+    }
