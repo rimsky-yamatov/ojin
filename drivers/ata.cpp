@@ -34,3 +34,6 @@ bool init() {
     for (int i = 0; i < 256; i++) id[i] = inw(REG_DATA);
     g_total_sectors = ((u32)id[61] << 16) | id[60];
     g_present = true;
+    serial::printf("[ojin] ata: primary master OK, %d sectors (%d MB)\n", g_total_sectors, g_total_sectors / 2048);
+    return true;
+}
