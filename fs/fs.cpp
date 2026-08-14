@@ -7,3 +7,7 @@
 namespace fs {
 namespace {
 
+constexpr u32 MAGIC = 0x4E494A4F;
+constexpr u32 SECTORS_PER_BLOCK = BLOCK_SIZE / ata::SECTOR_SIZE;
+constexpr u32 NOT_FOUND = 0xFFFFFFFFu;
+constexpr int MAX_OPEN_FILES = 64;
