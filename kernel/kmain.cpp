@@ -81,3 +81,6 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     pmm::init(mb);
     paging::init(mb);
     heap::init();
+
+    if (mb.fb.valid) { fb::init(mb.fb); splash::show(); }
+
