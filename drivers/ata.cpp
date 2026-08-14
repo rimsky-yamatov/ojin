@@ -61,3 +61,7 @@ bool write_sectors(u32 lba, u32 count, const void* buf) {
         select_lba28(lba, chunk);
         outb(REG_COMMAND, 0x30);
         for (u8 s = 0; s < chunk; s++) {
+            if (!wait_not_busy() || !wait_drq()) { serial::printf("[ojin] ata: write error at lba=%d\n", lba); return false; }
+            for (int i = 0; i < 256; i++) { u16 w = (u16)p[i*2] | ((u16)p[i*2+1] << 8); outw(REG_DATA, w); }
+            p += SECTOR_SIZE;
+        }
