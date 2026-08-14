@@ -16,3 +16,5 @@ struct __attribute__((packed)) Superblock {
     u32 magic, version, total_blocks, bitmap_start, bitmap_blocks;
     u32 inode_table_start, inode_table_blocks, inode_count, data_start;
 };
+struct Inode { u32 type; u32 size; u32 direct[12]; u32 indirect; u32 reserved; };
+static_assert(sizeof(Inode) == 64, "Inode must stay 64 bytes");
