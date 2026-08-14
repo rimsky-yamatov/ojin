@@ -5,3 +5,6 @@ namespace fs {
 constexpr u32 BLOCK_SIZE = 4096;
 constexpr int MAX_NAME = 27;
 constexpr int MAX_PATH = 256;
+constexpr u32 MAX_INODES = 1024;
+constexpr u32 ROOT_INODE = 0;
+enum : u32 { TYPE_FREE = 0, TYPE_FILE = 1, TYPE_DIR = 2 };
