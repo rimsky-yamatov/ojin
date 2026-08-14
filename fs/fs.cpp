@@ -29,3 +29,4 @@ OpenFile g_open_files[MAX_OPEN_FILES];
 
 void read_block(u32 blk, void* buf) { ata::read_sectors(blk * SECTORS_PER_BLOCK, SECTORS_PER_BLOCK, buf); }
 void write_block(u32 blk, const void* buf) { ata::write_sectors(blk * SECTORS_PER_BLOCK, SECTORS_PER_BLOCK, buf); }
+
