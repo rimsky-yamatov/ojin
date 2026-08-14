@@ -77,3 +77,7 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     gdt::init(); idt::init(); pic::init(); pit::init(100);
     asm volatile("sti");
 
+    const MultibootData& mb = multiboot::parse(mb_info_addr);
+    pmm::init(mb);
+    paging::init(mb);
+    heap::init();
