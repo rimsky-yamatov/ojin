@@ -3,3 +3,7 @@
 #include "ojin/heap.h"
 #include "ojin/serial.h"
 #include "liteclib.h"
+
+namespace fs {
+namespace {
+    // TODO: finish this
