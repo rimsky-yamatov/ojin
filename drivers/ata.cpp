@@ -49,3 +49,5 @@ bool read_sectors(u32 lba, u32 count, void* buf) {
             for (int i = 0; i < 256; i++) { u16 w = inw(REG_DATA); p[i*2] = (u8)(w & 0xFF); p[i*2+1] = (u8)(w >> 8); }
             p += SECTOR_SIZE;
         }
+        lba += chunk; count -= chunk;
+    }
