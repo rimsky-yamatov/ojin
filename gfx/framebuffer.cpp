@@ -138,3 +138,6 @@ void blit(i32 x, i32 y, i32 w, i32 h, const u32* src) {
     if (dy1 > (i32)g_height) {
         dy1 = (i32)g_height;
     }
+
+    if (dx0 >= dx1 || dy0 >= dy1) return;
+
