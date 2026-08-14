@@ -141,3 +141,8 @@ void blit(i32 x, i32 y, i32 w, i32 h, const u32* src) {
 
     if (dx0 >= dx1 || dy0 >= dy1) return;
 
+    i32 row_len = dx1 - dx0;
+
+    for (i32 yy = dy0; yy < dy1; yy++) {
+        const u32* srow =
+            src + (u32)(sy0 + (yy - dy0)) * (u32)w + (u32)sx0;
