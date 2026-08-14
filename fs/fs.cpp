@@ -6,4 +6,3 @@
 
 namespace fs {
 namespace {
-    // TODO: finish this
