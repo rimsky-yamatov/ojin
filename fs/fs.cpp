@@ -35,3 +35,7 @@ void bitmap_set(u32 b) { g_bitmap[b/8] |= (u8)(1 << (b%8)); }
 void bitmap_clear(u32 b) { g_bitmap[b/8] &= (u8)~(1 << (b%8)); }
 void flush_bitmap() { for (u32 b = 0; b < g_sb.bitmap_blocks; b++) write_block(g_sb.bitmap_start + b, g_bitmap + (u64)b * BLOCK_SIZE); }
 
+u32 alloc_block() {
+    for (u32 b = g_sb.data_start; b < g_sb.total_blocks; b++) {
+        if (!bitmap_test(b)) { bitmap_set(b); flush_bitmap(); return b; }
+    }
