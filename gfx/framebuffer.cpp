@@ -150,3 +150,8 @@ void blit(i32 x, i32 y, i32 w, i32 h, const u32* src) {
         u32* drow =
             g_backbuffer + (u32)yy * g_width + (u32)dx0;
 
+        for (i32 i = 0; i < row_len; i++) {
+            drow[i] = srow[i];
+        }
+    }
+}
