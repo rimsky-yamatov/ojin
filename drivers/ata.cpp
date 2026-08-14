@@ -51,3 +51,5 @@ bool read_sectors(u32 lba, u32 count, void* buf) {
         }
         lba += chunk; count -= chunk;
     }
+    return true;
+}
