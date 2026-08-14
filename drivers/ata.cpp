@@ -57,3 +57,7 @@ bool write_sectors(u32 lba, u32 count, const void* buf) {
     if (!g_present) return false;
     const u8* p = (const u8*)buf;
     while (count > 0) {
+        u8 chunk = (count > 255) ? 255 : (u8)count;
+        select_lba28(lba, chunk);
+        outb(REG_COMMAND, 0x30);
+        for (u8 s = 0; s < chunk; s++) {
