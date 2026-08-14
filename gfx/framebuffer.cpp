@@ -130,3 +130,4 @@ void blit(i32 x, i32 y, i32 w, i32 h, const u32* src) {
         sy0 -= dy0;
         dy0 = 0;
     }
+
