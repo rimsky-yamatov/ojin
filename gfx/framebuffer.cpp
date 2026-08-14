@@ -121,3 +121,7 @@ void blit(i32 x, i32 y, i32 w, i32 h, const u32* src) {
     i32 dx1 = x + w;
     i32 dy1 = y + h;
 
+    if (dx0 < 0) {
+        sx0 -= dx0;
+        dx0 = 0;
+    }
