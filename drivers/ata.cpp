@@ -44,3 +44,8 @@ bool read_sectors(u32 lba, u32 count, void* buf) {
         u8 chunk = (count > 255) ? 255 : (u8)count;
         select_lba28(lba, chunk);
         outb(REG_COMMAND, 0x20);
+        for (u8 s = 0; s < chunk; s++) {
+            if (!wait_not_busy() || !wait_drq()) { serial::printf("[ojin] ata: read error at lba=%d\n", lba); return false; }
+            for (int i = 0; i < 256; i++) { u16 w = inw(REG_DATA); p[i*2] = (u8)(w & 0xFF); p[i*2+1] = (u8)(w >> 8); }
+            p += SECTOR_SIZE;
+        }
