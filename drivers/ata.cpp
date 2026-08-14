@@ -65,3 +65,5 @@ bool write_sectors(u32 lba, u32 count, const void* buf) {
             for (int i = 0; i < 256; i++) { u16 w = (u16)p[i*2] | ((u16)p[i*2+1] << 8); outw(REG_DATA, w); }
             p += SECTOR_SIZE;
         }
+        lba += chunk; count -= chunk;
+    }
