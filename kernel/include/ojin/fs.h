@@ -8,3 +8,6 @@ constexpr int MAX_PATH = 256;
 constexpr u32 MAX_INODES = 1024;
 constexpr u32 ROOT_INODE = 0;
 enum : u32 { TYPE_FREE = 0, TYPE_FILE = 1, TYPE_DIR = 2 };
+
+struct DirEntry { char name[MAX_NAME + 1]; u32 type; };
+
