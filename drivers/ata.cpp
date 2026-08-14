@@ -53,3 +53,7 @@ bool read_sectors(u32 lba, u32 count, void* buf) {
     }
     return true;
 }
+bool write_sectors(u32 lba, u32 count, const void* buf) {
+    if (!g_present) return false;
+    const u8* p = (const u8*)buf;
+    while (count > 0) {
