@@ -146,3 +146,6 @@ void blit(i32 x, i32 y, i32 w, i32 h, const u32* src) {
     for (i32 yy = dy0; yy < dy1; yy++) {
         const u32* srow =
             src + (u32)(sy0 + (yy - dy0)) * (u32)w + (u32)sx0;
+
+        u32* drow =
+            g_backbuffer + (u32)yy * g_width + (u32)dx0;
