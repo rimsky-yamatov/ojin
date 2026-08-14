@@ -21,3 +21,8 @@ static_assert(sizeof(Inode) == 64, "Inode must stay 64 bytes");
 struct DiskDirEntry { u32 inode; char name[MAX_NAME + 1]; u32 type; };
 constexpr u32 ENTRIES_PER_BLOCK = BLOCK_SIZE / sizeof(DiskDirEntry);
 struct OpenFile { bool valid; u32 inode_idx; u32 offset; };
+
+Superblock g_sb;
+u8* g_bitmap = nullptr;
+Inode* g_inodes = nullptr;
+OpenFile g_open_files[MAX_OPEN_FILES];
