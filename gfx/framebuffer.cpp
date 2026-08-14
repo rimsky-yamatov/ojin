@@ -149,3 +149,4 @@ void blit(i32 x, i32 y, i32 w, i32 h, const u32* src) {
 
         u32* drow =
             g_backbuffer + (u32)yy * g_width + (u32)dx0;
+
