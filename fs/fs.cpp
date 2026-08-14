@@ -30,3 +30,8 @@ OpenFile g_open_files[MAX_OPEN_FILES];
 void read_block(u32 blk, void* buf) { ata::read_sectors(blk * SECTORS_PER_BLOCK, SECTORS_PER_BLOCK, buf); }
 void write_block(u32 blk, const void* buf) { ata::write_sectors(blk * SECTORS_PER_BLOCK, SECTORS_PER_BLOCK, buf); }
 
+bool bitmap_test(u32 b) { return g_bitmap[b/8] & (1 << (b%8)); }
+void bitmap_set(u32 b) { g_bitmap[b/8] |= (u8)(1 << (b%8)); }
+void bitmap_clear(u32 b) { g_bitmap[b/8] &= (u8)~(1 << (b%8)); }
+void flush_bitmap() { for (u32 b = 0; b < g_sb.bitmap_blocks; b++) write_block(g_sb.bitmap_start + b, g_bitmap + (u64)b * BLOCK_SIZE); }
+
