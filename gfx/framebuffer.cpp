@@ -159,3 +159,6 @@ void blit(i32 x, i32 y, i32 w, i32 h, const u32* src) {
 void begin_frame(u32 color) {
     clear(color);
 }
+
+void end_frame() {
+    if (!g_fb || !g_backbuffer) return;
