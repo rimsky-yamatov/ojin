@@ -39,3 +39,5 @@ u32 alloc_block() {
     for (u32 b = g_sb.data_start; b < g_sb.total_blocks; b++) {
         if (!bitmap_test(b)) { bitmap_set(b); flush_bitmap(); return b; }
     }
+    return 0;
+}
