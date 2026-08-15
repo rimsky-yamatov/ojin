@@ -67,3 +67,8 @@ bool write_sectors(u32 lba, u32 count, const void* buf) {
         }
         lba += chunk; count -= chunk;
     }
+    wait_not_busy();
+    outb(REG_COMMAND, 0xE7);
+    wait_not_busy();
+    return true;
+}
