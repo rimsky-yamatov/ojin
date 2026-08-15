@@ -176,3 +176,4 @@ void end_frame() {
 void draw_char(i32 x, i32 y, char c, u32 fgc, u32 bg, bool opaque_bg) {
     const u8* glyph;
     static const u8 blank[16] = {0};
+
