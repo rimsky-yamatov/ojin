@@ -43,3 +43,9 @@ u32 alloc_block() {
 }
 void free_block(u32 blk) { if (blk == 0) return; bitmap_clear(blk); flush_bitmap(); }
 
+void write_inode(u32 idx) {
+    u32 inodes_per_block = BLOCK_SIZE / sizeof(Inode);
+    u32 block_off = idx / inodes_per_block;
+    u32 base_idx = block_off * inodes_per_block;
+    write_block(g_sb.inode_table_start + block_off, &g_inodes[base_idx]);
+}
