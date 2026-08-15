@@ -51,4 +51,3 @@ void write_inode(u32 idx) {
 }
 void flush_all_inodes() { for (u32 b = 0; b < g_sb.inode_table_blocks; b++) write_block(g_sb.inode_table_start + b, (u8*)g_inodes + (u64)b * BLOCK_SIZE); }
 u32 alloc_inode() { for (u32 i = 1; i < g_sb.inode_count; i++) if (g_inodes[i].type == TYPE_FREE) return i; return NOT_FOUND; }
-    // TODO: finish this
