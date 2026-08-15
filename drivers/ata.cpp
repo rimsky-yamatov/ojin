@@ -72,3 +72,5 @@ bool write_sectors(u32 lba, u32 count, const void* buf) {
     wait_not_busy();
     return true;
 }
+u32 total_sectors() { return g_total_sectors; }
+}
