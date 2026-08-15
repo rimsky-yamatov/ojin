@@ -41,3 +41,5 @@ u32 alloc_block() {
     }
     return 0;
 }
+void free_block(u32 blk) { if (blk == 0) return; bitmap_clear(blk); flush_bitmap(); }
+
