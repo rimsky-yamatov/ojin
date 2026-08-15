@@ -166,3 +166,4 @@ void end_frame() {
     for (u32 y = 0; y < g_height; y++) {
         u32* dst = g_fb + y * g_pitch_px;
         u32* src = g_backbuffer + y * g_width;
+
