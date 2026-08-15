@@ -16,3 +16,6 @@ bool mkdir(const char* path);
 bool create_file(const char* path);
 bool remove(const char* path);
 bool exists(const char* path);
+bool stat(const char* path, u32& type_out, u32& size_out);
+bool readdir(const char* path, u32 index, DirEntry& out);
+int  open(const char* path, bool create_if_missing);
