@@ -222,3 +222,4 @@ int char_width() {
 int char_height() {
     return FONT_HEIGHT;
 }
+
