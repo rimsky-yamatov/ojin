@@ -61,3 +61,6 @@ u32 block_for_index(Inode& inode, u32 file_blk_idx, bool alloc) {
     constexpr u32 PTRS_PER_BLOCK = BLOCK_SIZE / sizeof(u32);
     if (ind_idx >= PTRS_PER_BLOCK) return 0;
     static u8 zero_block[BLOCK_SIZE];
+    if (inode.indirect == 0) {
+        if (!alloc) return 0;
+        inode.indirect = alloc_block();
