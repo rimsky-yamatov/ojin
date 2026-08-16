@@ -19,3 +19,6 @@ bool exists(const char* path);
 bool stat(const char* path, u32& type_out, u32& size_out);
 bool readdir(const char* path, u32 index, DirEntry& out);
 int  open(const char* path, bool create_if_missing);
+u32  read(int handle, void* buf, u32 len);
+u32  write(int handle, const void* buf, u32 len);
+void close(int handle);
