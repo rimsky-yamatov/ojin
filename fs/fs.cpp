@@ -102,3 +102,5 @@ bool dir_add_entry(u32 dir_idx, const char* name, u32 child_inode, u32 child_typ
                 write_block(blk, entries);
                 return true;
             }
+        }
+    }
