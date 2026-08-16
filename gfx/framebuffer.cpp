@@ -182,3 +182,6 @@ void draw_char(i32 x, i32 y, char c, u32 fgc, u32 bg, bool opaque_bg) {
     } else {
         glyph = blank;
     }
+
+    for (int row = 0; row < FONT_HEIGHT; row++) {
+        u8 bits = glyph[row];
