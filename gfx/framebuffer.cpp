@@ -198,3 +198,6 @@ void draw_char(i32 x, i32 y, char c, u32 fgc, u32 bg, bool opaque_bg) {
     }
 }
 
+void draw_text(i32 x, i32 y, const char* s, u32 fgc, u32 bg, bool opaque_bg) {
+    i32 cx = x;
+
