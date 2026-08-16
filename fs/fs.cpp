@@ -91,3 +91,6 @@ bool dir_add_entry(u32 dir_idx, const char* name, u32 child_inode, u32 child_typ
     u32 num_blocks = (dir.size + BLOCK_SIZE - 1) / BLOCK_SIZE;
     static DiskDirEntry entries[ENTRIES_PER_BLOCK];
     for (u32 b = 0; b < num_blocks; b++) {
+        u32 blk = block_for_index(dir, b, false);
+        if (!blk) continue;
+        read_block(blk, entries);
