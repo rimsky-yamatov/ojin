@@ -64,3 +64,6 @@ u32 block_for_index(Inode& inode, u32 file_blk_idx, bool alloc) {
     if (inode.indirect == 0) {
         if (!alloc) return 0;
         inode.indirect = alloc_block();
+        if (!inode.indirect) return 0;
+        write_block(inode.indirect, zero_block);
+    }
