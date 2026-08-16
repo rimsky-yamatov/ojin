@@ -195,3 +195,6 @@ void draw_char(i32 x, i32 y, char c, u32 fgc, u32 bg, bool opaque_bg) {
                 put_pixel(x + col, y + row, bg);
             }
         }
+    }
+}
+
