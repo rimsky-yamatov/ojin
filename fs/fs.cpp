@@ -73,3 +73,8 @@ u32 block_for_index(Inode& inode, u32 file_blk_idx, bool alloc) {
     return ptrs[ind_idx];
 }
 
+u32 dir_find(u32 dir_idx, const char* name) {
+    Inode& dir = g_inodes[dir_idx];
+    u32 num_blocks = (dir.size + BLOCK_SIZE - 1) / BLOCK_SIZE;
+    static DiskDirEntry entries[ENTRIES_PER_BLOCK];
+    for (u32 b = 0; b < num_blocks; b++) {
