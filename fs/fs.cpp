@@ -104,3 +104,8 @@ bool dir_add_entry(u32 dir_idx, const char* name, u32 child_inode, u32 child_typ
             }
         }
     }
+    u32 new_blk = block_for_index(dir, num_blocks, true);
+    if (!new_blk) return false;
+    memset(entries, 0, sizeof(entries));
+    entries[0].inode = child_inode;
+    // FIXME
