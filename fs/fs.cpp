@@ -108,3 +108,6 @@ bool dir_add_entry(u32 dir_idx, const char* name, u32 child_inode, u32 child_typ
     if (!new_blk) return false;
     memset(entries, 0, sizeof(entries));
     entries[0].inode = child_inode;
+    strncpy(entries[0].name, name, MAX_NAME); entries[0].name[MAX_NAME] = 0;
+    entries[0].type = child_type;
+    write_block(new_blk, entries);
