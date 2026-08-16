@@ -52,3 +52,8 @@ void write_inode(u32 idx) {
 void flush_all_inodes() { for (u32 b = 0; b < g_sb.inode_table_blocks; b++) write_block(g_sb.inode_table_start + b, (u8*)g_inodes + (u64)b * BLOCK_SIZE); }
 u32 alloc_inode() { for (u32 i = 1; i < g_sb.inode_count; i++) if (g_inodes[i].type == TYPE_FREE) return i; return NOT_FOUND; }
 
+u32 block_for_index(Inode& inode, u32 file_blk_idx, bool alloc) {
+    if (file_blk_idx < 12) {
+        if (inode.direct[file_blk_idx] == 0 && alloc) inode.direct[file_blk_idx] = alloc_block();
+        return inode.direct[file_blk_idx];
+    }
