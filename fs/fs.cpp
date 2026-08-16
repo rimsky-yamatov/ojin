@@ -67,3 +67,9 @@ u32 block_for_index(Inode& inode, u32 file_blk_idx, bool alloc) {
         if (!inode.indirect) return 0;
         write_block(inode.indirect, zero_block);
     }
+    static u32 ptrs[PTRS_PER_BLOCK];
+    read_block(inode.indirect, ptrs);
+    if (ptrs[ind_idx] == 0 && alloc) { ptrs[ind_idx] = alloc_block(); write_block(inode.indirect, ptrs); }
+    return ptrs[ind_idx];
+}
+    // FIXME
