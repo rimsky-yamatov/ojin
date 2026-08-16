@@ -213,3 +213,5 @@ void draw_text(i32 x, i32 y, const char* s, u32 fgc, u32 bg, bool opaque_bg) {
         cx += FONT_WIDTH;
         s++;
     }
+}
+
