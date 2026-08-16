@@ -84,3 +84,5 @@ u32 dir_find(u32 dir_idx, const char* name) {
         for (u32 i = 0; i < ENTRIES_PER_BLOCK; i++)
             if (entries[i].inode != 0 && strcmp(entries[i].name, name) == 0) return entries[i].inode;
     }
+    return NOT_FOUND;
+}
