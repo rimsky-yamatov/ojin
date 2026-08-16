@@ -223,3 +223,8 @@ int char_height() {
     return FONT_HEIGHT;
 }
 
+void draw_bitmap_1bpp(
+    i32 x,
+    i32 y,
+    const u8* bits,
+    int w,
