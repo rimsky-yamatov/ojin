@@ -98,3 +98,7 @@ bool dir_add_entry(u32 dir_idx, const char* name, u32 child_inode, u32 child_typ
             if (entries[i].inode == 0) {
                 entries[i].inode = child_inode;
                 strncpy(entries[i].name, name, MAX_NAME); entries[i].name[MAX_NAME] = 0;
+                entries[i].type = child_type;
+                write_block(blk, entries);
+                return true;
+            }
