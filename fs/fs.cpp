@@ -81,3 +81,6 @@ u32 dir_find(u32 dir_idx, const char* name) {
         u32 blk = block_for_index(dir, b, false);
         if (!blk) continue;
         read_block(blk, entries);
+        for (u32 i = 0; i < ENTRIES_PER_BLOCK; i++)
+            if (entries[i].inode != 0 && strcmp(entries[i].name, name) == 0) return entries[i].inode;
+    }
