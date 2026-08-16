@@ -86,3 +86,8 @@ u32 dir_find(u32 dir_idx, const char* name) {
     }
     return NOT_FOUND;
 }
+bool dir_add_entry(u32 dir_idx, const char* name, u32 child_inode, u32 child_type) {
+    Inode& dir = g_inodes[dir_idx];
+    u32 num_blocks = (dir.size + BLOCK_SIZE - 1) / BLOCK_SIZE;
+    static DiskDirEntry entries[ENTRIES_PER_BLOCK];
+    for (u32 b = 0; b < num_blocks; b++) {
