@@ -22,3 +22,7 @@ int  open(const char* path, bool create_if_missing);
 u32  read(int handle, void* buf, u32 len);
 u32  write(int handle, const void* buf, u32 len);
 void close(int handle);
+void seek(int handle, u32 offset);
+u32 total_blocks();
+u32 free_blocks();
+}
