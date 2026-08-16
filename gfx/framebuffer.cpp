@@ -188,4 +188,3 @@ void draw_char(i32 x, i32 y, char c, u32 fgc, u32 bg, bool opaque_bg) {
 
         for (int col = 0; col < FONT_WIDTH; col++) {
             bool on = bits & (0x80 >> col);
-    // TODO: finish this
