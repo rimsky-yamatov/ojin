@@ -228,3 +228,8 @@ void draw_bitmap_1bpp(
     i32 y,
     const u8* bits,
     int w,
+    int h,
+    int stride,
+    u32 fgc
+) {
+    if (!bits) return;
