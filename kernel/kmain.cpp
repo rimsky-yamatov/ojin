@@ -91,3 +91,6 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     wm::init();
     pit::set_tick_callback(on_tick);
     serial::printf("[ojin] keyboard/mouse/wm ok\n");
+
+    net::init();
+    uhci::init();
