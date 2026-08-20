@@ -239,3 +239,4 @@ void draw_bitmap_1bpp(
 
         for (int col = 0; col < w; col++) {
             u8 byte = rowptr[col / 8];
+
