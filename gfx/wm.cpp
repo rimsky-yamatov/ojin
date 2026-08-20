@@ -27,3 +27,7 @@ namespace {
     constexpr i32 MENU_ITEM_H = 26;
     bool g_menu_open = false;
 
+    void launch_app(const char* path) {
+        u32 type, size;
+        if (!fs::stat(path, type, size) || type != fs::TYPE_FILE) return;
+        void* buf = heap::kmalloc(size ? size : 1);
