@@ -137,3 +137,7 @@ bool dir_is_empty(u32 dir_idx) {
     static DiskDirEntry entries[ENTRIES_PER_BLOCK];
     for (u32 b = 0; b < num_blocks; b++) {
         u32 blk = block_for_index(dir, b, false);
+        if (!blk) continue;
+        read_block(blk, entries);
+        for (u32 i = 0; i < ENTRIES_PER_BLOCK; i++) if (entries[i].inode != 0) return false;
+    }
