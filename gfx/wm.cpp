@@ -18,3 +18,9 @@ namespace {
     struct LauncherEntry { const char* label; const char* path; };
     constexpr LauncherEntry LAUNCHER[] = {
         {"Terminal", "/bin/terminal.elf"},
+        {"File Manager", "/bin/filemanager.elf"},
+        {"Text Editor", "/bin/edit.elf"},
+        {"Calculator", "/bin/calculator.elf"},
+        {"Browser", "/bin/browser.elf"},
+    };
+    // FIXME
