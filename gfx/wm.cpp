@@ -15,3 +15,6 @@ namespace {
     constexpr u32 COL_BORDER = 0x1a151a, COL_TASKBAR = 0x1f1a22, COL_TASKBAR_ITEM = 0x40334a, COL_ACCENT = 0xE95420;
     constexpr i32 MENU_BTN_W = 110;
 
+    struct LauncherEntry { const char* label; const char* path; };
+    constexpr LauncherEntry LAUNCHER[] = {
+        {"Terminal", "/bin/terminal.elf"},
