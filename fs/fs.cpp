@@ -141,3 +141,6 @@ bool dir_is_empty(u32 dir_idx) {
         read_block(blk, entries);
         for (u32 i = 0; i < ENTRIES_PER_BLOCK; i++) if (entries[i].inode != 0) return false;
     }
+    return true;
+}
+
