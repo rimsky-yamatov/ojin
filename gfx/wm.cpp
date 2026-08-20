@@ -23,4 +23,3 @@ namespace {
         {"Calculator", "/bin/calculator.elf"},
         {"Browser", "/bin/browser.elf"},
     };
-    // FIXME
