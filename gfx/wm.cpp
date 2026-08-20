@@ -8,3 +8,6 @@
 #include "ojin/process.h"
 #include "liteclib.h"
 
+namespace {
+    constexpr int MAX_WINDOWS = 16;
+    constexpr i32 TITLEBAR_H = 22, TASKBAR_H = 30;
