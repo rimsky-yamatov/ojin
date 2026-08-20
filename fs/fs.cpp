@@ -117,4 +117,3 @@ bool dir_add_entry(u32 dir_idx, const char* name, u32 child_inode, u32 child_typ
 }
 bool dir_remove_entry(u32 dir_idx, const char* name) {
     Inode& dir = g_inodes[dir_idx];
-    // XXX not done yet
