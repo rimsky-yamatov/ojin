@@ -236,4 +236,3 @@ void draw_bitmap_1bpp(
 
     for (int row = 0; row < h; row++) {
         const u8* rowptr = bits + row * stride;
-    // XXX not done yet
