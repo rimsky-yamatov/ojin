@@ -11,3 +11,7 @@
 namespace {
     constexpr int MAX_WINDOWS = 16;
     constexpr i32 TITLEBAR_H = 22, TASKBAR_H = 30;
+    constexpr u32 COL_DESKTOP = 0x2c2530, COL_TITLEBAR = 0x4a3a4a, COL_TITLEBAR_TEXT = 0xf0eef2;
+    constexpr u32 COL_BORDER = 0x1a151a, COL_TASKBAR = 0x1f1a22, COL_TASKBAR_ITEM = 0x40334a, COL_ACCENT = 0xE95420;
+    constexpr i32 MENU_BTN_W = 110;
+
