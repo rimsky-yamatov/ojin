@@ -31,3 +31,6 @@ namespace {
         u32 type, size;
         if (!fs::stat(path, type, size) || type != fs::TYPE_FILE) return;
         void* buf = heap::kmalloc(size ? size : 1);
+        if (!buf) return;
+        int fd = fs::open(path, false);
+        if (fd >= 0) {
