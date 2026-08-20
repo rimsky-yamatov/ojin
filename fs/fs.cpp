@@ -127,3 +127,7 @@ bool dir_remove_entry(u32 dir_idx, const char* name) {
             if (entries[i].inode != 0 && strcmp(entries[i].name, name) == 0) {
                 entries[i].inode = 0; write_block(blk, entries); return true;
             }
+        }
+    }
+    return false;
+}
