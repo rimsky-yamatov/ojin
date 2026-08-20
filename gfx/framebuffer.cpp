@@ -240,3 +240,8 @@ void draw_bitmap_1bpp(
         for (int col = 0; col < w; col++) {
             u8 byte = rowptr[col / 8];
 
+            if (byte & (0x80 >> (col % 8))) {
+                put_pixel(x + col, y + row, fgc);
+            }
+        }
+    }
