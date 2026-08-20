@@ -23,3 +23,6 @@ namespace {
         {"Calculator", "/bin/calculator.elf"},
         {"Browser", "/bin/browser.elf"},
     };
+    constexpr int LAUNCHER_COUNT = sizeof(LAUNCHER) / sizeof(LAUNCHER[0]);
+    constexpr i32 MENU_ITEM_H = 26;
+    bool g_menu_open = false;
