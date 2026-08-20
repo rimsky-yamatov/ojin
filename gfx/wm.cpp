@@ -39,3 +39,5 @@ namespace {
             const char* name = strrchr(path, '/');
             process::spawn(buf, size, name ? name + 1 : path);
         }
+        heap::kfree(buf);
+    }
