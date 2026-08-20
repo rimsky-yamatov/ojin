@@ -245,3 +245,6 @@ void draw_bitmap_1bpp(
             }
         }
     }
+}
+
+}
