@@ -34,3 +34,8 @@ namespace {
         if (!buf) return;
         int fd = fs::open(path, false);
         if (fd >= 0) {
+            fs::read(fd, buf, size);
+            fs::close(fd);
+            const char* name = strrchr(path, '/');
+            process::spawn(buf, size, name ? name + 1 : path);
+        }
