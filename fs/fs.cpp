@@ -131,3 +131,6 @@ bool dir_remove_entry(u32 dir_idx, const char* name) {
     }
     return false;
 }
+bool dir_is_empty(u32 dir_idx) {
+    Inode& dir = g_inodes[dir_idx];
+    u32 num_blocks = (dir.size + BLOCK_SIZE - 1) / BLOCK_SIZE;
