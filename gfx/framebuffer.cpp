@@ -236,3 +236,6 @@ void draw_bitmap_1bpp(
 
     for (int row = 0; row < h; row++) {
         const u8* rowptr = bits + row * stride;
+
+        for (int col = 0; col < w; col++) {
+            u8 byte = rowptr[col / 8];
