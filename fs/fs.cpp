@@ -157,3 +157,7 @@ u32 resolve_path(const char* path) {
         while (*p == '/') p++;
         if (i == 0) break;
         if (g_inodes[cur].type != TYPE_DIR) return NOT_FOUND;
+        u32 next = dir_find(cur, comp);
+        if (next == NOT_FOUND) return NOT_FOUND;
+        cur = next;
+    }
