@@ -52,3 +52,4 @@ namespace {
         SysEvent evq[EVQ_CAP];
         int evq_head, evq_tail;
     };
+
