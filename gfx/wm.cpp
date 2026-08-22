@@ -68,3 +68,6 @@ namespace {
     void push_event(Window& win, const SysEvent& ev) {
         int next = (win.evq_tail + 1) % Window::EVQ_CAP;
         if (next == win.evq_head) return;
+        win.evq[win.evq_tail] = ev;
+        win.evq_tail = next;
+    }
