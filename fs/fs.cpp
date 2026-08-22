@@ -147,3 +147,7 @@ bool dir_is_empty(u32 dir_idx) {
 u32 resolve_path(const char* path) {
     if (path[0] == '\0' || (path[0] == '/' && path[1] == '\0')) return ROOT_INODE;
     u32 cur = ROOT_INODE;
+    const char* p = path;
+    if (*p == '/') p++;
+    char comp[MAX_NAME + 1];
+    while (*p) {
