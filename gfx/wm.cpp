@@ -72,3 +72,9 @@ namespace {
         win.evq_tail = next;
     }
 
+    i32 window_at(i32 x, i32 y, bool& on_titlebar) {
+        for (int i = g_z_count - 1; i >= 0; i--) {
+            i32 idx = g_z_order[i];
+            Window& win = g_windows[idx];
+            if (!win.valid) continue;
+
