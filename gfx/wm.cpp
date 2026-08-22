@@ -48,3 +48,7 @@ namespace {
         char title[32];
         u32 owner_pid;
         u32* pixels;
+        static constexpr int EVQ_CAP = 32;
+        SysEvent evq[EVQ_CAP];
+        int evq_head, evq_tail;
+    };
