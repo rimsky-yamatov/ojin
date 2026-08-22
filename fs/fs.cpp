@@ -151,3 +151,6 @@ u32 resolve_path(const char* path) {
     if (*p == '/') p++;
     char comp[MAX_NAME + 1];
     while (*p) {
+        int i = 0;
+        while (*p && *p != '/' && i < MAX_NAME) comp[i++] = *p++;
+        comp[i] = 0;
