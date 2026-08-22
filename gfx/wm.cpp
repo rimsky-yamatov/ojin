@@ -61,3 +61,6 @@ namespace {
     bool g_prev_left = false;
     i32 g_prev_mouse_x = 0, g_prev_mouse_y = 0;
 
+    bool valid_id(i32 id) {
+        return id >= 0 && id < MAX_WINDOWS && g_windows[id].valid;
+    }
