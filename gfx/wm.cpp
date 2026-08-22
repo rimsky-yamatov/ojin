@@ -78,3 +78,6 @@ namespace {
             Window& win = g_windows[idx];
             if (!win.valid) continue;
 
+            if (x >= win.x &&
+                x < win.x + win.w &&
+                y >= win.y - TITLEBAR_H &&
