@@ -163,3 +163,8 @@ u32 resolve_path(const char* path) {
     }
     return cur;
 }
+bool resolve_parent(const char* path, u32& parent_out, char* name_out) {
+    char buf[MAX_PATH];
+    strncpy(buf, path, MAX_PATH - 1); buf[MAX_PATH - 1] = 0;
+    u32 len = (u32)strlen(buf);
+    // TODO: finish this
