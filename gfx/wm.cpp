@@ -60,3 +60,4 @@ namespace {
     i32 g_drag_off_x = 0, g_drag_off_y = 0;
     bool g_prev_left = false;
     i32 g_prev_mouse_x = 0, g_prev_mouse_y = 0;
+
