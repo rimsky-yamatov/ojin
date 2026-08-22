@@ -154,3 +154,6 @@ u32 resolve_path(const char* path) {
         int i = 0;
         while (*p && *p != '/' && i < MAX_NAME) comp[i++] = *p++;
         comp[i] = 0;
+        while (*p == '/') p++;
+        if (i == 0) break;
+        if (g_inodes[cur].type != TYPE_DIR) return NOT_FOUND;
