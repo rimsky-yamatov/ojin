@@ -53,3 +53,10 @@ namespace {
         int evq_head, evq_tail;
     };
 
+    Window g_windows[MAX_WINDOWS];
+    i32 g_z_order[MAX_WINDOWS];
+    int g_z_count = 0;
+    i32 g_drag_win = -1;
+    i32 g_drag_off_x = 0, g_drag_off_y = 0;
+    bool g_prev_left = false;
+    i32 g_prev_mouse_x = 0, g_prev_mouse_y = 0;
