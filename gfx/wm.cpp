@@ -42,3 +42,9 @@ namespace {
         heap::kfree(buf);
     }
 
+    struct Window {
+        bool valid;
+        i32 x, y, w, h;
+        char title[32];
+        u32 owner_pid;
+        u32* pixels;
