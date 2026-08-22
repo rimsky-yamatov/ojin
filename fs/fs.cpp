@@ -161,3 +161,5 @@ u32 resolve_path(const char* path) {
         if (next == NOT_FOUND) return NOT_FOUND;
         cur = next;
     }
+    return cur;
+}
