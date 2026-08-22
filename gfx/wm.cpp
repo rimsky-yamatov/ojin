@@ -64,3 +64,7 @@ namespace {
     bool valid_id(i32 id) {
         return id >= 0 && id < MAX_WINDOWS && g_windows[id].valid;
     }
+
+    void push_event(Window& win, const SysEvent& ev) {
+        int next = (win.evq_tail + 1) % Window::EVQ_CAP;
+        if (next == win.evq_head) return;
