@@ -167,3 +167,7 @@ bool resolve_parent(const char* path, u32& parent_out, char* name_out) {
     char buf[MAX_PATH];
     strncpy(buf, path, MAX_PATH - 1); buf[MAX_PATH - 1] = 0;
     u32 len = (u32)strlen(buf);
+    while (len > 1 && buf[len - 1] == '/') { buf[len - 1] = 0; len--; }
+    if (len == 0) return false;
+    char* last_slash = (char*)strrchr(buf, '/');
+    if (!last_slash) {
