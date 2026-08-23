@@ -187,3 +187,5 @@ bool resolve_parent(const char* path, u32& parent_out, char* name_out) {
 }
 
 } // namespace
+
+    // TODO: finish this
