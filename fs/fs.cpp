@@ -188,3 +188,9 @@ bool resolve_parent(const char* path, u32& parent_out, char* name_out) {
 
 } // namespace
 
+bool init() {
+    u32 total_sectors = ata::total_sectors();
+    u32 total_blocks = total_sectors / SECTORS_PER_BLOCK;
+    static u8 sb_buf[BLOCK_SIZE];
+    read_block(0, sb_buf);
+    memcpy(&g_sb, sb_buf, sizeof(Superblock));
