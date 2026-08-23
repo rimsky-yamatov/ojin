@@ -11,3 +11,7 @@ struct Process {
     u32 pid;
     ProcState state;
     u32 page_dir_phys;
+    u32 kernel_stack_top;
+    u32 saved_esp;
+    char name[32];
+};
