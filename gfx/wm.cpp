@@ -81,3 +81,7 @@ namespace {
             if (x >= win.x &&
                 x < win.x + win.w &&
                 y >= win.y - TITLEBAR_H &&
+                y < win.y + win.h) {
+                on_titlebar = (y < win.y);
+                return idx;
+            }
