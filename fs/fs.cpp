@@ -200,3 +200,7 @@ bool init() {
         g_sb.magic = MAGIC; g_sb.version = 1; g_sb.total_blocks = total_blocks;
         g_sb.bitmap_start = 1;
         u32 bitmap_bytes = (total_blocks + 7) / 8;
+        g_sb.bitmap_blocks = (bitmap_bytes + BLOCK_SIZE - 1) / BLOCK_SIZE;
+        if (g_sb.bitmap_blocks == 0) g_sb.bitmap_blocks = 1;
+        g_sb.inode_table_start = g_sb.bitmap_start + g_sb.bitmap_blocks;
+        g_sb.inode_count = MAX_INODES;
