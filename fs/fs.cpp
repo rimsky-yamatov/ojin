@@ -183,3 +183,5 @@ bool resolve_parent(const char* path, u32& parent_out, char* name_out) {
         if (p == NOT_FOUND || g_inodes[p].type != TYPE_DIR) return false;
         parent_out = p;
     }
+    return name_out[0] != 0;
+}
