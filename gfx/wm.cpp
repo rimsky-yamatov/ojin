@@ -102,3 +102,6 @@ namespace {
 
         for (int i = pos; i < g_z_count - 1; i++)
             g_z_order[i] = g_z_order[i + 1];
+
+        g_z_order[g_z_count - 1] = idx;
+    }
