@@ -197,3 +197,6 @@ bool init() {
     bool fresh = (g_sb.magic != MAGIC);
     if (fresh) {
         memset(&g_sb, 0, sizeof(g_sb));
+        g_sb.magic = MAGIC; g_sb.version = 1; g_sb.total_blocks = total_blocks;
+        g_sb.bitmap_start = 1;
+        u32 bitmap_bytes = (total_blocks + 7) / 8;
