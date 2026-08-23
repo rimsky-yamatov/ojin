@@ -85,3 +85,6 @@ namespace {
                 on_titlebar = (y < win.y);
                 return idx;
             }
+        }
+        return -1;
+    }
