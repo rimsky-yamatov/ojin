@@ -27,3 +27,4 @@ namespace {
                 paging::switch_address_space(g_processes[idx].page_dir_phys);
                 return g_processes[idx].saved_esp;
             }
+        }
