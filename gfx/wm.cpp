@@ -97,3 +97,8 @@ namespace {
                 break;
             }
         }
+
+        if (pos < 0) return;
+
+        for (int i = pos; i < g_z_count - 1; i++)
+            g_z_order[i] = g_z_order[i + 1];
