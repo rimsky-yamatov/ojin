@@ -15,3 +15,4 @@ namespace {
     u32 g_next_pid = 1;
     bool g_scheduling_enabled = false; // only true once start() runs -- see process.h notes
     int g_scheduling_pause_depth = 0;
+
