@@ -105,3 +105,6 @@ namespace {
 
         g_z_order[g_z_count - 1] = idx;
     }
+
+    void composite() {
+        fb::begin_frame(COL_DESKTOP);
