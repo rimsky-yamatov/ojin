@@ -21,3 +21,9 @@ namespace {
         for (int tries = 0; tries < MAX_PROCESSES; tries++) {
             int idx = (start + tries) % MAX_PROCESSES;
             if (g_processes[idx].state == ProcState::READY) {
+                g_current_idx = idx;
+                g_processes[idx].state = ProcState::RUNNING;
+                gdt::set_kernel_stack(g_processes[idx].kernel_stack_top);
+                paging::switch_address_space(g_processes[idx].page_dir_phys);
+                return g_processes[idx].saved_esp;
+            }
