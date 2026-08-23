@@ -96,3 +96,4 @@ namespace {
                 pos = i;
                 break;
             }
+        }
