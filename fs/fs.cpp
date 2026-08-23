@@ -194,3 +194,6 @@ bool init() {
     static u8 sb_buf[BLOCK_SIZE];
     read_block(0, sb_buf);
     memcpy(&g_sb, sb_buf, sizeof(Superblock));
+    bool fresh = (g_sb.magic != MAGIC);
+    if (fresh) {
+        memset(&g_sb, 0, sizeof(g_sb));
