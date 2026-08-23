@@ -175,3 +175,5 @@ bool resolve_parent(const char* path, u32& parent_out, char* name_out) {
         parent_out = ROOT_INODE;
         return name_out[0] != 0;
     }
+    strncpy(name_out, last_slash + 1, MAX_NAME); name_out[MAX_NAME] = 0;
+    if (last_slash == buf) { parent_out = ROOT_INODE; }
