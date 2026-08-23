@@ -89,3 +89,10 @@ namespace {
         return -1;
     }
 
+    void raise_window(i32 idx) {
+        int pos = -1;
+        for (int i = 0; i < g_z_count; i++) {
+            if (g_z_order[i] == idx) {
+                pos = i;
+                break;
+            }
