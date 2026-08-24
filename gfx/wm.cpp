@@ -130,3 +130,7 @@ namespace {
                 false
             );
 
+            fb::draw_rect(
+                win.x - 1,
+                win.y - TITLEBAR_H - 1,
+                win.w + 2,
