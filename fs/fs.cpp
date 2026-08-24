@@ -214,3 +214,6 @@ bool init() {
     if (fresh) {
         memset(g_bitmap, 0, g_sb.bitmap_blocks * BLOCK_SIZE);
         for (u32 b = 0; b < g_sb.data_start; b++) bitmap_set(b);
+        memset(g_inodes, 0, g_sb.inode_table_blocks * BLOCK_SIZE);
+        g_inodes[ROOT_INODE].type = TYPE_DIR;
+        memset(sb_buf, 0, BLOCK_SIZE);
