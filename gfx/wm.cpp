@@ -124,3 +124,8 @@ namespace {
             fb::draw_text(
                 win.x + 6,
                 win.y - TITLEBAR_H + 3,
+                win.title,
+                COL_TITLEBAR_TEXT,
+                0,
+                false
+            );
