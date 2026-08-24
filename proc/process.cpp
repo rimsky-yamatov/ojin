@@ -28,3 +28,6 @@ namespace {
                 return g_processes[idx].saved_esp;
             }
         }
+        return 0;
+    }
+    // TODO: finish this
