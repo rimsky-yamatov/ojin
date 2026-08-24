@@ -16,3 +16,8 @@ struct Process {
     char name[32];
 };
 
+namespace process {
+    void init();
+    i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg = nullptr);
+    Process* current();
+    Process* by_pid(i32 pid);
