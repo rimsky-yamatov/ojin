@@ -210,3 +210,7 @@ bool init() {
     }
     g_bitmap = (u8*)heap::kmalloc(g_sb.bitmap_blocks * BLOCK_SIZE);
     g_inodes = (Inode*)heap::kmalloc(g_sb.inode_table_blocks * BLOCK_SIZE);
+    if (!g_bitmap || !g_inodes) { serial::printf("[ojin] fs: OOM allocating bitmap/inode cache\n"); return false; }
+    if (fresh) {
+        memset(g_bitmap, 0, g_sb.bitmap_blocks * BLOCK_SIZE);
+        for (u32 b = 0; b < g_sb.data_start; b++) bitmap_set(b);
