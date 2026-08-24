@@ -204,3 +204,7 @@ bool init() {
         if (g_sb.bitmap_blocks == 0) g_sb.bitmap_blocks = 1;
         g_sb.inode_table_start = g_sb.bitmap_start + g_sb.bitmap_blocks;
         g_sb.inode_count = MAX_INODES;
+        u32 inode_table_bytes = MAX_INODES * sizeof(Inode);
+        g_sb.inode_table_blocks = (inode_table_bytes + BLOCK_SIZE - 1) / BLOCK_SIZE;
+        g_sb.data_start = g_sb.inode_table_start + g_sb.inode_table_blocks;
+    }
