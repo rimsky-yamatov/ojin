@@ -113,3 +113,7 @@ namespace {
             Window& win = g_windows[g_z_order[i]];
             if (!win.valid) continue;
 
+            fb::fill_rect(
+                win.x,
+                win.y - TITLEBAR_H,
+                win.w,
