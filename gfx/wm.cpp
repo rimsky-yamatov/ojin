@@ -121,3 +121,6 @@ namespace {
                 COL_TITLEBAR
             );
 
+            fb::draw_text(
+                win.x + 6,
+                win.y - TITLEBAR_H + 3,
