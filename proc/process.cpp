@@ -30,4 +30,3 @@ namespace {
         }
         return 0;
     }
-    // TODO: finish this
