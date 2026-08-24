@@ -117,3 +117,7 @@ namespace {
                 win.x,
                 win.y - TITLEBAR_H,
                 win.w,
+                TITLEBAR_H,
+                COL_TITLEBAR
+            );
+
