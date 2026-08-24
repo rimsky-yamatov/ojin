@@ -21,3 +21,6 @@ namespace process {
     i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg = nullptr);
     Process* current();
     Process* by_pid(i32 pid);
+    u32 yield(u32 current_esp);
+    u32 exit_current(u32 current_esp);
+    [[noreturn]] void start();
