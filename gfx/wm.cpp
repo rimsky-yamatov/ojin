@@ -137,3 +137,7 @@ namespace {
                 win.h + TITLEBAR_H + 2,
                 COL_BORDER
             );
+
+            fb::blit(
+                win.x,
+                win.y,
