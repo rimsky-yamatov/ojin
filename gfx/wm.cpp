@@ -164,3 +164,4 @@ namespace {
             TASKBAR_H,
             g_menu_open ? COL_ACCENT : 0x2a2230
         );
+
