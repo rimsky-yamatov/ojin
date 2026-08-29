@@ -259,3 +259,4 @@ bool create_file(const char* path) {
     if (!dir_add_entry(parent, name, idx, TYPE_FILE)) { g_inodes[idx].type = TYPE_FREE; write_inode(idx); return false; }
     return true;
 }
+bool remove(const char* path) {
