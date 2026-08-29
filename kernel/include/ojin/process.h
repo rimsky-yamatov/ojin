@@ -34,3 +34,6 @@ namespace process {
     // Returns true once the pause depth has returned to zero (i.e. this was
     // the outermost pause) -- callers use this to know when it's actually
     // safe to cli again, since a nested caller's own guard must not disable
+    // interrupts out from under an enclosing guard that still expects them on.
+    bool resume_scheduling();
+}
