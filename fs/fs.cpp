@@ -247,3 +247,6 @@ bool mkdir(const char* path) {
 }
 bool create_file(const char* path) {
     u32 parent; char name[MAX_NAME + 1];
+    if (!resolve_parent(path, parent, name)) return false;
+    if (g_inodes[parent].type != TYPE_DIR) return false;
+    if (dir_find(parent, name) != NOT_FOUND) return false;
