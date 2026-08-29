@@ -30,3 +30,7 @@ namespace process {
     // the outer ISR stub's own stack-frame handoff. Caller must re-enable
     // interrupts themselves (sti) after pausing, and should restore them
     // (cli) before unpausing.
+    void pause_scheduling();
+    // Returns true once the pause depth has returned to zero (i.e. this was
+    // the outermost pause) -- callers use this to know when it's actually
+    // safe to cli again, since a nested caller's own guard must not disable
