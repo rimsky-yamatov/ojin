@@ -1,3 +1,7 @@
 #include "ojin/idt.h"
 #include "ojin/serial.h"
 #include "ojin/process.h"
+#include "ojin/pit.h"
+#include "ojin/fs.h"
+#include "ojin/heap.h"
+#include "ojin/net.h"
