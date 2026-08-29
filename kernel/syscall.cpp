@@ -9,3 +9,11 @@
 #include "syscall_defs.h"
 #include "liteclib.h"
 
+namespace {
+    constexpr u32 USER_MIN = 0x00400000, USER_MAX = 0x48000000;
+    bool valid_user_range(u32 addr, u32 len) {
+        if (addr < USER_MIN || addr >= USER_MAX) return false;
+        if (len > USER_MAX) return false;
+        if (addr + len > USER_MAX) return false;
+        return true;
+    }
