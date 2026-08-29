@@ -202,3 +202,7 @@ namespace {
             tx += tw + 5;
         }
 
+        if (g_menu_open) {
+            i32 menu_h = LAUNCHER_COUNT * MENU_ITEM_H;
+            i32 menu_y = sh - TASKBAR_H - menu_h;
+
