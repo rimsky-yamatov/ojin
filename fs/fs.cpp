@@ -267,3 +267,6 @@ bool remove(const char* path) {
     if (!resolve_parent(path, parent, name)) return false;
     if (!dir_remove_entry(parent, name)) return false;
     Inode& inode = g_inodes[idx];
+    for (int i = 0; i < 12; i++) if (inode.direct[i]) { free_block(inode.direct[i]); inode.direct[i] = 0; }
+    if (inode.indirect) {
+        constexpr u32 PTRS_PER_BLOCK = BLOCK_SIZE / sizeof(u32);
