@@ -174,3 +174,5 @@ namespace {
             false
         );
 
+        i32 tx = MENU_BTN_W + 6;
+
