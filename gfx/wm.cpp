@@ -190,3 +190,7 @@ namespace {
                 COL_TASKBAR_ITEM
             );
 
+            fb::draw_text(
+                tx + 5,
+                sh - TASKBAR_H + 7,
+                win.title,
