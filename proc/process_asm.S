@@ -4,3 +4,8 @@
 enter_first_process:
     mov 4(%esp), %eax
     mov %eax, %esp
+    pop %eax
+    mov %ax, %ds
+    mov %ax, %es
+    mov %ax, %fs
+    # TODO
