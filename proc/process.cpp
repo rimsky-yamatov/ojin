@@ -39,3 +39,5 @@ namespace {
         u32 next = pick_next();
         return next ? next : current_esp;
     }
+}
+
