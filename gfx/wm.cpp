@@ -149,3 +149,10 @@ namespace {
 
         i32 sh = (i32)fb::height();
 
+        fb::fill_rect(
+            0,
+            sh - TASKBAR_H,
+            (i32)fb::width(),
+            TASKBAR_H,
+            COL_TASKBAR
+        );
