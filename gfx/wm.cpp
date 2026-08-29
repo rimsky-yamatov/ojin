@@ -182,3 +182,10 @@ namespace {
 
             i32 tw = 130;
 
+            fb::fill_rect(
+                tx,
+                sh - TASKBAR_H + 3,
+                tw,
+                TASKBAR_H - 6,
+                COL_TASKBAR_ITEM
+            );
