@@ -147,3 +147,5 @@ namespace {
             );
         }
 
+        i32 sh = (i32)fb::height();
+
