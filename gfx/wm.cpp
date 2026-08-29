@@ -156,3 +156,4 @@ namespace {
             TASKBAR_H,
             COL_TASKBAR
         );
+
