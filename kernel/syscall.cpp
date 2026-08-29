@@ -5,3 +5,6 @@
 #include "ojin/fs.h"
 #include "ojin/heap.h"
 #include "ojin/net.h"
+#include "wm.h"
+#include "syscall_defs.h"
+#include "liteclib.h"
