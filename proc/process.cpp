@@ -64,3 +64,7 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
         memset((void*)frame, 0, pmm::FRAME_SIZE);
         paging::map_page(le.page_dir_phys, va, frame, paging::PTE_USER | paging::PTE_WRITABLE);
     }
+    {
+        u32 frame = pmm::alloc_frame();
+        if (!frame) { serial::printf("[ojin] process: OOM arg page\n"); return -1; }
+        memset((void*)frame, 0, pmm::FRAME_SIZE);
