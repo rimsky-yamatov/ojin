@@ -263,3 +263,7 @@ bool remove(const char* path) {
     u32 idx = resolve_path(path);
     if (idx == NOT_FOUND || idx == ROOT_INODE) return false;
     if (g_inodes[idx].type == TYPE_DIR && !dir_is_empty(idx)) return false;
+    u32 parent; char name[MAX_NAME + 1];
+    if (!resolve_parent(path, parent, name)) return false;
+    if (!dir_remove_entry(parent, name)) return false;
+    Inode& inode = g_inodes[idx];
