@@ -279,3 +279,4 @@ bool remove(const char* path) {
     write_inode(idx);
     return true;
 }
+bool exists(const char* path) { return resolve_path(path) != NOT_FOUND; }
