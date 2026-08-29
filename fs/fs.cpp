@@ -260,3 +260,6 @@ bool create_file(const char* path) {
     return true;
 }
 bool remove(const char* path) {
+    u32 idx = resolve_path(path);
+    if (idx == NOT_FOUND || idx == ROOT_INODE) return false;
+    if (g_inodes[idx].type == TYPE_DIR && !dir_is_empty(idx)) return false;
