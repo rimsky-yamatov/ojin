@@ -26,3 +26,8 @@ Requires: gcc-multilib/g++-multilib, grub-pc-bin, xorriso, mtools.
 ## What's inside
 - i386 protected-mode kernel in freestanding C++17: GDT/IDT/PIC/PIT,
   physical/virtual memory management (paging), a heap allocator
+- Drivers: PS/2 keyboard + mouse, ATA (PIO) disk, PCI enumeration,
+  RTL8139 NIC, UHCI USB controller
+- OjinFS: a custom block filesystem (superblock/bitmap/inodes, direct +
+  indirect blocks), formats itself on first boot
+- ELF32 loader, preemptive round-robin process scheduler, syscall ABI
