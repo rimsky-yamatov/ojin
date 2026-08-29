@@ -189,3 +189,4 @@ namespace {
                 TASKBAR_H - 6,
                 COL_TASKBAR_ITEM
             );
+
