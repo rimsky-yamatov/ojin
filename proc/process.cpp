@@ -36,3 +36,6 @@ namespace {
             g_processes[g_current_idx].saved_esp = current_esp;
             g_processes[g_current_idx].state = ProcState::READY;
         }
+        u32 next = pick_next();
+        return next ? next : current_esp;
+    }
