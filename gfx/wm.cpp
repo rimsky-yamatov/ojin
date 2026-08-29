@@ -141,3 +141,8 @@ namespace {
             fb::blit(
                 win.x,
                 win.y,
+                win.w,
+                win.h,
+                win.pixels
+            );
+        }
