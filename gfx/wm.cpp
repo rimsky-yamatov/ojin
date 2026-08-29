@@ -198,3 +198,7 @@ namespace {
                 0,
                 false
             );
+
+            tx += tw + 5;
+        }
+    // FIXME
