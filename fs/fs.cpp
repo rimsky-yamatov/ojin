@@ -227,3 +227,6 @@ bool init() {
         for (u32 b = 0; b < g_sb.inode_table_blocks; b++) read_block(g_sb.inode_table_start + b, (u8*)g_inodes + (u64)b * BLOCK_SIZE);
         serial::printf("[ojin] fs: mounted existing OjinFS - total_blocks=%d\n", g_sb.total_blocks);
     }
+    memset(g_open_files, 0, sizeof(g_open_files));
+    return true;
+}
