@@ -201,4 +201,3 @@ namespace {
 
             tx += tw + 5;
         }
-    // FIXME
