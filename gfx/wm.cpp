@@ -176,3 +176,7 @@ namespace {
 
         i32 tx = MENU_BTN_W + 6;
 
+        for (int i = 0; i < g_z_count; i++) {
+            Window& win = g_windows[g_z_order[i]];
+            if (!win.valid) continue;
+
