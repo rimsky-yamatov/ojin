@@ -57,3 +57,7 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
     LoadedElf le = elf::load(elf_data, elf_size);
     if (!le.ok) { serial::printf("[ojin] process: elf load failed for %s\n", name); return -1; }
 
+    u32 stack_bottom = USER_STACK_TOP - USER_STACK_SIZE;
+    for (u32 va = stack_bottom; va < USER_STACK_TOP; va += pmm::FRAME_SIZE) {
+        u32 frame = pmm::alloc_frame();
+        if (!frame) { serial::printf("[ojin] process: OOM user stack\n"); return -1; }
