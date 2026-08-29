@@ -237,3 +237,6 @@ bool mkdir(const char* path) {
     if (g_inodes[parent].type != TYPE_DIR) return false;
     if (dir_find(parent, name) != NOT_FOUND) return false;
     u32 idx = alloc_inode();
+    if (idx == NOT_FOUND) return false;
+    g_inodes[idx].type = TYPE_DIR; g_inodes[idx].size = 0;
+    memset(g_inodes[idx].direct, 0, sizeof(g_inodes[idx].direct));
