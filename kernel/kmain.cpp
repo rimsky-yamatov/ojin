@@ -98,3 +98,5 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     serial::printf("[test] pmm: %s\n", test_pmm() ? "PASS" : "FAIL");
     serial::printf("[test] heap: %s\n", test_heap() ? "PASS" : "FAIL");
     serial::printf("[test] ata: %s\n", test_ata() ? "PASS" : "FAIL");
+
+    fs::init();
