@@ -56,3 +56,4 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
 
     LoadedElf le = elf::load(elf_data, elf_size);
     if (!le.ok) { serial::printf("[ojin] process: elf load failed for %s\n", name); return -1; }
+
