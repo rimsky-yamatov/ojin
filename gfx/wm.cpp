@@ -227,3 +227,8 @@ namespace {
                     10,
                     menu_y + i * MENU_ITEM_H + 6,
                     LAUNCHER[i].label,
+                    0xf0eef2,
+                    0,
+                    false
+                );
+            }
