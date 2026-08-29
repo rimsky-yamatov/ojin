@@ -283,3 +283,6 @@ bool exists(const char* path) { return resolve_path(path) != NOT_FOUND; }
 bool stat(const char* path, u32& type_out, u32& size_out) {
     u32 idx = resolve_path(path);
     if (idx == NOT_FOUND) return false;
+    type_out = g_inodes[idx].type; size_out = g_inodes[idx].size;
+    return true;
+}
