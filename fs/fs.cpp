@@ -275,3 +275,7 @@ bool remove(const char* path) {
         for (u32 i = 0; i < PTRS_PER_BLOCK; i++) if (ptrs[i]) free_block(ptrs[i]);
         free_block(inode.indirect); inode.indirect = 0;
     }
+    inode.type = TYPE_FREE; inode.size = 0;
+    write_inode(idx);
+    return true;
+}
