@@ -217,3 +217,6 @@ bool init() {
         memset(g_inodes, 0, g_sb.inode_table_blocks * BLOCK_SIZE);
         g_inodes[ROOT_INODE].type = TYPE_DIR;
         memset(sb_buf, 0, BLOCK_SIZE);
+        memcpy(sb_buf, &g_sb, sizeof(Superblock));
+        write_block(0, sb_buf);
+        flush_bitmap();
