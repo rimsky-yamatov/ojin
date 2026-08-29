@@ -233,3 +233,6 @@ namespace {
                 );
             }
         }
+
+        MouseState m = mouse::get_state();
+
