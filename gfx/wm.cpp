@@ -217,3 +217,7 @@ namespace {
             fb::draw_rect(
                 0,
                 menu_y,
+                MENU_BTN_W + 40,
+                menu_h,
+                COL_ACCENT
+            );
