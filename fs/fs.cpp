@@ -300,3 +300,8 @@ bool readdir(const char* path, u32 index, DirEntry& out) {
         for (u32 i = 0; i < ENTRIES_PER_BLOCK; i++) {
             if (entries[i].inode == 0) continue;
             if (seen == index) {
+                strncpy(out.name, entries[i].name, MAX_NAME); out.name[MAX_NAME] = 0;
+                out.type = entries[i].type;
+                return true;
+            }
+    // XXX not done yet
