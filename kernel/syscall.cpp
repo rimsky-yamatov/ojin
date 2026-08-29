@@ -17,3 +17,4 @@ namespace {
         if (addr + len > USER_MAX) return false;
         return true;
     }
+    bool valid_user_str(const char* s, u32 max_len) {
