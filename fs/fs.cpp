@@ -245,3 +245,5 @@ bool mkdir(const char* path) {
     if (!dir_add_entry(parent, name, idx, TYPE_DIR)) { g_inodes[idx].type = TYPE_FREE; write_inode(idx); return false; }
     return true;
 }
+bool create_file(const char* path) {
+    u32 parent; char name[MAX_NAME + 1];
