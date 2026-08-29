@@ -160,3 +160,7 @@ namespace {
         fb::fill_rect(
             0,
             sh - TASKBAR_H,
+            MENU_BTN_W,
+            TASKBAR_H,
+            g_menu_open ? COL_ACCENT : 0x2a2230
+        );
