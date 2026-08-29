@@ -236,3 +236,7 @@ namespace {
 
         MouseState m = mouse::get_state();
 
+        fb::fill_rect(
+            m.x,
+            m.y,
+            2,
