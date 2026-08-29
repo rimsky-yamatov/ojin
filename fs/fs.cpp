@@ -224,3 +224,6 @@ bool init() {
         serial::printf("[ojin] fs: formatted fresh OjinFS - total_blocks=%d data_start=%d inodes=%d\n", g_sb.total_blocks, g_sb.data_start, g_sb.inode_count);
     } else {
         for (u32 b = 0; b < g_sb.bitmap_blocks; b++) read_block(g_sb.bitmap_start + b, g_bitmap + (u64)b * BLOCK_SIZE);
+        for (u32 b = 0; b < g_sb.inode_table_blocks; b++) read_block(g_sb.inode_table_start + b, (u8*)g_inodes + (u64)b * BLOCK_SIZE);
+        serial::printf("[ojin] fs: mounted existing OjinFS - total_blocks=%d\n", g_sb.total_blocks);
+    }
