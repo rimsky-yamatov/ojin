@@ -170,3 +170,7 @@ namespace {
             sh - TASKBAR_H + 7,
             "Applications",
             g_menu_open ? 0x1a151a : COL_ACCENT,
+            0,
+            false
+        );
+
