@@ -165,3 +165,8 @@ namespace {
             g_menu_open ? COL_ACCENT : 0x2a2230
         );
 
+        fb::draw_text(
+            10,
+            sh - TASKBAR_H + 7,
+            "Applications",
+            g_menu_open ? 0x1a151a : COL_ACCENT,
