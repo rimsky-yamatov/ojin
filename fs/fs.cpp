@@ -230,3 +230,7 @@ bool init() {
     memset(g_open_files, 0, sizeof(g_open_files));
     return true;
 }
+
+bool mkdir(const char* path) {
+    u32 parent; char name[MAX_NAME + 1];
+    if (!resolve_parent(path, parent, name)) return false;
