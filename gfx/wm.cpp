@@ -194,3 +194,7 @@ namespace {
                 tx + 5,
                 sh - TASKBAR_H + 7,
                 win.title,
+                COL_TITLEBAR_TEXT,
+                0,
+                false
+            );
