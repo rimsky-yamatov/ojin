@@ -134,3 +134,6 @@ namespace {
                 win.x - 1,
                 win.y - TITLEBAR_H - 1,
                 win.w + 2,
+                win.h + TITLEBAR_H + 2,
+                COL_BORDER
+            );
