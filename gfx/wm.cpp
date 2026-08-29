@@ -213,3 +213,7 @@ namespace {
                 menu_h,
                 0x241d28
             );
+
+            fb::draw_rect(
+                0,
+                menu_y,
