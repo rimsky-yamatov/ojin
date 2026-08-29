@@ -41,3 +41,6 @@ namespace {
     }
 }
 
+extern "C" void enter_first_process(u32 esp);
+
+    // TODO: finish this
