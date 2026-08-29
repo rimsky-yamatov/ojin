@@ -8,4 +8,3 @@ enter_first_process:
     mov %ax, %ds
     mov %ax, %es
     mov %ax, %fs
-    # TODO
