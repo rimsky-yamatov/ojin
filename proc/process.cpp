@@ -53,3 +53,6 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
     int slot = -1;
     for (int i = 0; i < MAX_PROCESSES; i++) if (g_processes[i].state == ProcState::UNUSED) { slot = i; break; }
     if (slot < 0) { serial::printf("[ojin] process: table full\n"); return -1; }
+
+    LoadedElf le = elf::load(elf_data, elf_size);
+    if (!le.ok) { serial::printf("[ojin] process: elf load failed for %s\n", name); return -1; }
