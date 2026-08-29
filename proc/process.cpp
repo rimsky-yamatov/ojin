@@ -49,3 +49,7 @@ void init() {
     idt_set_schedule_hook(schedule_hook);
     serial::printf("[ojin] process: scheduler hook installed\n");
 }
+i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg) {
+    int slot = -1;
+    for (int i = 0; i < MAX_PROCESSES; i++) if (g_processes[i].state == ProcState::UNUSED) { slot = i; break; }
+    if (slot < 0) { serial::printf("[ojin] process: table full\n"); return -1; }
