@@ -18,3 +18,8 @@ namespace {
         return true;
     }
     bool valid_user_str(const char* s, u32 max_len) {
+        u32 addr = (u32)s;
+        if (addr < USER_MIN || addr >= USER_MAX) return false;
+        for (u32 i = 0; i < max_len; i++) { if (addr + i >= USER_MAX) return false; if (s[i] == 0) return true; }
+        return false;
+    }
