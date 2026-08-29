@@ -286,3 +286,7 @@ bool stat(const char* path, u32& type_out, u32& size_out) {
     type_out = g_inodes[idx].type; size_out = g_inodes[idx].size;
     return true;
 }
+bool readdir(const char* path, u32 index, DirEntry& out) {
+    u32 idx = resolve_path(path);
+    if (idx == NOT_FOUND || g_inodes[idx].type != TYPE_DIR) return false;
+    Inode& dir = g_inodes[idx];
