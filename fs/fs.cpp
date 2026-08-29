@@ -270,3 +270,8 @@ bool remove(const char* path) {
     for (int i = 0; i < 12; i++) if (inode.direct[i]) { free_block(inode.direct[i]); inode.direct[i] = 0; }
     if (inode.indirect) {
         constexpr u32 PTRS_PER_BLOCK = BLOCK_SIZE / sizeof(u32);
+        static u32 ptrs[PTRS_PER_BLOCK];
+        read_block(inode.indirect, ptrs);
+        for (u32 i = 0; i < PTRS_PER_BLOCK; i++) if (ptrs[i]) free_block(ptrs[i]);
+        free_block(inode.indirect); inode.indirect = 0;
+    }
