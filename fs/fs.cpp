@@ -250,3 +250,7 @@ bool create_file(const char* path) {
     if (!resolve_parent(path, parent, name)) return false;
     if (g_inodes[parent].type != TYPE_DIR) return false;
     if (dir_find(parent, name) != NOT_FOUND) return false;
+    u32 idx = alloc_inode();
+    if (idx == NOT_FOUND) return false;
+    g_inodes[idx].type = TYPE_FILE; g_inodes[idx].size = 0;
+    memset(g_inodes[idx].direct, 0, sizeof(g_inodes[idx].direct));
