@@ -304,3 +304,6 @@ bool readdir(const char* path, u32 index, DirEntry& out) {
                 out.type = entries[i].type;
                 return true;
             }
+            seen++;
+        }
+    }
