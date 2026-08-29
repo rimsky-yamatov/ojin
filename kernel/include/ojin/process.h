@@ -24,3 +24,6 @@ namespace process {
     u32 yield(u32 current_esp);
     u32 exit_current(u32 current_esp);
     [[noreturn]] void start();
+    // Lets IRQs fire (and simple handlers like the PIT tick counter or NIC
+    // polling run) during a blocking syscall, WITHOUT letting the scheduler
+    // actually switch processes -- a nested mid-syscall switch would corrupt
