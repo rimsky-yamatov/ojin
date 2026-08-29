@@ -100,3 +100,4 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     serial::printf("[test] ata: %s\n", test_ata() ? "PASS" : "FAIL");
 
     fs::init();
+
