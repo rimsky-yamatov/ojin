@@ -240,3 +240,8 @@ bool mkdir(const char* path) {
     if (idx == NOT_FOUND) return false;
     g_inodes[idx].type = TYPE_DIR; g_inodes[idx].size = 0;
     memset(g_inodes[idx].direct, 0, sizeof(g_inodes[idx].direct));
+    g_inodes[idx].indirect = 0;
+    write_inode(idx);
+    if (!dir_add_entry(parent, name, idx, TYPE_DIR)) { g_inodes[idx].type = TYPE_FREE; write_inode(idx); return false; }
+    return true;
+}
