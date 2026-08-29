@@ -43,3 +43,9 @@ namespace {
 
 extern "C" void enter_first_process(u32 esp);
 
+namespace process {
+void init() {
+    memset(g_processes, 0, sizeof(g_processes));
+    idt_set_schedule_hook(schedule_hook);
+    serial::printf("[ojin] process: scheduler hook installed\n");
+}
