@@ -290,3 +290,6 @@ bool readdir(const char* path, u32 index, DirEntry& out) {
     u32 idx = resolve_path(path);
     if (idx == NOT_FOUND || g_inodes[idx].type != TYPE_DIR) return false;
     Inode& dir = g_inodes[idx];
+    u32 num_blocks = (dir.size + BLOCK_SIZE - 1) / BLOCK_SIZE;
+    static DiskDirEntry entries[ENTRIES_PER_BLOCK];
+    u32 seen = 0;
