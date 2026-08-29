@@ -206,3 +206,7 @@ namespace {
             i32 menu_h = LAUNCHER_COUNT * MENU_ITEM_H;
             i32 menu_y = sh - TASKBAR_H - menu_h;
 
+            fb::fill_rect(
+                0,
+                menu_y,
+                MENU_BTN_W + 40,
