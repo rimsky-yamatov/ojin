@@ -101,3 +101,9 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
 
     fs::init();
 
+    if (!fs::exists("/home")) fs::mkdir("/home");
+    if (!fs::exists("/home/ojin")) fs::mkdir("/home/ojin");
+    if (!fs::exists("/home/ojin/Desktop")) fs::mkdir("/home/ojin/Desktop");
+    if (!fs::exists("/home/ojin/Documents")) fs::mkdir("/home/ojin/Documents");
+    if (!fs::exists("/home/ojin/Pictures")) fs::mkdir("/home/ojin/Pictures");
+    if (!fs::exists("/home/ojin/Downloads")) fs::mkdir("/home/ojin/Downloads");
