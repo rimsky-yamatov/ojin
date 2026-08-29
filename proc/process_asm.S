@@ -12,3 +12,5 @@ enter_first_process:
     popa
     add $8, %esp
     iret
+
+.section .note.GNU-stack,"",@progbits
