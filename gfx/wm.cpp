@@ -157,3 +157,6 @@ namespace {
             COL_TASKBAR
         );
 
+        fb::fill_rect(
+            0,
+            sh - TASKBAR_H,
