@@ -222,3 +222,8 @@ namespace {
                 COL_ACCENT
             );
 
+            for (int i = 0; i < LAUNCHER_COUNT; i++) {
+                fb::draw_text(
+                    10,
+                    menu_y + i * MENU_ITEM_H + 6,
+                    LAUNCHER[i].label,
