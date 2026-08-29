@@ -27,3 +27,6 @@ namespace process {
     // Lets IRQs fire (and simple handlers like the PIT tick counter or NIC
     // polling run) during a blocking syscall, WITHOUT letting the scheduler
     // actually switch processes -- a nested mid-syscall switch would corrupt
+    // the outer ISR stub's own stack-frame handoff. Caller must re-enable
+    // interrupts themselves (sti) after pausing, and should restore them
+    // (cli) before unpausing.
