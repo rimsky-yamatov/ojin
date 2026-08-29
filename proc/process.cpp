@@ -30,3 +30,9 @@ namespace {
         }
         return 0;
     }
+    extern "C" u32 schedule_hook(u32 current_esp) {
+        if (!g_scheduling_enabled || g_scheduling_pause_depth > 0) return current_esp;
+        if (g_current_idx >= 0 && g_processes[g_current_idx].state == ProcState::RUNNING) {
+            g_processes[g_current_idx].saved_esp = current_esp;
+            g_processes[g_current_idx].state = ProcState::READY;
+        }
