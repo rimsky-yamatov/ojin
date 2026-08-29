@@ -210,3 +210,6 @@ namespace {
                 0,
                 menu_y,
                 MENU_BTN_W + 40,
+                menu_h,
+                0x241d28
+            );
