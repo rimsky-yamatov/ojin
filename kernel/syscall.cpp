@@ -23,3 +23,5 @@ namespace {
         for (u32 i = 0; i < max_len; i++) { if (addr + i >= USER_MAX) return false; if (s[i] == 0) return true; }
         return false;
     }
+    void* load_whole_file(const char* path, u32& out_size) {
+        u32 type, size;
