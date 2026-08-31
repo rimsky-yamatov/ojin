@@ -316,3 +316,9 @@ int open(const char* path, bool create_if_missing) {
         idx = resolve_path(path);
         if (idx == NOT_FOUND) return -1;
     }
+    if (g_inodes[idx].type != TYPE_FILE) return -1;
+    for (int i = 0; i < MAX_OPEN_FILES; i++) {
+        if (!g_open_files[i].valid) {
+            g_open_files[i].valid = true; g_open_files[i].inode_idx = idx; g_open_files[i].offset = 0;
+            return i;
+        }
