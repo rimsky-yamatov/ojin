@@ -322,3 +322,5 @@ int open(const char* path, bool create_if_missing) {
             g_open_files[i].valid = true; g_open_files[i].inode_idx = idx; g_open_files[i].offset = 0;
             return i;
         }
+    }
+    // XXX not done yet
