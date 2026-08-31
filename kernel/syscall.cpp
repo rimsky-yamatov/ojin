@@ -25,3 +25,6 @@ namespace {
     }
     void* load_whole_file(const char* path, u32& out_size) {
         u32 type, size;
+        if (!fs::stat(path, type, size) || type != fs::TYPE_FILE) return nullptr;
+        void* buf = heap::kmalloc(size ? size : 1);
+        if (!buf) return nullptr;
