@@ -243,4 +243,3 @@ namespace {
             12,
             0xffffff
         );
-    // TODO: finish this
