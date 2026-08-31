@@ -68,3 +68,8 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
         u32 frame = pmm::alloc_frame();
         if (!frame) { serial::printf("[ojin] process: OOM arg page\n"); return -1; }
         memset((void*)frame, 0, pmm::FRAME_SIZE);
+        if (arg) {
+            u32 n = (u32)strlen(arg);
+            if (n > pmm::FRAME_SIZE - 1) n = pmm::FRAME_SIZE - 1;
+            memcpy((void*)frame, arg, n);
+        }
