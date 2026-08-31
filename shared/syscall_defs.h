@@ -14,3 +14,7 @@ enum SyscallNo : uint32_t {
     SYS_NET_PING = 40, SYS_NET_MYIP = 41, SYS_NET_HTTP_GET = 42,
 };
 
+struct SysDirEntry { char name[28]; uint32_t type; };
+struct SysEvent {
+    uint32_t kind;
+    char key_ascii; uint8_t key_special; uint8_t key_pressed;
