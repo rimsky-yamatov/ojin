@@ -13,3 +13,4 @@ enum SyscallNo : uint32_t {
     SYS_EXEC = 30,
     SYS_NET_PING = 40, SYS_NET_MYIP = 41, SYS_NET_HTTP_GET = 42,
 };
+
