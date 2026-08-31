@@ -247,3 +247,7 @@ namespace {
         fb::fill_rect(
             m.x,
             m.y,
+            12,
+            2,
+            0xffffff
+        );
