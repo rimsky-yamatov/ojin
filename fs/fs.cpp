@@ -309,3 +309,7 @@ bool readdir(const char* path, u32 index, DirEntry& out) {
     }
     return false;
 }
+int open(const char* path, bool create_if_missing) {
+    u32 idx = resolve_path(path);
+    if (idx == NOT_FOUND) {
+        if (!create_if_missing || !create_file(path)) return -1;
