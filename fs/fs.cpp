@@ -307,3 +307,5 @@ bool readdir(const char* path, u32 index, DirEntry& out) {
             seen++;
         }
     }
+    return false;
+}
