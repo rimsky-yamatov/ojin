@@ -254,3 +254,6 @@ namespace {
 
         fb::end_frame();
     }
+}
+
+namespace wm {
