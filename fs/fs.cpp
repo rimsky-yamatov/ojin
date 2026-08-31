@@ -323,4 +323,3 @@ int open(const char* path, bool create_if_missing) {
             return i;
         }
     }
-    // XXX not done yet
