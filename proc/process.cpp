@@ -73,3 +73,5 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
             if (n > pmm::FRAME_SIZE - 1) n = pmm::FRAME_SIZE - 1;
             memcpy((void*)frame, arg, n);
         }
+        paging::map_page(le.page_dir_phys, ARG_PAGE_ADDR, frame, paging::PTE_USER);
+    }
