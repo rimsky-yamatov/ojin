@@ -251,3 +251,6 @@ namespace {
             2,
             0xffffff
         );
+
+        fb::end_frame();
+    }
