@@ -263,4 +263,3 @@ void init() {
     g_z_count = 0;
     composite();
 }
-    // XXX not done yet
