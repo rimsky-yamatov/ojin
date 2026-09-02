@@ -28,3 +28,6 @@ namespace {
         if (!fs::stat(path, type, size) || type != fs::TYPE_FILE) return nullptr;
         void* buf = heap::kmalloc(size ? size : 1);
         if (!buf) return nullptr;
+        int fd = fs::open(path, false);
+        if (fd < 0) { heap::kfree(buf); return nullptr; }
+        u32 got = fs::read(fd, buf, size);
