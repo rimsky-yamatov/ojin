@@ -258,3 +258,9 @@ namespace {
 
 namespace wm {
 
+void init() {
+    memset(g_windows, 0, sizeof(g_windows));
+    g_z_count = 0;
+    composite();
+}
+    // XXX not done yet
