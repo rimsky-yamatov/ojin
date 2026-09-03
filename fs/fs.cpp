@@ -330,3 +330,6 @@ u32 read(int handle, void* buf, u32 len) {
     OpenFile& f = g_open_files[handle];
     Inode& inode = g_inodes[f.inode_idx];
     if (f.offset >= inode.size) return 0;
+    u32 remaining = inode.size - f.offset;
+    u32 to_read = (len < remaining) ? len : remaining;
+    u32 done = 0; u8* out = (u8*)buf;
