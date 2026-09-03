@@ -263,3 +263,6 @@ void init() {
     g_z_count = 0;
     composite();
 }
+
+void tick() {
+    KeyEvent kev;
