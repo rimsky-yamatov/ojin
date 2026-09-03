@@ -31,3 +31,8 @@ namespace {
         int fd = fs::open(path, false);
         if (fd < 0) { heap::kfree(buf); return nullptr; }
         u32 got = fs::read(fd, buf, size);
+        fs::close(fd);
+        if (got != size) { heap::kfree(buf); return nullptr; }
+        out_size = size;
+        return buf;
+    }
