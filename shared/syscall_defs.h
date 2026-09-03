@@ -18,3 +18,7 @@ struct SysDirEntry { char name[28]; uint32_t type; };
 struct SysEvent {
     uint32_t kind;
     char key_ascii; uint8_t key_special; uint8_t key_pressed;
+    uint8_t key_shift, key_ctrl, key_alt;
+    int32_t mouse_x, mouse_y;
+    uint8_t mouse_left, mouse_right, mouse_middle;
+};
