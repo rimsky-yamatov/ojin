@@ -333,3 +333,6 @@ u32 read(int handle, void* buf, u32 len) {
     u32 remaining = inode.size - f.offset;
     u32 to_read = (len < remaining) ? len : remaining;
     u32 done = 0; u8* out = (u8*)buf;
+    static u8 blockbuf[BLOCK_SIZE];
+    while (done < to_read) {
+        u32 fbi = f.offset / BLOCK_SIZE, off = f.offset % BLOCK_SIZE;
