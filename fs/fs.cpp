@@ -336,3 +336,7 @@ u32 read(int handle, void* buf, u32 len) {
     static u8 blockbuf[BLOCK_SIZE];
     while (done < to_read) {
         u32 fbi = f.offset / BLOCK_SIZE, off = f.offset % BLOCK_SIZE;
+        u32 chunk = BLOCK_SIZE - off;
+        if (chunk > to_read - done) chunk = to_read - done;
+        u32 blk = block_for_index(inode, fbi, false);
+        if (blk) { read_block(blk, blockbuf); memcpy(out, blockbuf + off, chunk); }
