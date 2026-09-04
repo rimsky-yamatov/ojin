@@ -340,3 +340,6 @@ u32 read(int handle, void* buf, u32 len) {
         if (chunk > to_read - done) chunk = to_read - done;
         u32 blk = block_for_index(inode, fbi, false);
         if (blk) { read_block(blk, blockbuf); memcpy(out, blockbuf + off, chunk); }
+        else memset(out, 0, chunk);
+        out += chunk; f.offset += chunk; done += chunk;
+    }
