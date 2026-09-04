@@ -271,3 +271,8 @@ void tick() {
         if (g_z_count > 0) {
             Window& win = g_windows[g_z_order[g_z_count - 1]];
 
+            if (win.valid) {
+                SysEvent ev{};
+                ev.kind = EVT_KEY;
+                ev.key_ascii = kev.ascii;
+                ev.key_special = kev.special;
