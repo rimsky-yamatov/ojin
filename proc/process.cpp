@@ -79,3 +79,4 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
     void* kstack = heap::kmalloc(KERNEL_STACK_SIZE);
     if (!kstack) { serial::printf("[ojin] process: OOM kernel stack\n"); return -1; }
     u32 kstack_top = (u32)kstack + KERNEL_STACK_SIZE;
+
