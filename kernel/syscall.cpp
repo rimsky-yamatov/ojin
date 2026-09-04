@@ -36,3 +36,5 @@ namespace {
         out_size = size;
         return buf;
     }
+}
+
