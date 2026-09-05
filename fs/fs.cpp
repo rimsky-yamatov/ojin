@@ -343,3 +343,5 @@ u32 read(int handle, void* buf, u32 len) {
         else memset(out, 0, chunk);
         out += chunk; f.offset += chunk; done += chunk;
     }
+    return done;
+}
