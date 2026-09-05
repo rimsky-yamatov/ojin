@@ -80,3 +80,8 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
     if (!kstack) { serial::printf("[ojin] process: OOM kernel stack\n"); return -1; }
     u32 kstack_top = (u32)kstack + KERNEL_STACK_SIZE;
 
+    Registers* regs = (Registers*)(kstack_top - sizeof(Registers));
+    memset(regs, 0, sizeof(Registers));
+    regs->ds = SEL_USER_DATA;
+    regs->eip = le.entry_point;
+    regs->cs = SEL_USER_CODE;
