@@ -276,3 +276,9 @@ void tick() {
                 ev.kind = EVT_KEY;
                 ev.key_ascii = kev.ascii;
                 ev.key_special = kev.special;
+                ev.key_pressed = kev.pressed;
+                ev.key_shift = kev.shift;
+                ev.key_ctrl = kev.ctrl;
+                ev.key_alt = kev.alt;
+                push_event(win, ev);
+            }
