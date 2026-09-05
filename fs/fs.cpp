@@ -345,3 +345,8 @@ u32 read(int handle, void* buf, u32 len) {
     }
     return done;
 }
+u32 write(int handle, const void* buf, u32 len) {
+    if (handle < 0 || handle >= MAX_OPEN_FILES || !g_open_files[handle].valid) return 0;
+    OpenFile& f = g_open_files[handle];
+    Inode& inode = g_inodes[f.inode_idx];
+    const u8* in = (const u8*)buf;
