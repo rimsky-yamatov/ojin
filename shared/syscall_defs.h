@@ -22,3 +22,6 @@ struct SysEvent {
     int32_t mouse_x, mouse_y;
     uint8_t mouse_left, mouse_right, mouse_middle;
 };
+enum { EVT_NONE = 0, EVT_KEY = 1, EVT_MOUSE = 2 };
+enum : uint8_t { OJIN_KEY_NONE=0, OJIN_KEY_ENTER, OJIN_KEY_BACKSPACE, OJIN_KEY_TAB, OJIN_KEY_ESCAPE,
+    OJIN_KEY_UP, OJIN_KEY_DOWN, OJIN_KEY_LEFT, OJIN_KEY_RIGHT, OJIN_KEY_DELETE, OJIN_KEY_HOME, OJIN_KEY_END };
