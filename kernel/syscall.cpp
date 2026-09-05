@@ -38,3 +38,8 @@ namespace {
     }
 }
 
+extern "C" u32 syscall_dispatch(Registers* regs) {
+    u32 esp = (u32)regs;
+    u32 op = regs->eax;
+    u32 a1 = regs->ebx, a2 = regs->ecx, a3 = regs->edx, a4 = regs->esi;
+    regs->eax = (u32)-1;
