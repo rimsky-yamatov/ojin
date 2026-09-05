@@ -285,3 +285,8 @@ void tick() {
         }
     }
 
+    MouseState m = mouse::get_state();
+    bool moved = (m.x != g_prev_mouse_x || m.y != g_prev_mouse_y);
+    i32 sh = (i32)fb::height();
+
+    // XXX not done yet
