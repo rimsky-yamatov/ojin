@@ -293,3 +293,8 @@ void tick() {
         if (m.y >= sh - TASKBAR_H && m.x < MENU_BTN_W) {
             g_menu_open = !g_menu_open;
             g_prev_left = m.left;
+            g_prev_mouse_x = m.x;
+            g_prev_mouse_y = m.y;
+            composite();
+            return;
+        }
