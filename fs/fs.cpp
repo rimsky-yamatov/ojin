@@ -364,3 +364,6 @@ u32 write(int handle, const void* buf, u32 len) {
         in += chunk; f.offset += chunk; done += chunk;
         if (f.offset > inode.size) inode.size = f.offset;
     }
+    write_inode(f.inode_idx);
+    return done;
+}
