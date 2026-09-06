@@ -350,3 +350,6 @@ u32 write(int handle, const void* buf, u32 len) {
     OpenFile& f = g_open_files[handle];
     Inode& inode = g_inodes[f.inode_idx];
     const u8* in = (const u8*)buf;
+    u32 done = 0;
+    static u8 blockbuf[BLOCK_SIZE];
+    while (done < len) {
