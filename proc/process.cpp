@@ -85,3 +85,6 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
     regs->ds = SEL_USER_DATA;
     regs->eip = le.entry_point;
     regs->cs = SEL_USER_CODE;
+    regs->eflags = 0x202;
+    regs->useresp = USER_STACK_TOP;
+    regs->ss = SEL_USER_DATA;
