@@ -329,3 +329,7 @@ void tick() {
 
         if (idx >= 0) {
             raise_window(idx);
+
+            if (on_title) {
+                g_drag_win = idx;
+                g_drag_off_x = m.x - g_windows[idx].x;
