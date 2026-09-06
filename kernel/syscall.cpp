@@ -53,3 +53,4 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             regs->eax = 0; return esp;
         case SYS_YIELD: return process::yield(esp);
         case SYS_GET_TICKS: regs->eax = (u32)pit::ticks(); return esp;
+
