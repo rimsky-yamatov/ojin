@@ -319,3 +319,7 @@ void tick() {
                 return;
             }
 
+            g_menu_open = false;
+        }
+    }
+
