@@ -310,3 +310,4 @@ void tick() {
 
                 if (idx >= 0 && idx < LAUNCHER_COUNT)
                     launch_app(LAUNCHER[idx].path);
+
