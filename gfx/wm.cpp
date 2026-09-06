@@ -326,3 +326,6 @@ void tick() {
     if (m.left && !g_prev_left) {
         bool on_title = false;
         i32 idx = window_at(m.x, m.y, on_title);
+
+        if (idx >= 0) {
+            raise_window(idx);
