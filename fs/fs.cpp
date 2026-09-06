@@ -360,3 +360,7 @@ u32 write(int handle, const void* buf, u32 len) {
         if (chunk > len - done) chunk = len - done;
         if (off != 0 || chunk != BLOCK_SIZE) read_block(blk, blockbuf);
         memcpy(blockbuf + off, in, chunk);
+        write_block(blk, blockbuf);
+        in += chunk; f.offset += chunk; done += chunk;
+        if (f.offset > inode.size) inode.size = f.offset;
+    }
