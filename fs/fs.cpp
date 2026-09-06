@@ -353,3 +353,6 @@ u32 write(int handle, const void* buf, u32 len) {
     u32 done = 0;
     static u8 blockbuf[BLOCK_SIZE];
     while (done < len) {
+        u32 fbi = f.offset / BLOCK_SIZE, off = f.offset % BLOCK_SIZE;
+        u32 blk = block_for_index(inode, fbi, true);
+        if (!blk) break;
