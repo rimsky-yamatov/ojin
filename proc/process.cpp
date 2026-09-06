@@ -97,3 +97,6 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
     p.saved_esp = (u32)regs;
     strncpy(p.name, name, sizeof(p.name) - 1); p.name[sizeof(p.name) - 1] = 0;
 
+    serial::printf("[ojin] process: spawned '%s' pid=%d entry=%x\n", name, p.pid, le.entry_point);
+    return (i32)p.pid;
+}
