@@ -48,3 +48,8 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
         case SYS_EXIT:
             if (Process* p = process::current()) wm::close_all_owned_by(p->pid);
             return process::exit_current(esp);
+        case SYS_DEBUG_PRINT:
+            if (valid_user_str((const char*)a1, 4096)) serial::puts((const char*)a1);
+            regs->eax = 0; return esp;
+        case SYS_YIELD: return process::yield(esp);
+        case SYS_GET_TICKS: regs->eax = (u32)pit::ticks(); return esp;
