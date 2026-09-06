@@ -311,3 +311,10 @@ void tick() {
                 if (idx >= 0 && idx < LAUNCHER_COUNT)
                     launch_app(LAUNCHER[idx].path);
 
+                g_menu_open = false;
+                g_prev_left = m.left;
+                g_prev_mouse_x = m.x;
+                g_prev_mouse_y = m.y;
+                composite();
+                return;
+            }
