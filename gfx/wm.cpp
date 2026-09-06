@@ -303,3 +303,7 @@ void tick() {
             i32 menu_h = LAUNCHER_COUNT * MENU_ITEM_H;
             i32 menu_y = sh - TASKBAR_H - menu_h;
 
+            if (m.x < MENU_BTN_W + 40 &&
+                m.y >= menu_y &&
+                m.y < menu_y + menu_h) {
+                int idx = (m.y - menu_y) / MENU_ITEM_H;
