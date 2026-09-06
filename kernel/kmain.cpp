@@ -107,3 +107,6 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     if (!fs::exists("/home/ojin/Documents")) fs::mkdir("/home/ojin/Documents");
     if (!fs::exists("/home/ojin/Pictures")) fs::mkdir("/home/ojin/Pictures");
     if (!fs::exists("/home/ojin/Downloads")) fs::mkdir("/home/ojin/Downloads");
+    if (!fs::exists("/etc")) fs::mkdir("/etc");
+    if (!fs::exists("/home/ojin/.bashrc")) {
+        static const char rc[] = "echo Welcome to Ojin.\necho Type help to see available commands.\n";
