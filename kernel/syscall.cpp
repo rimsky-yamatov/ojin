@@ -58,3 +58,8 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             if (!valid_user_str((const char*)a4, 64)) return esp;
             struct Args { i32 x, y, w, h; };
             if (!valid_user_range(a1, sizeof(Args))) return esp;
+            Args* args = (Args*)a1;
+            u32 pid = process::current() ? process::current()->pid : 0;
+            regs->eax = (u32)wm::create_window(pid, args->x, args->y, args->w, args->h, (const char*)a4);
+            return esp;
+        }
