@@ -44,3 +44,7 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
     u32 a1 = regs->ebx, a2 = regs->ecx, a3 = regs->edx, a4 = regs->esi;
     regs->eax = (u32)-1;
 
+    switch (op) {
+        case SYS_EXIT:
+            if (Process* p = process::current()) wm::close_all_owned_by(p->pid);
+            return process::exit_current(esp);
