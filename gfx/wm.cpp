@@ -337,3 +337,10 @@ void tick() {
             } else {
                 Window& win = g_windows[idx];
 
+                SysEvent ev{};
+                ev.kind = EVT_MOUSE;
+                ev.mouse_x = m.x - win.x;
+                ev.mouse_y = m.y - win.y;
+                ev.mouse_left = 1;
+                ev.mouse_right = m.right;
+                ev.mouse_middle = m.middle;
