@@ -371,3 +371,5 @@ void close(int handle) { if (handle >= 0 && handle < MAX_OPEN_FILES) g_open_file
 void seek(int handle, u32 offset) { if (handle >= 0 && handle < MAX_OPEN_FILES && g_open_files[handle].valid) g_open_files[handle].offset = offset; }
 u32 total_blocks() { return g_sb.total_blocks; }
 u32 free_blocks() { u32 n = 0; for (u32 b = 0; b < g_sb.total_blocks; b++) if (!bitmap_test(b)) n++; return n; }
+
+}
