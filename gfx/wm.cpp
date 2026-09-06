@@ -333,3 +333,6 @@ void tick() {
             if (on_title) {
                 g_drag_win = idx;
                 g_drag_off_x = m.x - g_windows[idx].x;
+                g_drag_off_y = m.y - g_windows[idx].y;
+            } else {
+                Window& win = g_windows[idx];
