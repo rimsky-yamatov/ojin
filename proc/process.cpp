@@ -96,3 +96,4 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
     p.kernel_stack_top = kstack_top;
     p.saved_esp = (u32)regs;
     strncpy(p.name, name, sizeof(p.name) - 1); p.name[sizeof(p.name) - 1] = 0;
+
