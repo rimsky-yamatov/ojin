@@ -307,3 +307,6 @@ void tick() {
                 m.y >= menu_y &&
                 m.y < menu_y + menu_h) {
                 int idx = (m.y - menu_y) / MENU_ITEM_H;
+
+                if (idx >= 0 && idx < LAUNCHER_COUNT)
+                    launch_app(LAUNCHER[idx].path);
