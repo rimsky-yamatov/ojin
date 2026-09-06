@@ -88,3 +88,7 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
     regs->eflags = 0x202;
     regs->useresp = USER_STACK_TOP;
     regs->ss = SEL_USER_DATA;
+
+    Process& p = g_processes[slot];
+    p.pid = g_next_pid++;
+    p.state = ProcState::READY;
