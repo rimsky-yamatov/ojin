@@ -356,3 +356,7 @@ u32 write(int handle, const void* buf, u32 len) {
         u32 fbi = f.offset / BLOCK_SIZE, off = f.offset % BLOCK_SIZE;
         u32 blk = block_for_index(inode, fbi, true);
         if (!blk) break;
+        u32 chunk = BLOCK_SIZE - off;
+        if (chunk > len - done) chunk = len - done;
+        if (off != 0 || chunk != BLOCK_SIZE) read_block(blk, blockbuf);
+        memcpy(blockbuf + off, in, chunk);
