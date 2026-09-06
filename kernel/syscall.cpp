@@ -63,3 +63,4 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             regs->eax = (u32)wm::create_window(pid, args->x, args->y, args->w, args->h, (const char*)a4);
             return esp;
         }
+        case SYS_WIN_CLOSE: wm::close_window((i32)a1); regs->eax = 0; return esp;
