@@ -4,3 +4,8 @@
 #include "ojin/serial.h"
 #include "liteclib.h"
 
+namespace {
+struct __attribute__((packed)) Elf32_Ehdr {
+    u8 e_ident[16]; u16 e_type, e_machine; u32 e_version, e_entry, e_phoff, e_shoff, e_flags;
+    u16 e_ehsize, e_phentsize, e_phnum, e_shentsize, e_shnum, e_shstrndx;
+};
