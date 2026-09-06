@@ -289,3 +289,7 @@ void tick() {
     bool moved = (m.x != g_prev_mouse_x || m.y != g_prev_mouse_y);
     i32 sh = (i32)fb::height();
 
+    if (m.left && !g_prev_left) {
+        if (m.y >= sh - TASKBAR_H && m.x < MENU_BTN_W) {
+            g_menu_open = !g_menu_open;
+            g_prev_left = m.left;
