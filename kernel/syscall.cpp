@@ -54,3 +54,7 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
         case SYS_YIELD: return process::yield(esp);
         case SYS_GET_TICKS: regs->eax = (u32)pit::ticks(); return esp;
 
+        case SYS_WIN_CREATE: {
+            if (!valid_user_str((const char*)a4, 64)) return esp;
+            struct Args { i32 x, y, w, h; };
+            if (!valid_user_range(a1, sizeof(Args))) return esp;
