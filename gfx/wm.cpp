@@ -353,3 +353,6 @@ void tick() {
     } else if (m.left && g_drag_win >= 0) {
         Window& win = g_windows[g_drag_win];
 
+        win.x = m.x - g_drag_off_x;
+        win.y = m.y - g_drag_off_y;
+
