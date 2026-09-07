@@ -74,3 +74,8 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
         }
         case SYS_WIN_DRAW_TEXT: {
             struct Args { i32 x, y; u32 color; };
+            if (!valid_user_range(a2, sizeof(Args)) || !valid_user_str((const char*)a3, 1024)) return esp;
+            Args* args = (Args*)a2;
+            wm::win_draw_text((i32)a1, args->x, args->y, (const char*)a3, args->color);
+            regs->eax = 0; return esp;
+        }
