@@ -18,3 +18,6 @@ constexpr u32 MIN_USER_VADDR = 0x00400000;
 namespace elf {
 LoadedElf load(const void* data, u32 size) {
     LoadedElf result{};
+    if (size < sizeof(Elf32_Ehdr)) return result;
+    const u8* bytes = (const u8*)data;
+    const Elf32_Ehdr* eh = (const Elf32_Ehdr*)data;
