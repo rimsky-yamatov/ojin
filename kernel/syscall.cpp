@@ -64,3 +64,7 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             return esp;
         }
         case SYS_WIN_CLOSE: wm::close_window((i32)a1); regs->eax = 0; return esp;
+        case SYS_WIN_CLEAR: wm::win_clear((i32)a1, a2); regs->eax = 0; return esp;
+        case SYS_WIN_DRAW_RECT: {
+            struct Args { i32 x, y, w, h; u32 color; };
+            if (!valid_user_range(a2, sizeof(Args))) return esp;
