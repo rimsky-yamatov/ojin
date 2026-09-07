@@ -68,3 +68,7 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
         case SYS_WIN_DRAW_RECT: {
             struct Args { i32 x, y, w, h; u32 color; };
             if (!valid_user_range(a2, sizeof(Args))) return esp;
+            Args* args = (Args*)a2;
+            wm::win_draw_rect((i32)a1, args->x, args->y, args->w, args->h, args->color);
+            regs->eax = 0; return esp;
+        }
