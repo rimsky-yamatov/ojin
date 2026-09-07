@@ -356,3 +356,6 @@ void tick() {
         win.x = m.x - g_drag_off_x;
         win.y = m.y - g_drag_off_y;
 
+        if (win.y - TITLEBAR_H < 0)
+            win.y = TITLEBAR_H;
+
