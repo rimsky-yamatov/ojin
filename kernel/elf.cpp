@@ -11,3 +11,7 @@ struct __attribute__((packed)) Elf32_Ehdr {
 };
 struct __attribute__((packed)) Elf32_Phdr { u32 p_type, p_offset, p_vaddr, p_paddr, p_filesz, p_memsz, p_flags, p_align; };
 constexpr u32 PT_LOAD = 1;
+constexpr u32 PF_W = 2;
+constexpr u32 MIN_USER_VADDR = 0x00400000;
+}
+
