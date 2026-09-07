@@ -110,3 +110,7 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     if (!fs::exists("/etc")) fs::mkdir("/etc");
     if (!fs::exists("/home/ojin/.bashrc")) {
         static const char rc[] = "echo Welcome to Ojin.\necho Type help to see available commands.\n";
+        fs::create_file("/home/ojin/.bashrc");
+        int fd = fs::open("/home/ojin/.bashrc", false);
+        if (fd >= 0) { fs::write(fd, rc, sizeof(rc) - 1); fs::close(fd); }
+    }
