@@ -72,3 +72,5 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             wm::win_draw_rect((i32)a1, args->x, args->y, args->w, args->h, args->color);
             regs->eax = 0; return esp;
         }
+        case SYS_WIN_DRAW_TEXT: {
+            struct Args { i32 x, y; u32 color; };
