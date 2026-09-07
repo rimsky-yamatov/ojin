@@ -348,3 +348,8 @@ void tick() {
                 push_event(win, ev);
             }
         }
+    } else if (!m.left && g_prev_left) {
+        g_drag_win = -1;
+    } else if (m.left && g_drag_win >= 0) {
+        Window& win = g_windows[g_drag_win];
+
