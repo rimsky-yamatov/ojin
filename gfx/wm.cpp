@@ -359,3 +359,8 @@ void tick() {
         if (win.y - TITLEBAR_H < 0)
             win.y = TITLEBAR_H;
 
+        if (win.x < 0)
+            win.x = 0;
+    } else if (moved && g_z_count > 0) {
+        bool on_title = false;
+        i32 idx = window_at(m.x, m.y, on_title);
