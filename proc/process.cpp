@@ -100,3 +100,9 @@ i32 spawn(const void* elf_data, u32 elf_size, const char* name, const char* arg)
     serial::printf("[ojin] process: spawned '%s' pid=%d entry=%x\n", name, p.pid, le.entry_point);
     return (i32)p.pid;
 }
+Process* current() { return g_current_idx < 0 ? nullptr : &g_processes[g_current_idx]; }
+Process* by_pid(i32 pid) {
+    for (int i = 0; i < MAX_PROCESSES; i++)
+        if (g_processes[i].state != ProcState::UNUSED && (i32)g_processes[i].pid == pid) return &g_processes[i];
+    return nullptr;
+}
