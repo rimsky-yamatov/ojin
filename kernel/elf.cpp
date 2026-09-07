@@ -15,3 +15,6 @@ constexpr u32 PF_W = 2;
 constexpr u32 MIN_USER_VADDR = 0x00400000;
 }
 
+namespace elf {
+LoadedElf load(const void* data, u32 size) {
+    LoadedElf result{};
