@@ -344,3 +344,6 @@ void tick() {
                 ev.mouse_left = 1;
                 ev.mouse_right = m.right;
                 ev.mouse_middle = m.middle;
+
+                push_event(win, ev);
+            }
