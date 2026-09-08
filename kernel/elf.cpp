@@ -44,3 +44,7 @@ LoadedElf load(const void* data, u32 size) {
             if (!frame) { serial::printf("[ojin] elf: OOM\n"); return result; }
             memset((void*)frame, 0, pmm::FRAME_SIZE);
             u32 page_end = va + pmm::FRAME_SIZE;
+            u32 copy_start = (va > ph.p_vaddr) ? va : ph.p_vaddr;
+            u32 file_data_end = ph.p_vaddr + ph.p_filesz;
+            u32 copy_end = (page_end < file_data_end) ? page_end : file_data_end;
+            if (copy_start < copy_end) {
