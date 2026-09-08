@@ -414,3 +414,4 @@ i32 create_window(
                 0,
                 (u32)(w * h) * sizeof(u32)
             );
+
