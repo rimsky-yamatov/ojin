@@ -117,3 +117,4 @@ u32 exit_current(u32 current_esp) {
         g_processes[g_current_idx].state = ProcState::UNUSED;
         g_current_idx = -1;
     }
+    u32 next = pick_next();
