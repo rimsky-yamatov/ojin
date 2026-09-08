@@ -25,3 +25,6 @@ LoadedElf load(const void* data, u32 size) {
     if (eh->e_ident[4] != 1 || eh->e_ident[5] != 1) { serial::printf("[ojin] elf: not 32-bit LE\n"); return result; }
     if (eh->e_type != 2 || eh->e_machine != 3) { serial::printf("[ojin] elf: not a static i386 exe\n"); return result; }
     if (eh->e_phoff + (u32)eh->e_phnum * eh->e_phentsize > size) { serial::printf("[ojin] elf: phdr oob\n"); return result; }
+
+    u32 pgdir = paging::create_address_space();
+    if (!pgdir) { serial::printf("[ojin] elf: no address space\n"); return result; }
