@@ -399,3 +399,6 @@ i32 create_window(
         if (!g_windows[i].valid) {
             Window& win = g_windows[i];
 
+            if (w < 16) w = 16;
+            if (h < 16) h = 16;
+
