@@ -34,3 +34,7 @@ LoadedElf load(const void* data, u32 size) {
         const Elf32_Phdr& ph = phdrs[i];
         if (ph.p_type != PT_LOAD) continue;
         if (ph.p_vaddr < MIN_USER_VADDR) { serial::printf("[ojin] elf: vaddr too low\n"); return result; }
+        if ((u64)ph.p_offset + ph.p_filesz > size) { serial::printf("[ojin] elf: segment oob\n"); return result; }
+        u32 seg_start = ph.p_vaddr & ~0xFFFu;
+        u32 seg_end = (ph.p_vaddr + ph.p_memsz + 0xFFF) & ~0xFFFu;
+        u32 flags = paging::PTE_USER;
