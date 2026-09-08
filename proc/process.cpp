@@ -122,3 +122,6 @@ u32 exit_current(u32 current_esp) {
     serial::printf("[ojin] process: all processes exited - halting\n");
     asm volatile("cli"); for (;;) asm volatile("hlt");
 }
+[[noreturn]] void start() {
+    g_scheduling_enabled = true;
+    u32 esp = pick_next();
