@@ -41,3 +41,6 @@ LoadedElf load(const void* data, u32 size) {
         if (ph.p_flags & PF_W) flags |= paging::PTE_WRITABLE;
         for (u32 va = seg_start; va < seg_end; va += pmm::FRAME_SIZE) {
             u32 frame = pmm::alloc_frame();
+            if (!frame) { serial::printf("[ojin] elf: OOM\n"); return result; }
+            memset((void*)frame, 0, pmm::FRAME_SIZE);
+            u32 page_end = va + pmm::FRAME_SIZE;
