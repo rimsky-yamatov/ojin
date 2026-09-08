@@ -38,3 +38,6 @@ LoadedElf load(const void* data, u32 size) {
         u32 seg_start = ph.p_vaddr & ~0xFFFu;
         u32 seg_end = (ph.p_vaddr + ph.p_memsz + 0xFFF) & ~0xFFFu;
         u32 flags = paging::PTE_USER;
+        if (ph.p_flags & PF_W) flags |= paging::PTE_WRITABLE;
+        for (u32 va = seg_start; va < seg_end; va += pmm::FRAME_SIZE) {
+            u32 frame = pmm::alloc_frame();
