@@ -387,3 +387,8 @@ void tick() {
     composite();
 }
 
+i32 create_window(
+    u32 owner_pid,
+    i32 x,
+    i32 y,
+    i32 w,
