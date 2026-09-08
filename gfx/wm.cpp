@@ -402,3 +402,7 @@ i32 create_window(
             if (w < 16) w = 16;
             if (h < 16) h = 16;
 
+            win.pixels = (u32*)heap::kmalloc(
+                (u32)(w * h) * sizeof(u32)
+            );
+
