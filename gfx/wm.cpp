@@ -406,3 +406,6 @@ i32 create_window(
                 (u32)(w * h) * sizeof(u32)
             );
 
+            if (!win.pixels)
+                return -1;
+
