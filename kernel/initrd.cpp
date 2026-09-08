@@ -3,3 +3,8 @@
 #include "ojin/serial.h"
 #include "liteclib.h"
 
+namespace initrd {
+void extract_to_fs(const u8* blob, u32 blob_size) {
+    if (!fs::exists("/bin")) fs::mkdir("/bin");
+    const u8* p = blob; const u8* end = blob + blob_size;
+    int count = 0;
