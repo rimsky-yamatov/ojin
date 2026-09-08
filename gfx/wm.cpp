@@ -409,3 +409,8 @@ i32 create_window(
             if (!win.pixels)
                 return -1;
 
+            memset(
+                win.pixels,
+                0,
+                (u32)(w * h) * sizeof(u32)
+            );
