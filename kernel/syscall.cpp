@@ -91,3 +91,7 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             if (!valid_user_range(a2, sizeof(SysEvent))) return esp;
             SysEvent* out = (SysEvent*)a2;
             SysEvent ev{};
+            bool got = wm::poll_event((i32)a1, ev);
+            if (got) *out = ev;
+            regs->eax = got ? 1u : 0u; return esp;
+        }
