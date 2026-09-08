@@ -392,3 +392,9 @@ i32 create_window(
     i32 x,
     i32 y,
     i32 w,
+    i32 h,
+    const char* title
+) {
+    for (int i = 0; i < MAX_WINDOWS; i++) {
+        if (!g_windows[i].valid) {
+            Window& win = g_windows[i];
