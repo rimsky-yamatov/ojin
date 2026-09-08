@@ -114,3 +114,5 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
         int fd = fs::open("/home/ojin/.bashrc", false);
         if (fd >= 0) { fs::write(fd, rc, sizeof(rc) - 1); fs::close(fd); }
     }
+    if (!fs::exists("/home/ojin/Documents/hello.c")) {
+        static const char sample_c[] =
