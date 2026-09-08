@@ -379,3 +379,7 @@ void tick() {
             push_event(win, ev);
         }
     }
+
+    g_prev_left = m.left;
+    g_prev_mouse_x = m.x;
+    g_prev_mouse_y = m.y;
