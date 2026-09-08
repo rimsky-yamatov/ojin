@@ -81,3 +81,8 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
         }
         case SYS_WIN_DRAW_LINE: {
             struct Args { i32 x0, y0, x1, y1; u32 color; };
+            if (!valid_user_range(a2, sizeof(Args))) return esp;
+            Args* args = (Args*)a2;
+            wm::win_draw_line((i32)a1, args->x0, args->y0, args->x1, args->y1, args->color);
+            regs->eax = 0; return esp;
+        }
