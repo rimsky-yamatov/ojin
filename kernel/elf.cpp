@@ -29,3 +29,8 @@ LoadedElf load(const void* data, u32 size) {
     u32 pgdir = paging::create_address_space();
     if (!pgdir) { serial::printf("[ojin] elf: no address space\n"); return result; }
 
+    const Elf32_Phdr* phdrs = (const Elf32_Phdr*)(bytes + eh->e_phoff);
+    for (u16 i = 0; i < eh->e_phnum; i++) {
+        const Elf32_Phdr& ph = phdrs[i];
+        if (ph.p_type != PT_LOAD) continue;
+        if (ph.p_vaddr < MIN_USER_VADDR) { serial::printf("[ojin] elf: vaddr too low\n"); return result; }
