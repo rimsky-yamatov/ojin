@@ -111,3 +111,9 @@ u32 yield(u32 current_esp) {
     u32 next = pick_next();
     return next ? next : current_esp;
 }
+u32 exit_current(u32 current_esp) {
+    if (g_current_idx >= 0) {
+        serial::printf("[ojin] process: pid=%d ('%s') exited\n", g_processes[g_current_idx].pid, g_processes[g_current_idx].name);
+        g_processes[g_current_idx].state = ProcState::UNUSED;
+        g_current_idx = -1;
+    }
