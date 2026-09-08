@@ -86,3 +86,4 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             wm::win_draw_line((i32)a1, args->x0, args->y0, args->x1, args->y1, args->color);
             regs->eax = 0; return esp;
         }
+        case SYS_WIN_PRESENT: wm::win_present((i32)a1); regs->eax = 0; return esp;
