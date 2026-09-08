@@ -87,3 +87,7 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             regs->eax = 0; return esp;
         }
         case SYS_WIN_PRESENT: wm::win_present((i32)a1); regs->eax = 0; return esp;
+        case SYS_WIN_POLL_EVENT: {
+            if (!valid_user_range(a2, sizeof(SysEvent))) return esp;
+            SysEvent* out = (SysEvent*)a2;
+            SysEvent ev{};
