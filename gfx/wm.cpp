@@ -398,3 +398,4 @@ i32 create_window(
     for (int i = 0; i < MAX_WINDOWS; i++) {
         if (!g_windows[i].valid) {
             Window& win = g_windows[i];
+
