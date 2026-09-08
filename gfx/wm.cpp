@@ -367,3 +367,4 @@ void tick() {
 
         if (idx >= 0 && !on_title) {
             Window& win = g_windows[idx];
+
