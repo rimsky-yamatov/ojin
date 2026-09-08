@@ -118,3 +118,7 @@ u32 exit_current(u32 current_esp) {
         g_current_idx = -1;
     }
     u32 next = pick_next();
+    if (next) return next;
+    serial::printf("[ojin] process: all processes exited - halting\n");
+    asm volatile("cli"); for (;;) asm volatile("hlt");
+}
