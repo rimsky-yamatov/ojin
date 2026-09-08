@@ -125,3 +125,7 @@ u32 exit_current(u32 current_esp) {
 [[noreturn]] void start() {
     g_scheduling_enabled = true;
     u32 esp = pick_next();
+    if (esp && g_current_idx >= 0) {
+        serial::printf("[ojin] process: entering pid=%d ('%s')\n", g_processes[g_current_idx].pid, g_processes[g_current_idx].name);
+        enter_first_process(esp);
+    }
