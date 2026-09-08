@@ -108,3 +108,6 @@ Process* by_pid(i32 pid) {
 }
 u32 yield(u32 current_esp) {
     if (g_current_idx >= 0) { g_processes[g_current_idx].saved_esp = current_esp; g_processes[g_current_idx].state = ProcState::READY; }
+    u32 next = pick_next();
+    return next ? next : current_esp;
+}
