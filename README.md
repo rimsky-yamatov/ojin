@@ -31,3 +31,9 @@ Requires: gcc-multilib/g++-multilib, grub-pc-bin, xorriso, mtools.
 - OjinFS: a custom block filesystem (superblock/bitmap/inodes, direct +
   indirect blocks), formats itself on first boot
 - ELF32 loader, preemptive round-robin process scheduler, syscall ABI
+  via int 0x80
+- Networking: ARP/IPv4/ICMP/UDP/a minimal blocking TCP, plus an HTTP/1.0
+  GET client (`wget`/`ping`/`myip` in the terminal, and a Browser app).
+  Static IP 10.0.2.15, matching QEMU's default usermode networking —
+  boot with `-netdev user,id=n1 -device rtl8139,netdev=n1` to use it
+- SMP: parses ACPI/MADT to find all CPU cores and brings up the extra
