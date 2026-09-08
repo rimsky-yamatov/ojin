@@ -28,3 +28,4 @@ LoadedElf load(const void* data, u32 size) {
 
     u32 pgdir = paging::create_address_space();
     if (!pgdir) { serial::printf("[ojin] elf: no address space\n"); return result; }
+
