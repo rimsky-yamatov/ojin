@@ -48,3 +48,7 @@ LoadedElf load(const void* data, u32 size) {
             u32 file_data_end = ph.p_vaddr + ph.p_filesz;
             u32 copy_end = (page_end < file_data_end) ? page_end : file_data_end;
             if (copy_start < copy_end) {
+                u32 file_off = ph.p_offset + (copy_start - ph.p_vaddr);
+                u32 dst_off = copy_start - va;
+                memcpy((u8*)frame + dst_off, bytes + file_off, copy_end - copy_start);
+            }
