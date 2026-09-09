@@ -421,3 +421,4 @@ i32 create_window(
             win.w = w;
             win.h = h;
             win.owner_pid = owner_pid;
+
