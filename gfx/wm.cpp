@@ -415,3 +415,9 @@ i32 create_window(
                 (u32)(w * h) * sizeof(u32)
             );
 
+            win.valid = true;
+            win.x = x;
+            win.y = (y < TITLEBAR_H) ? TITLEBAR_H : y;
+            win.w = w;
+            win.h = h;
+            win.owner_pid = owner_pid;
