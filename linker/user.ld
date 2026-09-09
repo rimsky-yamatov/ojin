@@ -1,0 +1,4 @@
+ENTRY(_start)
+USER_VMA = 0x40000000;
+SECTIONS
+{
