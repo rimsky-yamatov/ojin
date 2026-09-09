@@ -422,3 +422,8 @@ i32 create_window(
             win.h = h;
             win.owner_pid = owner_pid;
 
+            strncpy(
+                win.title,
+                title,
+                sizeof(win.title) - 1
+            );
