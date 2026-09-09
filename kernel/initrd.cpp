@@ -8,3 +8,6 @@ void extract_to_fs(const u8* blob, u32 blob_size) {
     if (!fs::exists("/bin")) fs::mkdir("/bin");
     const u8* p = blob; const u8* end = blob + blob_size;
     int count = 0;
+    while (p < end) {
+        u8 name_len = *p++;
+        if (name_len == 0) break;
