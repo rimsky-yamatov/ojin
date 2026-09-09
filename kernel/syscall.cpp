@@ -96,3 +96,8 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             regs->eax = got ? 1u : 0u; return esp;
         }
 
+        case SYS_FS_OPEN:
+            if (!valid_user_str((const char*)a1, fs::MAX_PATH)) return esp;
+            regs->eax = (u32)fs::open((const char*)a1, a2 != 0); return esp;
+        case SYS_FS_READ:
+            if (!valid_user_range(a2, a3)) return esp;
