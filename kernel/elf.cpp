@@ -52,3 +52,5 @@ LoadedElf load(const void* data, u32 size) {
                 u32 dst_off = copy_start - va;
                 memcpy((u8*)frame + dst_off, bytes + file_off, copy_end - copy_start);
             }
+            if (!paging::map_page(pgdir, va, frame, flags)) { serial::printf("[ojin] elf: map failed\n"); return result; }
+        }
