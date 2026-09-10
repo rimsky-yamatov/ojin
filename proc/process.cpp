@@ -129,3 +129,6 @@ u32 exit_current(u32 current_esp) {
         serial::printf("[ojin] process: entering pid=%d ('%s')\n", g_processes[g_current_idx].pid, g_processes[g_current_idx].name);
         enter_first_process(esp);
     }
+    serial::printf("[ojin] process: no processes to start!\n");
+    for (;;) asm volatile("hlt");
+}
