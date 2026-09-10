@@ -460,3 +460,6 @@ void close_window(i32 win_id) {
 
     if (g_drag_win == win_id)
         g_drag_win = -1;
+
+    composite();
+}
