@@ -8,3 +8,6 @@ def main():
             name, path = entry.split("=", 1)
             with open(path, "rb") as f:
                 data = f.read()
+            name_b = name.encode("ascii")
+            out.write(struct.pack("<B", len(name_b)))
+            out.write(name_b)
