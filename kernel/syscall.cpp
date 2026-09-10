@@ -104,3 +104,6 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             regs->eax = fs::read((int)a1, (void*)a2, a3); return esp;
         case SYS_FS_WRITE:
             if (!valid_user_range(a2, a3)) return esp;
+            regs->eax = fs::write((int)a1, (const void*)a2, a3); return esp;
+        case SYS_FS_CLOSE: fs::close((int)a1); regs->eax = 0; return esp;
+        case SYS_FS_SEEK: fs::seek((int)a1, a2); regs->eax = 0; return esp;
