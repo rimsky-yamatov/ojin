@@ -111,3 +111,6 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             if (!valid_user_str((const char*)a1, fs::MAX_PATH) || !valid_user_range(a3, sizeof(SysDirEntry))) return esp;
             fs::DirEntry de;
             bool got = fs::readdir((const char*)a1, a2, de);
+            if (got) { SysDirEntry* out = (SysDirEntry*)a3; memcpy(out->name, de.name, sizeof(out->name)); out->type = de.type; }
+            regs->eax = got ? 1u : 0u; return esp;
+        }
