@@ -463,3 +463,4 @@ void close_window(i32 win_id) {
 
     composite();
 }
+
