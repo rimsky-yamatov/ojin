@@ -436,3 +436,7 @@ i32 create_window(
             composite();
             return i;
         }
+    }
+
+    return -1;
+}
