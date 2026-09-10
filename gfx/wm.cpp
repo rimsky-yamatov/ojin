@@ -476,3 +476,6 @@ void close_all_owned_by(u32 pid) {
 void win_clear(i32 win_id, u32 color) {
     if (!valid_id(win_id))
         return;
+
+    Window& win = g_windows[win_id];
+
