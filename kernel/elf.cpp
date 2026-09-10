@@ -60,3 +60,4 @@ LoadedElf load(const void* data, u32 size) {
     result.ok = true;
     return result;
 }
+}
