@@ -127,3 +127,7 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             if (got) { ((u32*)a2)[0] = type; ((u32*)a2)[1] = size; }
             regs->eax = got ? 1u : 0u; return esp;
         }
+        case SYS_FS_EXISTS:
+            if (!valid_user_str((const char*)a1, fs::MAX_PATH)) return esp;
+            regs->eax = fs::exists((const char*)a1) ? 1u : 0u; return esp;
+
