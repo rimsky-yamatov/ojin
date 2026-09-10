@@ -123,4 +123,3 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "int main() {\n"
             "    print(\"Hello from a program compiled by Ojin's own cc!\\n\");\n"
             "    int ok = 1;\n"
-    // XXX not done yet
