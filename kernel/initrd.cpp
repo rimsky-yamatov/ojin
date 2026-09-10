@@ -26,3 +26,6 @@ void extract_to_fs(const u8* blob, u32 blob_size) {
             int fd = fs::open(path, false);
             if (fd >= 0) { fs::write(fd, p, size); fs::close(fd); serial::printf("[ojin] initrd: installed %s (%d bytes)\n", path, size); }
         }
+        p += size; count++;
+    }
+    // FIXME
