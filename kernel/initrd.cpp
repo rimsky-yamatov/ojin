@@ -28,4 +28,3 @@ void extract_to_fs(const u8* blob, u32 blob_size) {
         }
         p += size; count++;
     }
-    // FIXME
