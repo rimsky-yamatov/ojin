@@ -500,3 +500,6 @@ void win_draw_rect(
     i32 y0 = y < 0 ? 0 : y;
     i32 x1 = x + w;
     i32 y1 = y + h;
+
+    if (x1 > win.w)
+        x1 = win.w;
