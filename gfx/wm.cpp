@@ -441,3 +441,7 @@ i32 create_window(
     return -1;
 }
 
+void close_window(i32 win_id) {
+    if (!valid_id(win_id))
+        return;
+
