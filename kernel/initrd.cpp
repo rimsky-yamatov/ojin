@@ -18,3 +18,6 @@ void extract_to_fs(const u8* blob, u32 blob_size) {
         p += name_len;
         u32 size = p[0] | (p[1] << 8) | (p[2] << 16) | ((u32)p[3] << 24);
         p += 4;
+        if (p + size > end) { serial::printf("[ojin] initrd: size oob for %s\n", name); break; }
+        char path[64];
+        ksnprintf(path, sizeof(path), "/bin/%s", name);
