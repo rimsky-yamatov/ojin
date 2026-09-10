@@ -11,3 +11,7 @@ def main():
             name_b = name.encode("ascii")
             out.write(struct.pack("<B", len(name_b)))
             out.write(name_b)
+            out.write(struct.pack("<I", len(data)))
+            out.write(data)
+            print(f"  packed {name} ({len(data)} bytes)")
+        out.write(struct.pack("<B", 0))
