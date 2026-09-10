@@ -432,3 +432,7 @@ i32 create_window(
             win.evq_head = win.evq_tail = 0;
 
             g_z_order[g_z_count++] = i;
+
+            composite();
+            return i;
+        }
