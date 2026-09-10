@@ -132,3 +132,6 @@ u32 exit_current(u32 current_esp) {
     serial::printf("[ojin] process: no processes to start!\n");
     for (;;) asm volatile("hlt");
 }
+void pause_scheduling() { g_scheduling_pause_depth++; }
+bool resume_scheduling() { if (g_scheduling_pause_depth > 0) g_scheduling_pause_depth--; return g_scheduling_pause_depth == 0; }
+}
