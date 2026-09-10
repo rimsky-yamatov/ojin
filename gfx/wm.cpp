@@ -452,3 +452,7 @@ void close_window(i32 win_id) {
         if (g_z_order[i] == win_id) {
             for (int j = i; j < g_z_count - 1; j++)
                 g_z_order[j] = g_z_order[j + 1];
+
+            g_z_count--;
+            break;
+        }
