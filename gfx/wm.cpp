@@ -470,3 +470,5 @@ void close_all_owned_by(u32 pid) {
             g_windows[i].owner_pid == pid) {
             close_window(i);
         }
+    }
+}
