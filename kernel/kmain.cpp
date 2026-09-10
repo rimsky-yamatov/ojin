@@ -116,3 +116,7 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     }
     if (!fs::exists("/home/ojin/Documents/hello.c")) {
         static const char sample_c[] =
+            "int fib(int n) {\n"
+            "    if (n < 2) return n;\n"
+            "    return fib(n - 1) + fib(n - 2);\n"
+            "}\n"
