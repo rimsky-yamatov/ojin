@@ -14,3 +14,7 @@ void extract_to_fs(const u8* blob, u32 blob_size) {
         if (p + name_len + 4 > end) { serial::printf("[ojin] initrd: truncated entry\n"); break; }
         char name[32];
         u32 n = name_len < sizeof(name) - 1 ? name_len : sizeof(name) - 1;
+        memcpy(name, p, n); name[n] = 0;
+        p += name_len;
+        u32 size = p[0] | (p[1] << 8) | (p[2] << 16) | ((u32)p[3] << 24);
+        p += 4;
