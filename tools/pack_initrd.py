@@ -5,3 +5,6 @@ def main():
     entries = sys.argv[2:]
     with open(out_path, "wb") as out:
         for entry in entries:
+            name, path = entry.split("=", 1)
+            with open(path, "rb") as f:
+                data = f.read()
