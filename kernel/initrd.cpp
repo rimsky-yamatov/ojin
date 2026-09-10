@@ -28,3 +28,6 @@ void extract_to_fs(const u8* blob, u32 blob_size) {
         }
         p += size; count++;
     }
+    serial::printf("[ojin] initrd: %d entries processed\n", count);
+}
+}
