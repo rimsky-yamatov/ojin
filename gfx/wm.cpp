@@ -445,3 +445,6 @@ void close_window(i32 win_id) {
     if (!valid_id(win_id))
         return;
 
+    heap::kfree(g_windows[win_id].pixels);
+    g_windows[win_id].valid = false;
+
