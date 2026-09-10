@@ -456,3 +456,7 @@ void close_window(i32 win_id) {
             g_z_count--;
             break;
         }
+    }
+
+    if (g_drag_win == win_id)
+        g_drag_win = -1;
