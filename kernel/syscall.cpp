@@ -107,3 +107,7 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             regs->eax = fs::write((int)a1, (const void*)a2, a3); return esp;
         case SYS_FS_CLOSE: fs::close((int)a1); regs->eax = 0; return esp;
         case SYS_FS_SEEK: fs::seek((int)a1, a2); regs->eax = 0; return esp;
+        case SYS_FS_READDIR: {
+            if (!valid_user_str((const char*)a1, fs::MAX_PATH) || !valid_user_range(a3, sizeof(SysDirEntry))) return esp;
+            fs::DirEntry de;
+            bool got = fs::readdir((const char*)a1, a2, de);
