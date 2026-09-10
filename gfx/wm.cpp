@@ -495,3 +495,8 @@ void win_draw_rect(
         return;
 
     Window& win = g_windows[win_id];
+
+    i32 x0 = x < 0 ? 0 : x;
+    i32 y0 = y < 0 ? 0 : y;
+    i32 x1 = x + w;
+    i32 y1 = y + h;
