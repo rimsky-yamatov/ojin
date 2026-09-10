@@ -493,3 +493,5 @@ void win_draw_rect(
 ) {
     if (!valid_id(win_id))
         return;
+
+    Window& win = g_windows[win_id];
