@@ -114,3 +114,6 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             if (got) { SysDirEntry* out = (SysDirEntry*)a3; memcpy(out->name, de.name, sizeof(out->name)); out->type = de.type; }
             regs->eax = got ? 1u : 0u; return esp;
         }
+        case SYS_FS_MKDIR:
+            if (!valid_user_str((const char*)a1, fs::MAX_PATH)) return esp;
+            regs->eax = fs::mkdir((const char*)a1) ? 1u : 0u; return esp;
