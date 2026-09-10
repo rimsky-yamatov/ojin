@@ -483,3 +483,8 @@ void win_clear(i32 win_id, u32 color) {
         win.pixels[i] = color;
 }
 
+void win_draw_rect(
+    i32 win_id,
+    i32 x,
+    i32 y,
+    i32 w,
