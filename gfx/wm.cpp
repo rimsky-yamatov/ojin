@@ -430,3 +430,5 @@ i32 create_window(
 
             win.title[sizeof(win.title) - 1] = 0;
             win.evq_head = win.evq_tail = 0;
+
+            g_z_order[g_z_count++] = i;
