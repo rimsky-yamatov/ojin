@@ -131,3 +131,6 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             if (!valid_user_str((const char*)a1, fs::MAX_PATH)) return esp;
             regs->eax = fs::exists((const char*)a1) ? 1u : 0u; return esp;
 
+        case SYS_EXEC: {
+            if (!valid_user_str((const char*)a1, fs::MAX_PATH)) return esp;
+            const char* arg = nullptr;
