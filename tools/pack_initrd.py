@@ -15,3 +15,6 @@ def main():
             out.write(data)
             print(f"  packed {name} ({len(data)} bytes)")
         out.write(struct.pack("<B", 0))
+    print(f"initrd written to {out_path}")
+if __name__ == "__main__":
+    main()
