@@ -21,3 +21,8 @@ void extract_to_fs(const u8* blob, u32 blob_size) {
         if (p + size > end) { serial::printf("[ojin] initrd: size oob for %s\n", name); break; }
         char path[64];
         ksnprintf(path, sizeof(path), "/bin/%s", name);
+        if (!fs::exists(path)) {
+            fs::create_file(path);
+            int fd = fs::open(path, false);
+            if (fd >= 0) { fs::write(fd, p, size); fs::close(fd); serial::printf("[ojin] initrd: installed %s (%d bytes)\n", path, size); }
+        }
