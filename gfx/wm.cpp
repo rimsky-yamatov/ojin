@@ -464,3 +464,9 @@ void close_window(i32 win_id) {
     composite();
 }
 
+void close_all_owned_by(u32 pid) {
+    for (int i = 0; i < MAX_WINDOWS; i++) {
+        if (g_windows[i].valid &&
+            g_windows[i].owner_pid == pid) {
+            close_window(i);
+        }
