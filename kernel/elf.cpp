@@ -54,3 +54,9 @@ LoadedElf load(const void* data, u32 size) {
             }
             if (!paging::map_page(pgdir, va, frame, flags)) { serial::printf("[ojin] elf: map failed\n"); return result; }
         }
+    }
+    result.entry_point = eh->e_entry;
+    result.page_dir_phys = pgdir;
+    result.ok = true;
+    return result;
+}
