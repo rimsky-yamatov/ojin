@@ -479,3 +479,6 @@ void win_clear(i32 win_id, u32 color) {
 
     Window& win = g_windows[win_id];
 
+    for (i32 i = 0; i < win.w * win.h; i++)
+        win.pixels[i] = color;
+}
