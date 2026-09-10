@@ -8,3 +8,6 @@ void* memcpy(void* dst, const void* src, size_t n) {
     while (n--) *d++ = *s++;
     return dst;
 }
+void* memset(void* dst, int val, size_t n) {
+    uint8_t* d = (uint8_t*)dst; uint8_t v = (uint8_t)val;
+    uint32_t v4 = (uint32_t)v | ((uint32_t)v << 8) | ((uint32_t)v << 16) | ((uint32_t)v << 24);
