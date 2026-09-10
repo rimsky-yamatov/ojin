@@ -124,4 +124,3 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             if (!valid_user_str((const char*)a1, fs::MAX_PATH) || !valid_user_range(a2, 8)) return esp;
             u32 type, size;
             bool got = fs::stat((const char*)a1, type, size);
-    // XXX not done yet
