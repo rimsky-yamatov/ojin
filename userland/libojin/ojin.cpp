@@ -6,3 +6,5 @@ namespace {
         asm volatile("int $0x80" : "=a"(ret) : "a"(num), "b"(a1), "c"(a2), "d"(a3), "S"(a4) : "memory");
         return ret;
     }
+}
+
