@@ -448,3 +448,7 @@ void close_window(i32 win_id) {
     heap::kfree(g_windows[win_id].pixels);
     g_windows[win_id].valid = false;
 
+    for (int i = 0; i < g_z_count; i++) {
+        if (g_z_order[i] == win_id) {
+            for (int j = i; j < g_z_count - 1; j++)
+                g_z_order[j] = g_z_order[j + 1];
