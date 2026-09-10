@@ -488,3 +488,8 @@ void win_draw_rect(
     i32 x,
     i32 y,
     i32 w,
+    i32 h,
+    u32 color
+) {
+    if (!valid_id(win_id))
+        return;
