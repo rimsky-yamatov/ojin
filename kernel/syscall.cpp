@@ -137,3 +137,9 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             if (a2 != 0) { if (!valid_user_str((const char*)a2, 4096)) return esp; arg = (const char*)a2; }
             u32 size = 0;
             void* data = load_whole_file((const char*)a1, size);
+            if (!data) return esp;
+            i32 pid = process::spawn(data, size, (const char*)a1, arg);
+            heap::kfree(data);
+            regs->eax = (u32)pid; return esp;
+        }
+    // FIXME
