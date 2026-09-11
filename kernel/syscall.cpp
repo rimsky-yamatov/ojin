@@ -142,4 +142,3 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             heap::kfree(data);
             regs->eax = (u32)pid; return esp;
         }
-    // FIXME
