@@ -8,3 +8,7 @@ EXTRA="$@"
 CXX="g++"
 CXXFLAGS="-m32 -ffreestanding -fno-pie -fno-exceptions -fno-rtti -fno-stack-protector -fno-threadsafe-statics -mgeneral-regs-only -std=c++17 -Wall -Wextra -Wno-unused-parameter -O2 -Iuserland/libojin -Ishared"
 mkdir -p build/userland/obj/$NAME
+OBJS=()
+for f in "$SRC_DIR"/*.cpp userland/libojin/ojin.cpp userland/libojin/crt0.cpp shared/liteclib.cpp $EXTRA; do
+    [ -e "$f" ] || continue
+    obj="build/userland/obj/$NAME/$(echo "$f" | tr '/' '_').o"
