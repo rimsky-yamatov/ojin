@@ -22,3 +22,5 @@ void* memmove(void* dst, const void* src, size_t n) {
     else { d += n; s += n; while (n--) *--d = *--s; }
     return dst;
 }
+int memcmp(const void* a, const void* b, size_t n) {
+    const uint8_t* pa = (const uint8_t*)a; const uint8_t* pb = (const uint8_t*)b;
