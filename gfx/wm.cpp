@@ -507,3 +507,8 @@ void win_draw_rect(
     if (y1 > win.h)
         y1 = win.h;
 
+    for (i32 yy = y0; yy < y1; yy++)
+        for (i32 xx = x0; xx < x1; xx++)
+            win.pixels[yy * win.w + xx] = color;
+}
+
