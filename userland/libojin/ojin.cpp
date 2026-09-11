@@ -13,3 +13,4 @@ namespace ojin {
 void debug_print(const char* s) { sc(SYS_DEBUG_PRINT, (u32)s); }
 void yield() { sc(SYS_YIELD); }
 u32 get_ticks() { return sc(SYS_GET_TICKS); }
+
