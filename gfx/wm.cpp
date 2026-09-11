@@ -503,3 +503,6 @@ void win_draw_rect(
 
     if (x1 > win.w)
         x1 = win.w;
+
+    if (y1 > win.h)
+        y1 = win.h;
