@@ -14,3 +14,7 @@ void debug_print(const char* s) { sc(SYS_DEBUG_PRINT, (u32)s); }
 void yield() { sc(SYS_YIELD); }
 u32 get_ticks() { return sc(SYS_GET_TICKS); }
 
+i32 win_create(i32 x, i32 y, i32 w, i32 h, const char* title) {
+    struct Args { i32 x, y, w, h; } args{x, y, w, h};
+    return (i32)sc(SYS_WIN_CREATE, (u32)&args, 0, 0, (u32)title);
+}
