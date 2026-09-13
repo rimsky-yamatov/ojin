@@ -515,3 +515,6 @@ void win_draw_rect(
 void win_draw_text(
     i32 win_id,
     i32 x,
+    i32 y,
+    const char* text,
+    u32 color
