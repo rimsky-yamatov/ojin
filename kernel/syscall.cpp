@@ -142,3 +142,5 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             heap::kfree(data);
             regs->eax = (u32)pid; return esp;
         }
+        case SYS_NET_PING: {
+            if (!valid_user_str((const char*)a1, 16)) return esp;
