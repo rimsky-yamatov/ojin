@@ -12,3 +12,7 @@ OBJS=()
 for f in "$SRC_DIR"/*.cpp userland/libojin/ojin.cpp userland/libojin/crt0.cpp shared/liteclib.cpp $EXTRA; do
     [ -e "$f" ] || continue
     obj="build/userland/obj/$NAME/$(echo "$f" | tr '/' '_').o"
+    echo "  cxx: $f -> $obj"
+    $CXX $CXXFLAGS -c "$f" -o "$obj"
+    OBJS+=("$obj")
+done
