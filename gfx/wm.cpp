@@ -512,3 +512,6 @@ void win_draw_rect(
             win.pixels[yy * win.w + xx] = color;
 }
 
+void win_draw_text(
+    i32 win_id,
+    i32 x,
