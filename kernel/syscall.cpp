@@ -144,3 +144,7 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
         }
         case SYS_NET_PING: {
             if (!valid_user_str((const char*)a1, 16)) return esp;
+            u32 ip = net::parse_ipv4((const char*)a1);
+            regs->eax = net::ping(ip, 300) ? 1u : 0u; return esp;
+        }
+    // TODO: finish this
