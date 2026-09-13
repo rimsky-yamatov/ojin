@@ -518,3 +518,7 @@ void win_draw_text(
     i32 y,
     const char* text,
     u32 color
+) {
+    if (!valid_id(win_id))
+        return;
+
