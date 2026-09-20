@@ -152,3 +152,5 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             net::format_ipv4(net::my_ip(), (char*)a1);
             regs->eax = 1; return esp;
         }
+        case SYS_NET_HTTP_GET: {
+            if (!valid_user_str((const char*)a1, 16) || !valid_user_str((const char*)a3, fs::MAX_PATH)) return esp;
