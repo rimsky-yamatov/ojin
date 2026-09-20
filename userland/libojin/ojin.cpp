@@ -18,3 +18,6 @@ i32 win_create(i32 x, i32 y, i32 w, i32 h, const char* title) {
     struct Args { i32 x, y, w, h; } args{x, y, w, h};
     return (i32)sc(SYS_WIN_CREATE, (u32)&args, 0, 0, (u32)title);
 }
+void win_close(i32 win) { sc(SYS_WIN_CLOSE, (u32)win); }
+void win_clear(i32 win, u32 color) { sc(SYS_WIN_CLEAR, (u32)win, color); }
+void win_draw_rect(i32 win, i32 x, i32 y, i32 w, i32 h, u32 color) {
