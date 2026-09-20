@@ -525,3 +525,6 @@ void win_draw_text(
     Window& win = g_windows[win_id];
     i32 cx = x;
 
+    while (*text) {
+        if (*text == '\n') {
+            cx = x;
