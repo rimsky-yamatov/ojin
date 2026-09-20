@@ -528,3 +528,7 @@ void win_draw_text(
     while (*text) {
         if (*text == '\n') {
             cx = x;
+            y += fb::char_height();
+            text++;
+            continue;
+        }
