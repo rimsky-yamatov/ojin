@@ -14,3 +14,6 @@ namespace ojin {
     void win_draw_rect(i32 win, i32 x, i32 y, i32 w, i32 h, u32 color);
     void win_draw_text(i32 win, i32 x, i32 y, const char* text, u32 color);
     void win_draw_line(i32 win, i32 x0, i32 y0, i32 x1, i32 y1, u32 color);
+    void win_present(i32 win);
+    bool win_poll_event(i32 win, SysEvent& out);
+    int  fs_open(const char* path, bool create_if_missing);
