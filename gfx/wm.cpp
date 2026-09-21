@@ -538,3 +538,8 @@ void win_draw_text(
             const u8* glyph =
                 font8x16[(int)*text - FONT_FIRST_CHAR];
 
+            for (int row = 0; row < FONT_HEIGHT; row++) {
+                i32 py = y + row;
+
+                if (py < 0 || py >= win.h)
+                    continue;
