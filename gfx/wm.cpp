@@ -545,3 +545,6 @@ void win_draw_text(
                     continue;
 
                 u8 bits = glyph[row];
+
+                for (int col = 0; col < FONT_WIDTH; col++) {
+                    i32 px = cx + col;
