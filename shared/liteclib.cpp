@@ -34,3 +34,6 @@ int strncmp(const char* a, const char* b, size_t n) {
     if (n == 0) return 0;
     return (unsigned char)*a - (unsigned char)*b;
 }
+char* strcpy(char* dst, const char* src) { char* orig = dst; while ((*dst++ = *src++)) {} return orig; }
+char* strncpy(char* dst, const char* src, size_t n) {
+    size_t i = 0;
