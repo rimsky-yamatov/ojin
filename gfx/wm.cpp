@@ -543,3 +543,5 @@ void win_draw_text(
 
                 if (py < 0 || py >= win.h)
                     continue;
+
+                u8 bits = glyph[row];
