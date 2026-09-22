@@ -154,3 +154,6 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
         }
         case SYS_NET_HTTP_GET: {
             if (!valid_user_str((const char*)a1, 16) || !valid_user_str((const char*)a3, fs::MAX_PATH)) return esp;
+            struct Args { u32 buf; u32 buf_size; };
+            if (!valid_user_range(a4, sizeof(Args))) return esp;
+            Args* args = (Args*)a4;
