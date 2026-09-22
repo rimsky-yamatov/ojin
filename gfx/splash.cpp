@@ -8,3 +8,7 @@ namespace {
         for (int row = 0; row < h; row++) {
             const u8* rowptr = bits + row * stride;
             for (int col = 0; col < w; col++) {
+                u8 byte = rowptr[col / 8];
+                if (byte & (0x80 >> (col % 8))) fb::fill_rect(x + col * scale, y + row * scale, scale, scale, color);
+            }
+    // FIXME
