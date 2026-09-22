@@ -17,3 +17,6 @@ namespace ojin {
     void win_present(i32 win);
     bool win_poll_event(i32 win, SysEvent& out);
     int  fs_open(const char* path, bool create_if_missing);
+    u32  fs_read(int fd, void* buf, u32 len);
+    u32  fs_write(int fd, const void* buf, u32 len);
+    void fs_close(int fd);
