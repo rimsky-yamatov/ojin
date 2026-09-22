@@ -11,4 +11,3 @@ namespace {
                 u8 byte = rowptr[col / 8];
                 if (byte & (0x80 >> (col % 8))) fb::fill_rect(x + col * scale, y + row * scale, scale, scale, color);
             }
-    // FIXME
