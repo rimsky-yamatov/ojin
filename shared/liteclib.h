@@ -14,3 +14,7 @@ extern "C" {
     char*  strncpy(char* dst, const char* src, size_t n);
     char*  strcat(char* dst, const char* src);
     const char* strchr(const char* s, int c);
+    const char* strrchr(const char* s, int c);
+    void itoa(int value, char* buf, int base);
+    void utoa(unsigned int value, char* buf, int base);
+}
