@@ -548,3 +548,6 @@ void win_draw_text(
 
                 for (int col = 0; col < FONT_WIDTH; col++) {
                     i32 px = cx + col;
+
+                    if (px < 0 || px >= win.w)
+                        continue;
