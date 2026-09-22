@@ -157,3 +157,8 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             struct Args { u32 buf; u32 buf_size; };
             if (!valid_user_range(a4, sizeof(Args))) return esp;
             Args* args = (Args*)a4;
+            if (!valid_user_range(args->buf, args->buf_size)) return esp;
+            u32 ip = net::parse_ipv4((const char*)a1);
+            i32 n = net::http_get(ip, (u16)a2, (const char*)a3, (char*)args->buf, args->buf_size);
+            regs->eax = (u32)n; return esp;
+        }
