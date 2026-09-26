@@ -18,3 +18,6 @@ extern "C" {
     void itoa(int value, char* buf, int base);
     void utoa(unsigned int value, char* buf, int base);
 }
+
+int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list args);
+int ksnprintf(char* out, size_t out_size, const char* fmt, ...);
