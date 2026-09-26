@@ -28,3 +28,7 @@ void win_draw_text(i32 win, i32 x, i32 y, const char* text, u32 color) {
     struct Args { i32 x, y; u32 color; } args{x, y, color};
     sc(SYS_WIN_DRAW_TEXT, (u32)win, (u32)&args, (u32)text);
 }
+void win_draw_line(i32 win, i32 x0, i32 y0, i32 x1, i32 y1, u32 color) {
+    struct Args { i32 x0, y0, x1, y1; u32 color; } args{x0, y0, x1, y1, color};
+    sc(SYS_WIN_DRAW_LINE, (u32)win, (u32)&args);
+}
