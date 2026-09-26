@@ -41,3 +41,6 @@ char* strncpy(char* dst, const char* src, size_t n) {
     for (; i < n; i++) dst[i] = 0;
     return dst;
 }
+char* strcat(char* dst, const char* src) { strcpy(dst + strlen(dst), src); return dst; }
+const char* strchr(const char* s, int c) { while (*s) { if (*s == (char)c) return s; s++; } return (c == 0) ? s : nullptr; }
+const char* strrchr(const char* s, int c) {
