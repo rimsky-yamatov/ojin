@@ -563,3 +563,8 @@ void win_draw_text(
     }
 }
 
+void win_draw_line(
+    i32 win_id,
+    i32 x0,
+    i32 y0,
+    i32 x1,
