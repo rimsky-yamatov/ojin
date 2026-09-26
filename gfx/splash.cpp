@@ -13,3 +13,8 @@ namespace {
             }
         }
     }
+    void draw_progress_bar(i32 x, i32 y, i32 w, i32 h, u32 track_col, u32 seg_col, i32 phase) {
+        fb::fill_rect(x, y, w, h, track_col);
+        fb::draw_rect(x - 1, y - 1, w + 2, h + 2, seg_col);
+        i32 seg_w = w / 5, travel = w - seg_w;
+        i32 t = phase % (travel * 2);
