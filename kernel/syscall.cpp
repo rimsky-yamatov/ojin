@@ -166,3 +166,4 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             serial::printf("[ojin] syscall: unknown eax=%d\n", op);
             return esp;
     }
+}
