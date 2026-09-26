@@ -18,3 +18,6 @@ namespace {
         fb::draw_rect(x - 1, y - 1, w + 2, h + 2, seg_col);
         i32 seg_w = w / 5, travel = w - seg_w;
         i32 t = phase % (travel * 2);
+        i32 pos = (t < travel) ? t : (travel * 2 - t);
+        for (int i = 0; i < 3; i++) {
+            i32 sx = x + pos + i * (seg_w / 2);
