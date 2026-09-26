@@ -573,3 +573,5 @@ void win_draw_line(
 ) {
     if (!valid_id(win_id))
         return;
+
+    Window& win = g_windows[win_id];
