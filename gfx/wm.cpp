@@ -555,3 +555,6 @@ void win_draw_text(
                     if (bits & (0x80 >> col))
                         win.pixels[py * win.w + px] = color;
                 }
+            }
+        }
+
