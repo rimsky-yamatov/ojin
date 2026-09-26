@@ -575,3 +575,4 @@ void win_draw_line(
         return;
 
     Window& win = g_windows[win_id];
+
