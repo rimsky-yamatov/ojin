@@ -561,3 +561,5 @@ void win_draw_text(
         cx += FONT_WIDTH;
         text++;
     }
+}
+
