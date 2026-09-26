@@ -49,4 +49,3 @@ const char* strrchr(const char* s, int c) {
     if (c == 0) return s;
     return last;
 }
-    // FIXME
