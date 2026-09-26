@@ -162,3 +162,7 @@ extern "C" u32 syscall_dispatch(Registers* regs) {
             i32 n = net::http_get(ip, (u16)a2, (const char*)a3, (char*)args->buf, args->buf_size);
             regs->eax = (u32)n; return esp;
         }
+        default:
+            serial::printf("[ojin] syscall: unknown eax=%d\n", op);
+            return esp;
+    }
