@@ -16,3 +16,6 @@ for f in "$SRC_DIR"/*.cpp userland/libojin/ojin.cpp userland/libojin/crt0.cpp sh
     $CXX $CXXFLAGS -c "$f" -o "$obj"
     OBJS+=("$obj")
 done
+echo "  link: build/userland/$NAME.elf"
+$CXX -m32 -ffreestanding -nostdlib -static -T linker/user.ld -o "build/userland/$NAME.elf" "${OBJS[@]}" -lgcc
+file "build/userland/$NAME.elf"
