@@ -44,3 +44,9 @@ char* strncpy(char* dst, const char* src, size_t n) {
 char* strcat(char* dst, const char* src) { strcpy(dst + strlen(dst), src); return dst; }
 const char* strchr(const char* s, int c) { while (*s) { if (*s == (char)c) return s; s++; } return (c == 0) ? s : nullptr; }
 const char* strrchr(const char* s, int c) {
+    const char* last = nullptr;
+    while (*s) { if (*s == (char)c) last = s; s++; }
+    if (c == 0) return s;
+    return last;
+}
+    // FIXME
