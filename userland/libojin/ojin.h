@@ -20,3 +20,6 @@ namespace ojin {
     u32  fs_read(int fd, void* buf, u32 len);
     u32  fs_write(int fd, const void* buf, u32 len);
     void fs_close(int fd);
+    void fs_seek(int fd, u32 offset);
+    bool fs_readdir(const char* path, u32 index, SysDirEntry& out);
+    bool fs_mkdir(const char* path);
