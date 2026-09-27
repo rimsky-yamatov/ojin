@@ -576,3 +576,8 @@ void win_draw_line(
 
     Window& win = g_windows[win_id];
 
+    i32 dx = x1 > x0 ? x1 - x0 : x0 - x1;
+    i32 dy = y1 > y0 ? y1 - y0 : y0 - y1;
+    i32 sx = x0 < x1 ? 1 : -1;
+    i32 sy = y0 < y1 ? 1 : -1;
+    i32 err = dx - dy;
