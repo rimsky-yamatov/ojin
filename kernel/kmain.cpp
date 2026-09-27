@@ -126,3 +126,7 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "    if (fib(10) != 55) ok = 0;\n"
             "    if (fib(1) != 1) ok = 0;\n"
             "    if (fib(0) != 0) ok = 0;\n"
+            "    int i = 0;\n"
+            "    while (i < 5) { print(\"looping...\\n\"); i = i + 1; }\n"
+            "    if (ok) print(\"fib(10) == 55: PASS\\n\");\n"
+            "    else print(\"fib(10) != 55: FAIL\\n\");\n"
