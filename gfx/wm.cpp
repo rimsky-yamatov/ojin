@@ -599,3 +599,4 @@ void win_draw_line(
             err -= dy;
             x0 += sx;
         }
+
