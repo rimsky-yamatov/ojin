@@ -34,3 +34,4 @@ void win_draw_line(i32 win, i32 x0, i32 y0, i32 x1, i32 y1, u32 color) {
 }
 void win_present(i32 win) { sc(SYS_WIN_PRESENT, (u32)win); }
 bool win_poll_event(i32 win, SysEvent& out) { return sc(SYS_WIN_POLL_EVENT, (u32)win, (u32)&out) != 0; }
+
