@@ -49,3 +49,5 @@ const char* strrchr(const char* s, int c) {
     if (c == 0) return s;
     return last;
 }
+void utoa(unsigned int value, char* buf, int base) {
+    static const char digits[] = "0123456789abcdef";
