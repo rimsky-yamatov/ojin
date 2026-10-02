@@ -21,3 +21,6 @@ namespace {
         i32 pos = (t < travel) ? t : (travel * 2 - t);
         for (int i = 0; i < 3; i++) {
             i32 sx = x + pos + i * (seg_w / 2);
+            if (sx + seg_w / 3 > x && sx < x + w) {
+                i32 draw_x = sx < x ? x : sx;
+                i32 draw_w = seg_w / 3;
