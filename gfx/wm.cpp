@@ -589,3 +589,6 @@ void win_draw_line(
             y0 < win.h) {
             win.pixels[y0 * win.w + x0] = color;
         }
+
+        if (x0 == x1 && y0 == y1)
+            break;
