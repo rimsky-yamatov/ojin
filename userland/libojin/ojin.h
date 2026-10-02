@@ -23,3 +23,7 @@ namespace ojin {
     void fs_seek(int fd, u32 offset);
     bool fs_readdir(const char* path, u32 index, SysDirEntry& out);
     bool fs_mkdir(const char* path);
+    bool fs_remove(const char* path);
+    bool fs_stat(const char* path, u32& type_out, u32& size_out);
+    bool fs_exists(const char* path);
+    i32 exec(const char* path, const char* arg = nullptr);
