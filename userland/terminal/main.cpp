@@ -8,3 +8,6 @@ namespace {
     char g_cwd[OJIN_MAX_PATH] = "/";
     i32 g_win;
 
+    void push_line(const char* s) {
+        int len = (int)strlen(s), pos = 0;
+        do {
