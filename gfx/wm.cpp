@@ -595,3 +595,7 @@ void win_draw_line(
 
         i32 e2 = 2 * err;
 
+        if (e2 > -dy) {
+            err -= dy;
+            x0 += sx;
+        }
