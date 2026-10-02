@@ -592,3 +592,6 @@ void win_draw_line(
 
         if (x0 == x1 && y0 == y1)
             break;
+
+        i32 e2 = 2 * err;
+
