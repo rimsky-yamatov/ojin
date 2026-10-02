@@ -585,3 +585,7 @@ void win_draw_line(
     for (;;) {
         if (x0 >= 0 &&
             x0 < win.w &&
+            y0 >= 0 &&
+            y0 < win.h) {
+            win.pixels[y0 * win.w + x0] = color;
+        }
