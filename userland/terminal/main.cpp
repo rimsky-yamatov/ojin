@@ -11,3 +11,7 @@ namespace {
     void push_line(const char* s) {
         int len = (int)strlen(s), pos = 0;
         do {
+            if (g_line_count >= MAX_LINES) { for (int i = 1; i < MAX_LINES; i++) strcpy(g_lines[i-1], g_lines[i]); g_line_count = MAX_LINES - 1; }
+            int chunk = len - pos; if (chunk > LINE_CAP - 1) chunk = LINE_CAP - 1;
+            strncpy(g_lines[g_line_count], s + pos, (u32)chunk);
+            g_lines[g_line_count][chunk] = 0;
