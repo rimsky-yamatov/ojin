@@ -51,3 +51,6 @@ const char* strrchr(const char* s, int c) {
 }
 void utoa(unsigned int value, char* buf, int base) {
     static const char digits[] = "0123456789abcdef";
+    char tmp[32]; int i = 0;
+    if (value == 0) { buf[0] = '0'; buf[1] = 0; return; }
+    while (value) { tmp[i++] = digits[value % base]; value /= base; }
