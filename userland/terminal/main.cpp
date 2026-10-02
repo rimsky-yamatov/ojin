@@ -7,3 +7,4 @@ namespace {
     char g_input[LINE_CAP]; int g_input_len = 0;
     char g_cwd[OJIN_MAX_PATH] = "/";
     i32 g_win;
+
