@@ -54,3 +54,6 @@ void utoa(unsigned int value, char* buf, int base) {
     char tmp[32]; int i = 0;
     if (value == 0) { buf[0] = '0'; buf[1] = 0; return; }
     while (value) { tmp[i++] = digits[value % base]; value /= base; }
+    int j = 0; while (i > 0) buf[j++] = tmp[--i];
+    buf[j] = 0;
+}
