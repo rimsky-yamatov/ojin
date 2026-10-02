@@ -581,3 +581,7 @@ void win_draw_line(
     i32 sx = x0 < x1 ? 1 : -1;
     i32 sy = y0 < y1 ? 1 : -1;
     i32 err = dx - dy;
+
+    for (;;) {
+        if (x0 >= 0 &&
+            x0 < win.w &&
