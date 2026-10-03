@@ -611,3 +611,6 @@ void win_present(i32 win_id) {
     if (!valid_id(win_id))
         return;
 
+    composite();
+}
+
