@@ -40,3 +40,7 @@ u32 fs_read(int fd, void* buf, u32 len) { return sc(SYS_FS_READ, (u32)fd, (u32)b
 u32 fs_write(int fd, const void* buf, u32 len) { return sc(SYS_FS_WRITE, (u32)fd, (u32)buf, len); }
 void fs_close(int fd) { sc(SYS_FS_CLOSE, (u32)fd); }
 void fs_seek(int fd, u32 offset) { sc(SYS_FS_SEEK, (u32)fd, offset); }
+bool fs_readdir(const char* path, u32 index, SysDirEntry& out) { return sc(SYS_FS_READDIR, (u32)path, index, (u32)&out) != 0; }
+bool fs_mkdir(const char* path) { return sc(SYS_FS_MKDIR, (u32)path) != 0; }
+bool fs_remove(const char* path) { return sc(SYS_FS_REMOVE, (u32)path) != 0; }
+bool fs_stat(const char* path, u32& type_out, u32& size_out) {
