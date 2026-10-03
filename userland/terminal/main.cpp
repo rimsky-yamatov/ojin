@@ -15,3 +15,7 @@ namespace {
             int chunk = len - pos; if (chunk > LINE_CAP - 1) chunk = LINE_CAP - 1;
             strncpy(g_lines[g_line_count], s + pos, (u32)chunk);
             g_lines[g_line_count][chunk] = 0;
+            g_line_count++; pos += chunk;
+        } while (pos < len);
+        if (len == 0) { strcpy(g_lines[g_line_count], ""); g_line_count++; }
+    }
