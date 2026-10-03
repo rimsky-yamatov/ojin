@@ -604,3 +604,6 @@ void win_draw_line(
             err += dx;
             y0 += sy;
         }
+    }
+}
+
