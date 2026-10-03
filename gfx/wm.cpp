@@ -614,3 +614,8 @@ void win_present(i32 win_id) {
     composite();
 }
 
+bool poll_event(i32 win_id, SysEvent& out) {
+    if (!valid_id(win_id))
+        return false;
+
+    // TODO: finish this
