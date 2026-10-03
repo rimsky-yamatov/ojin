@@ -27,3 +27,6 @@ namespace ojin {
     bool fs_stat(const char* path, u32& type_out, u32& size_out);
     bool fs_exists(const char* path);
     i32 exec(const char* path, const char* arg = nullptr);
+    const char* launch_arg();
+    u32 rgb(u8 r, u8 g, u8 b);
+    bool net_ping(const char* ip);
