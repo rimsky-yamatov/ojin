@@ -21,3 +21,8 @@ namespace {
     }
     void push_linef(const char* fmt, ...) {
         char buf[LINE_CAP * 2];
+        __builtin_va_list args; __builtin_va_start(args, fmt);
+        kvsnprintf(buf, sizeof(buf), fmt, args);
+        __builtin_va_end(args);
+        push_line(buf);
+    }
