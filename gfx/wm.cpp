@@ -607,3 +607,7 @@ void win_draw_line(
     }
 }
 
+void win_present(i32 win_id) {
+    if (!valid_id(win_id))
+        return;
+
