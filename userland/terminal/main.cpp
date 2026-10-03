@@ -19,3 +19,5 @@ namespace {
         } while (pos < len);
         if (len == 0) { strcpy(g_lines[g_line_count], ""); g_line_count++; }
     }
+    void push_linef(const char* fmt, ...) {
+        char buf[LINE_CAP * 2];
