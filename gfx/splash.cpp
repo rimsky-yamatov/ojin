@@ -27,4 +27,3 @@ namespace {
                 if (draw_x + draw_w > x + w) draw_w = x + w - draw_x;
                 if (draw_w > 0) fb::fill_rect(draw_x, y, draw_w, h, seg_col);
             }
-    // TODO: finish this
