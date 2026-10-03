@@ -24,3 +24,7 @@ namespace {
             if (sx + seg_w / 3 > x && sx < x + w) {
                 i32 draw_x = sx < x ? x : sx;
                 i32 draw_w = seg_w / 3;
+                if (draw_x + draw_w > x + w) draw_w = x + w - draw_x;
+                if (draw_w > 0) fb::fill_rect(draw_x, y, draw_w, h, seg_col);
+            }
+    // TODO: finish this
