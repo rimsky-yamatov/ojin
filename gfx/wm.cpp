@@ -600,3 +600,7 @@ void win_draw_line(
             x0 += sx;
         }
 
+        if (e2 < dx) {
+            err += dx;
+            y0 += sy;
+        }
