@@ -623,3 +623,10 @@ bool poll_event(i32 win_id, SysEvent& out) {
     if (win.evq_head == win.evq_tail)
         return false;
 
+    out = win.evq[win.evq_head];
+    win.evq_head =
+        (win.evq_head + 1) % Window::EVQ_CAP;
+
+    return true;
+}
+    // FIXME
