@@ -30,3 +30,7 @@ namespace {
         }
     }
 }
+namespace splash {
+void show() {
+    const u32 bg = fb::rgb(8, 10, 18), accent = fb::rgb(224, 172, 62), dim = fb::rgb(120, 128, 145), line = fb::rgb(50, 56, 74);
+    const u32 bar_track = fb::rgb(30, 33, 44), bar_seg = fb::rgb(224, 172, 62);
