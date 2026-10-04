@@ -618,3 +618,7 @@ bool poll_event(i32 win_id, SysEvent& out) {
     if (!valid_id(win_id))
         return false;
 
+    Window& win = g_windows[win_id];
+
+    if (win.evq_head == win.evq_tail)
+        return false;
