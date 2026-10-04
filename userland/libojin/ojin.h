@@ -30,3 +30,6 @@ namespace ojin {
     const char* launch_arg();
     u32 rgb(u8 r, u8 g, u8 b);
     bool net_ping(const char* ip);
+    void net_myip(char* out16);
+    i32 net_http_get(const char* ip, u16 port, const char* path, char* buf, u32 buf_size);
+}
