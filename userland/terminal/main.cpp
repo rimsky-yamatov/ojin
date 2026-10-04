@@ -26,3 +26,5 @@ namespace {
         __builtin_va_end(args);
         push_line(buf);
     }
+    void join_path(const char* cwd, const char* arg, char* out, u32 outsize) {
+        if (arg[0] == '/') { strncpy(out, arg, outsize-1); out[outsize-1]=0; return; }
