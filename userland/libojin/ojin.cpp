@@ -44,3 +44,8 @@ bool fs_readdir(const char* path, u32 index, SysDirEntry& out) { return sc(SYS_F
 bool fs_mkdir(const char* path) { return sc(SYS_FS_MKDIR, (u32)path) != 0; }
 bool fs_remove(const char* path) { return sc(SYS_FS_REMOVE, (u32)path) != 0; }
 bool fs_stat(const char* path, u32& type_out, u32& size_out) {
+    u32 buf[2];
+    bool ok = sc(SYS_FS_STAT, (u32)path, (u32)buf) != 0;
+    if (ok) { type_out = buf[0]; size_out = buf[1]; }
+    return ok;
+}
