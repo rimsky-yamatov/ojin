@@ -130,3 +130,6 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "    while (i < 5) { print(\"looping...\\n\"); i = i + 1; }\n"
             "    if (ok) print(\"fib(10) == 55: PASS\\n\");\n"
             "    else print(\"fib(10) != 55: FAIL\\n\");\n"
+            "    exit(0);\n"
+            "}\n";
+        fs::create_file("/home/ojin/Documents/hello.c");
