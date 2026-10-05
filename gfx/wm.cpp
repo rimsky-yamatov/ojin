@@ -629,3 +629,5 @@ bool poll_event(i32 win_id, SysEvent& out) {
 
     return true;
 }
+
+}
