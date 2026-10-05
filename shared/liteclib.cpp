@@ -67,3 +67,6 @@ void itoa(int value, char* buf, int base) {
 static void out_putc(char* out, size_t out_size, size_t& pos, char c) { if (pos + 1 < out_size) out[pos] = c; pos++; }
 static void out_puts(char* out, size_t out_size, size_t& pos, const char* s) { while (*s) out_putc(out, out_size, pos, *s++); }
 
+int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list args) {
+    size_t pos = 0;
+    for (const char* p = fmt; *p; p++) {
