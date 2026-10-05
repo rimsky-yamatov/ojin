@@ -37,4 +37,3 @@ void show() {
     fb::clear(bg);
     int scale = 3, logo_gap = 18;
     int total_w = LOGO_OU_W * scale + logo_gap + LOGO_SHIN_W * scale;
-    // FIXME
