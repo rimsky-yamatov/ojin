@@ -35,4 +35,3 @@ namespace {
             while (len > 1 && out[len-1] != '/') len--;
             if (len > 1) len--;
             out[len] = 0;
-    // XXX not done yet
