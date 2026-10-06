@@ -47,3 +47,6 @@ void show() {
     fb::draw_text(cx - sub_w / 2, ly + total_h + 24, subtitle, dim, bg, false);
     int line_w = 220;
     fb::fill_rect(cx - line_w / 2, ly + total_h + 56, line_w, 1, line);
+    const char* tag = "a self-made operating system";
+    int tag_w = 29 * fb::char_width();
+    fb::draw_text(cx - tag_w / 2, ly + total_h + 70, tag, line, bg, false);
