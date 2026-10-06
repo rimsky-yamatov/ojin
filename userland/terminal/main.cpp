@@ -45,3 +45,6 @@ namespace {
         win_clear(g_win, rgb(18,20,28));
         int visible_rows = (WIN_H - PAD*2 - LINE_H) / LINE_H;
         int start = g_line_count > visible_rows ? g_line_count - visible_rows : 0;
+        int y = PAD;
+        for (int i = start; i < g_line_count; i++) { win_draw_text(g_win, PAD, y, g_lines[i], rgb(200,220,200)); y += LINE_H; }
+        char prompt[LINE_CAP+40];
