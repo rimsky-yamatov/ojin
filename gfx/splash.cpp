@@ -58,3 +58,5 @@ void show() {
         u64 frame_start = pit::ticks();
         while (pit::ticks() - frame_start < 3) asm volatile("hlt");
     }
+}
+}
