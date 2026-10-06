@@ -35,3 +35,6 @@ namespace {
             while (len > 1 && out[len-1] != '/') len--;
             if (len > 1) len--;
             out[len] = 0;
+            if (out[0] == 0) { out[0]='/'; out[1]=0; }
+            return;
+        }
