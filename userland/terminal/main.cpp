@@ -64,3 +64,7 @@ namespace {
     void cmd_cat(const char* arg) {
         if (!arg || !arg[0]) { push_line("usage: cat <path>"); return; }
         char path[OJIN_MAX_PATH]; join_path(g_cwd, arg, path, sizeof(path));
+        int fd = fs_open(path, false);
+        if (fd < 0) { push_linef("cat: cannot open %s", path); return; }
+        char buf[256]; u32 n;
+        while ((n = fs_read(fd, buf, sizeof(buf)-1)) > 0) {
