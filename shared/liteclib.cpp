@@ -100,3 +100,6 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
                 break;
             }
             case 'x': {
+                unsigned v = __builtin_va_arg(args, unsigned);
+                utoa(v, numbuf, 16);
+                int len = (int)strlen(numbuf);
