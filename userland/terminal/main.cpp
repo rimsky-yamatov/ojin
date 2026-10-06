@@ -81,4 +81,3 @@ namespace {
         char* sp = arg; while (*sp && *sp != ' ') sp++;
         bool had_text = (*sp == ' '); if (had_text) *sp++ = 0;
         char path[OJIN_MAX_PATH]; join_path(g_cwd, arg, path, sizeof(path));
-    // FIXME
