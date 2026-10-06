@@ -61,3 +61,6 @@ namespace {
         while (fs_readdir(path, idx, de)) { push_linef("  %s%s", de.name, de.type == OJIN_TYPE_DIR ? "/" : ""); idx++; count++; }
         if (count == 0) push_line("  (empty)");
     }
+    void cmd_cat(const char* arg) {
+        if (!arg || !arg[0]) { push_line("usage: cat <path>"); return; }
+        char path[OJIN_MAX_PATH]; join_path(g_cwd, arg, path, sizeof(path));
