@@ -53,3 +53,9 @@ bool fs_exists(const char* path) { return sc(SYS_FS_EXISTS, (u32)path) != 0; }
 i32 exec(const char* path, const char* arg) { return (i32)sc(SYS_EXEC, (u32)path, (u32)arg); }
 const char* launch_arg() { return (const char*)0x47000000; }
 u32 rgb(u8 r, u8 g, u8 b) { return ((u32)r << 16) | ((u32)g << 8) | (u32)b; }
+bool net_ping(const char* ip) { return sc(SYS_NET_PING, (u32)ip) != 0; }
+void net_myip(char* out16) { sc(SYS_NET_MYIP, (u32)out16); }
+i32 net_http_get(const char* ip, u16 port, const char* path, char* buf, u32 buf_size) {
+    struct Args { u32 buf; u32 buf_size; } args{(u32)buf, buf_size};
+    return (i32)sc(SYS_NET_HTTP_GET, (u32)ip, port, (u32)path, (u32)&args);
+}
