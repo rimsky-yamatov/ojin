@@ -8,3 +8,4 @@ namespace {
     constexpr int MAX_ROWS = 64;
     struct Row { char name[28]; u32 type; };
     Row g_rows[MAX_ROWS]; int g_row_count = 0;
+
