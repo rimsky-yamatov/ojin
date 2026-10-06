@@ -68,3 +68,6 @@ namespace {
         if (fd < 0) { push_linef("cat: cannot open %s", path); return; }
         char buf[256]; u32 n;
         while ((n = fs_read(fd, buf, sizeof(buf)-1)) > 0) {
+            buf[n] = 0;
+            char* line_start = buf;
+            for (char* p = buf; *p; p++) if (*p == '\n') { *p = 0; push_line(line_start); line_start = p+1; }
