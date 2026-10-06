@@ -52,3 +52,6 @@ namespace {
         win_draw_text(g_win, PAD, WIN_H-PAD-LINE_H, prompt, rgb(255,224,130));
         win_present(g_win);
     }
+    void cmd_ls(const char* arg) {
+        char path[OJIN_MAX_PATH];
+    // XXX not done yet
