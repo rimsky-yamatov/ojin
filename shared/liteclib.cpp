@@ -74,3 +74,6 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
         p++;
         if (!*p) break;
         int zero_pad = 0, width = 0;
+        if (*p == '0') { zero_pad = 1; p++; }
+        while (*p >= '0' && *p <= '9') { width = width * 10 + (*p - '0'); p++; }
+        char numbuf[32];
