@@ -80,3 +80,7 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
         switch (*p) {
             case 's': { const char* s = __builtin_va_arg(args, const char*); if (!s) s = "(null)"; out_puts(out, out_size, pos, s); break; }
             case 'c': { char c = (char)__builtin_va_arg(args, int); out_putc(out, out_size, pos, c); break; }
+            case 'd': {
+                int v = __builtin_va_arg(args, int);
+                itoa(v, numbuf, 10);
+                int len = (int)strlen(numbuf);
