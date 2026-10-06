@@ -9,3 +9,11 @@ namespace {
     struct Row { char name[28]; u32 type; };
     Row g_rows[MAX_ROWS]; int g_row_count = 0;
 
+    void load_dir() {
+        g_row_count = 0;
+        SysDirEntry de; u32 idx = 0;
+        while (g_row_count < MAX_ROWS && fs_readdir(g_path, idx, de)) {
+            strcpy(g_rows[g_row_count].name, de.name);
+            g_rows[g_row_count].type = de.type;
+            g_row_count++; idx++;
+        }
