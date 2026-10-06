@@ -54,3 +54,7 @@ namespace {
     }
     void cmd_ls(const char* arg) {
         char path[OJIN_MAX_PATH];
+        if (arg && arg[0]) join_path(g_cwd, arg, path, sizeof(path)); else strcpy(path, g_cwd);
+        u32 type, size;
+        if (!fs_stat(path, type, size) || type != OJIN_TYPE_DIR) { push_linef("ls: not a directory: %s", path); return; }
+        u32 idx = 0; SysDirEntry de; int count = 0;
