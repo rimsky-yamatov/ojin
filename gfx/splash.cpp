@@ -37,3 +37,6 @@ void show() {
     fb::clear(bg);
     int scale = 3, logo_gap = 18;
     int total_w = LOGO_OU_W * scale + logo_gap + LOGO_SHIN_W * scale;
+    int total_h = LOGO_OU_H * scale;
+    i32 cx = (i32)fb::width() / 2, cy = (i32)fb::height() / 2 - 40;
+    i32 lx = cx - total_w / 2, ly = cy - total_h / 2;
