@@ -50,3 +50,6 @@ bool fs_stat(const char* path, u32& type_out, u32& size_out) {
     return ok;
 }
 bool fs_exists(const char* path) { return sc(SYS_FS_EXISTS, (u32)path) != 0; }
+i32 exec(const char* path, const char* arg) { return (i32)sc(SYS_EXEC, (u32)path, (u32)arg); }
+const char* launch_arg() { return (const char*)0x47000000; }
+u32 rgb(u8 r, u8 g, u8 b) { return ((u32)r << 16) | ((u32)g << 8) | (u32)b; }
