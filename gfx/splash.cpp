@@ -40,3 +40,7 @@ void show() {
     int total_h = LOGO_OU_H * scale;
     i32 cx = (i32)fb::width() / 2, cy = (i32)fb::height() / 2 - 40;
     i32 lx = cx - total_w / 2, ly = cy - total_h / 2;
+    draw_bitmap_scaled(lx, ly, LOGO_OU_BITS, LOGO_OU_W, LOGO_OU_H, LOGO_OU_STRIDE, accent, scale);
+    draw_bitmap_scaled(lx + LOGO_OU_W * scale + logo_gap, ly, LOGO_SHIN_BITS, LOGO_SHIN_W, LOGO_SHIN_H, LOGO_SHIN_STRIDE, accent, scale);
+    const char* subtitle = "O J I N";
+    int sub_w = (int)(8 * fb::char_width()) - fb::char_width();
