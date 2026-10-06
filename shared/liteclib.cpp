@@ -87,3 +87,7 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
                 int pad = width - len;
                 int neg = (numbuf[0] == '-');
                 if (neg && zero_pad) out_putc(out, out_size, pos, '-');
+                for (int i = 0; i < pad; i++) out_putc(out, out_size, pos, zero_pad ? '0' : ' ');
+                out_puts(out, out_size, pos, neg && zero_pad ? numbuf + 1 : numbuf);
+                break;
+            }
