@@ -17,3 +17,4 @@ namespace {
             g_rows[g_row_count].type = de.type;
             g_row_count++; idx++;
         }
+    }
