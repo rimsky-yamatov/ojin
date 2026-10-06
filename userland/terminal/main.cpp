@@ -74,3 +74,5 @@ namespace {
             if (*line_start) push_line(line_start);
             if (n < sizeof(buf)-1) break;
         }
+        fs_close(fd);
+    }
