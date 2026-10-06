@@ -41,3 +41,7 @@ namespace {
         if (strcmp(cwd, "/") == 0) { out[0]='/'; strncpy(out+1, arg, outsize-2); out[outsize-1]=0; }
         else ksnprintf(out, outsize, "%s/%s", cwd, arg);
     }
+    void redraw() {
+        win_clear(g_win, rgb(18,20,28));
+        int visible_rows = (WIN_H - PAD*2 - LINE_H) / LINE_H;
+        int start = g_line_count > visible_rows ? g_line_count - visible_rows : 0;
