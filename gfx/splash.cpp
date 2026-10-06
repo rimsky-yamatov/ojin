@@ -50,3 +50,6 @@ void show() {
     const char* tag = "a self-made operating system";
     int tag_w = 29 * fb::char_width();
     fb::draw_text(cx - tag_w / 2, ly + total_h + 70, tag, line, bg, false);
+    i32 bar_w = 200, bar_h = 8, bar_x = cx - bar_w / 2, bar_y = ly + total_h + 104;
+    u64 start = pit::ticks(); i32 phase = 0;
+    while (pit::ticks() - start < 180) {
