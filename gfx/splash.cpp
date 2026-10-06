@@ -44,3 +44,6 @@ void show() {
     draw_bitmap_scaled(lx + LOGO_OU_W * scale + logo_gap, ly, LOGO_SHIN_BITS, LOGO_SHIN_W, LOGO_SHIN_H, LOGO_SHIN_STRIDE, accent, scale);
     const char* subtitle = "O J I N";
     int sub_w = (int)(8 * fb::char_width()) - fb::char_width();
+    fb::draw_text(cx - sub_w / 2, ly + total_h + 24, subtitle, dim, bg, false);
+    int line_w = 220;
+    fb::fill_rect(cx - line_w / 2, ly + total_h + 56, line_w, 1, line);
