@@ -58,3 +58,6 @@ namespace {
         u32 type, size;
         if (!fs_stat(path, type, size) || type != OJIN_TYPE_DIR) { push_linef("ls: not a directory: %s", path); return; }
         u32 idx = 0; SysDirEntry de; int count = 0;
+        while (fs_readdir(path, idx, de)) { push_linef("  %s%s", de.name, de.type == OJIN_TYPE_DIR ? "/" : ""); idx++; count++; }
+        if (count == 0) push_line("  (empty)");
+    }
