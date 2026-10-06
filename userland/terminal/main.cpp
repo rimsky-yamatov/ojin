@@ -38,3 +38,6 @@ namespace {
             if (out[0] == 0) { out[0]='/'; out[1]=0; }
             return;
         }
+        if (strcmp(cwd, "/") == 0) { out[0]='/'; strncpy(out+1, arg, outsize-2); out[outsize-1]=0; }
+        else ksnprintf(out, outsize, "%s/%s", cwd, arg);
+    }
