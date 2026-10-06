@@ -53,3 +53,8 @@ void show() {
     i32 bar_w = 200, bar_h = 8, bar_x = cx - bar_w / 2, bar_y = ly + total_h + 104;
     u64 start = pit::ticks(); i32 phase = 0;
     while (pit::ticks() - start < 180) {
+        draw_progress_bar(bar_x, bar_y, bar_w, bar_h, bar_track, bar_seg, phase);
+        phase += 4;
+        u64 frame_start = pit::ticks();
+        while (pit::ticks() - frame_start < 3) asm volatile("hlt");
+    }
