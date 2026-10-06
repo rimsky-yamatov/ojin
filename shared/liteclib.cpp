@@ -70,3 +70,7 @@ static void out_puts(char* out, size_t out_size, size_t& pos, const char* s) { w
 int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list args) {
     size_t pos = 0;
     for (const char* p = fmt; *p; p++) {
+        if (*p != '%') { out_putc(out, out_size, pos, *p); continue; }
+        p++;
+        if (!*p) break;
+        int zero_pad = 0, width = 0;
