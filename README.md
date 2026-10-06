@@ -37,3 +37,8 @@ Requires: gcc-multilib/g++-multilib, grub-pc-bin, xorriso, mtools.
   Static IP 10.0.2.15, matching QEMU's default usermode networking —
   boot with `-netdev user,id=n1 -device rtl8139,netdev=n1` to use it
 - SMP: parses ACPI/MADT to find all CPU cores and brings up the extra
+  ones (APs) via the LAPIC INIT-SIPI-SIPI sequence and a real-mode
+  trampoline; each proves it's alive with a heartbeat, then halts (not
+  integrated into the scheduler — see kernel/smp.cpp for why)
+- USB: UHCI controller reset + per-port reset with device presence/speed
+  detection (`-usb -device usb-tablet` to see it detect something)
