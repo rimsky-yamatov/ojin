@@ -77,3 +77,6 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
         if (*p == '0') { zero_pad = 1; p++; }
         while (*p >= '0' && *p <= '9') { width = width * 10 + (*p - '0'); p++; }
         char numbuf[32];
+        switch (*p) {
+            case 's': { const char* s = __builtin_va_arg(args, const char*); if (!s) s = "(null)"; out_puts(out, out_size, pos, s); break; }
+            case 'c': { char c = (char)__builtin_va_arg(args, int); out_putc(out, out_size, pos, c); break; }
