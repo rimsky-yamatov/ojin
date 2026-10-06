@@ -84,3 +84,6 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
                 int v = __builtin_va_arg(args, int);
                 itoa(v, numbuf, 10);
                 int len = (int)strlen(numbuf);
+                int pad = width - len;
+                int neg = (numbuf[0] == '-');
+                if (neg && zero_pad) out_putc(out, out_size, pos, '-');
