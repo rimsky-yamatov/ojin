@@ -54,4 +54,3 @@ namespace {
     }
     void cmd_ls(const char* arg) {
         char path[OJIN_MAX_PATH];
-    // XXX not done yet
