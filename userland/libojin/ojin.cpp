@@ -59,3 +59,4 @@ i32 net_http_get(const char* ip, u16 port, const char* path, char* buf, u32 buf_
     struct Args { u32 buf; u32 buf_size; } args{(u32)buf, buf_size};
     return (i32)sc(SYS_NET_HTTP_GET, (u32)ip, port, (u32)path, (u32)&args);
 }
+}
