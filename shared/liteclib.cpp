@@ -103,3 +103,7 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
                 unsigned v = __builtin_va_arg(args, unsigned);
                 utoa(v, numbuf, 16);
                 int len = (int)strlen(numbuf);
+                for (int i = 0; i < width - len; i++) out_putc(out, out_size, pos, zero_pad ? '0' : ' ');
+                out_puts(out, out_size, pos, numbuf);
+                break;
+            }
