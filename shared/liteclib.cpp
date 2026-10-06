@@ -99,3 +99,4 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
                 out_puts(out, out_size, pos, numbuf);
                 break;
             }
+            case 'x': {
