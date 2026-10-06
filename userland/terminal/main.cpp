@@ -48,3 +48,7 @@ namespace {
         int y = PAD;
         for (int i = start; i < g_line_count; i++) { win_draw_text(g_win, PAD, y, g_lines[i], rgb(200,220,200)); y += LINE_H; }
         char prompt[LINE_CAP+40];
+        ksnprintf(prompt, sizeof(prompt), "%s $ %s_", g_cwd, g_input);
+        win_draw_text(g_win, PAD, WIN_H-PAD-LINE_H, prompt, rgb(255,224,130));
+        win_present(g_win);
+    }
