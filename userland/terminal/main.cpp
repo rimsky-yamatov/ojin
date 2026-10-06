@@ -71,3 +71,6 @@ namespace {
             buf[n] = 0;
             char* line_start = buf;
             for (char* p = buf; *p; p++) if (*p == '\n') { *p = 0; push_line(line_start); line_start = p+1; }
+            if (*line_start) push_line(line_start);
+            if (n < sizeof(buf)-1) break;
+        }
