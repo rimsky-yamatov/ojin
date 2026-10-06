@@ -91,3 +91,5 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
                 out_puts(out, out_size, pos, neg && zero_pad ? numbuf + 1 : numbuf);
                 break;
             }
+            case 'u': {
+                unsigned v = __builtin_va_arg(args, unsigned);
