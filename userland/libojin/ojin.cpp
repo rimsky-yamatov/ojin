@@ -49,3 +49,4 @@ bool fs_stat(const char* path, u32& type_out, u32& size_out) {
     if (ok) { type_out = buf[0]; size_out = buf[1]; }
     return ok;
 }
+bool fs_exists(const char* path) { return sc(SYS_FS_EXISTS, (u32)path) != 0; }
