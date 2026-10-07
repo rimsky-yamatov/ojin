@@ -84,3 +84,6 @@ namespace {
         int fd = fs_open(path, true);
         if (fd < 0) { push_linef("write: cannot create %s", path); return; }
         const char* text = had_text ? sp : "";
+        fs_write(fd, text, (u32)strlen(text)); fs_write(fd, "\n", 1); fs_close(fd);
+        push_linef("wrote %s", path);
+    }
