@@ -91,3 +91,8 @@ namespace {
         while (*line == ' ') line++;
         if (!*line) return;
         push_linef("%s $ %s", g_cwd, line);
+        char* sp = line; while (*sp && *sp != ' ') sp++;
+        bool has_arg = (*sp == ' '); if (has_arg) *sp++ = 0;
+        while (*sp == ' ') sp++;
+        const char* cmd = line;
+        char* arg = has_arg ? sp : nullptr;
