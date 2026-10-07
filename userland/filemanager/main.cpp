@@ -21,3 +21,6 @@ namespace {
     void go_up() {
         if (strcmp(g_path, "/") == 0) return;
         u32 len = (u32)strlen(g_path);
+        while (len > 1 && g_path[len-1] != '/') len--;
+        if (len > 1) len--;
+        g_path[len] = 0;
