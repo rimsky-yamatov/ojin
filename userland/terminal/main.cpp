@@ -87,3 +87,7 @@ namespace {
         fs_write(fd, text, (u32)strlen(text)); fs_write(fd, "\n", 1); fs_close(fd);
         push_linef("wrote %s", path);
     }
+    void run_command(char* line) {
+        while (*line == ' ') line++;
+        if (!*line) return;
+        push_linef("%s $ %s", g_cwd, line);
