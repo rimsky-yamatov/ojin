@@ -24,3 +24,6 @@ namespace {
         while (len > 1 && g_path[len-1] != '/') len--;
         if (len > 1) len--;
         g_path[len] = 0;
+        if (g_path[0] == 0) { g_path[0]='/'; g_path[1]=0; }
+        load_dir();
+    }
