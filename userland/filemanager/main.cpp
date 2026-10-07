@@ -18,3 +18,6 @@ namespace {
             g_row_count++; idx++;
         }
     }
+    void go_up() {
+        if (strcmp(g_path, "/") == 0) return;
+        u32 len = (u32)strlen(g_path);
