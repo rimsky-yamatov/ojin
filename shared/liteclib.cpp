@@ -107,3 +107,7 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
                 out_puts(out, out_size, pos, numbuf);
                 break;
             }
+            case 'p': { unsigned v = __builtin_va_arg(args, unsigned); out_puts(out, out_size, pos, "0x"); utoa(v, numbuf, 16); out_puts(out, out_size, pos, numbuf); break; }
+            case '%': out_putc(out, out_size, pos, '%'); break;
+            default: out_putc(out, out_size, pos, '%'); out_putc(out, out_size, pos, *p);
+        }
