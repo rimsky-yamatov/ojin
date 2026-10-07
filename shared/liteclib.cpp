@@ -112,3 +112,7 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
             default: out_putc(out, out_size, pos, '%'); out_putc(out, out_size, pos, *p);
         }
     }
+    if (out_size > 0) out[pos < out_size ? pos : out_size - 1] = 0;
+    return (int)pos;
+}
+
