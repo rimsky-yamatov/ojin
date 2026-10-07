@@ -112,4 +112,3 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
             default: out_putc(out, out_size, pos, '%'); out_putc(out, out_size, pos, *p);
         }
     }
-    // XXX not done yet
