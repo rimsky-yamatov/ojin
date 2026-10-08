@@ -139,3 +139,7 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     if (!fs::exists("/home/ojin/pptest.c")) {
         static const char pp_test[] =
             "#include <stdio.h>\n"
+            "#define GREETING \"macro expansion works\"\n"
+            "#define SQUARE(x) ((x) * (x))\n"
+            "#define DEBUG_MODE\n"
+            "int main() {\n"
