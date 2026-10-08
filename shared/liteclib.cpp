@@ -116,3 +116,7 @@ int kvsnprintf(char* out, size_t out_size, const char* fmt, __builtin_va_list ar
     return (int)pos;
 }
 
+int ksnprintf(char* out, size_t out_size, const char* fmt, ...) {
+    __builtin_va_list args;
+    __builtin_va_start(args, fmt);
+    int r = kvsnprintf(out, out_size, fmt, args);
