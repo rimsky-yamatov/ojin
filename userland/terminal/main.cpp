@@ -101,3 +101,6 @@ namespace {
         else if (strcmp(cmd, "clear") == 0) g_line_count = 0;
         else if (strcmp(cmd, "pwd") == 0) push_line(g_cwd);
         else if (strcmp(cmd, "echo") == 0) push_line(arg ? arg : "");
+        else if (strcmp(cmd, "cd") == 0) {
+            char path[OJIN_MAX_PATH]; join_path(g_cwd, arg && arg[0] ? arg : "/", path, sizeof(path));
+            u32 type, size;
