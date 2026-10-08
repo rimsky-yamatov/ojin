@@ -120,3 +120,6 @@ int ksnprintf(char* out, size_t out_size, const char* fmt, ...) {
     __builtin_va_list args;
     __builtin_va_start(args, fmt);
     int r = kvsnprintf(out, out_size, fmt, args);
+    __builtin_va_end(args);
+    return r;
+}
