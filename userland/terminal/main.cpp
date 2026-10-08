@@ -97,3 +97,7 @@ namespace {
         const char* cmd = line;
         char* arg = has_arg ? sp : nullptr;
 
+        if (strcmp(cmd, "help") == 0) push_line("ls cd pwd cat write mkdir rm run cc edit myip ping wget clear echo touch");
+        else if (strcmp(cmd, "clear") == 0) g_line_count = 0;
+        else if (strcmp(cmd, "pwd") == 0) push_line(g_cwd);
+        else if (strcmp(cmd, "echo") == 0) push_line(arg ? arg : "");
