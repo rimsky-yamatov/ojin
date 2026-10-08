@@ -10,3 +10,4 @@ namespace {
     char g_path[OJIN_MAX_PATH];
     i32 g_win;
     bool g_dirty = false;
+
