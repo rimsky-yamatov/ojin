@@ -5,3 +5,8 @@ namespace {
     constexpr int WIN_W = 640, WIN_H = 480, PAD = 8, LINE_H = 16;
     constexpr int MAX_LINES = 500, LINE_CAP = 100;
     char g_lines[MAX_LINES][LINE_CAP];
+    int g_line_count = 1;
+    int g_cur_line = 0, g_cur_col = 0;
+    char g_path[OJIN_MAX_PATH];
+    i32 g_win;
+    bool g_dirty = false;
