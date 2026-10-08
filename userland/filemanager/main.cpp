@@ -27,3 +27,7 @@ namespace {
         if (g_path[0] == 0) { g_path[0]='/'; g_path[1]=0; }
         load_dir();
     }
+    void enter(const char* name) {
+        char newpath[OJIN_MAX_PATH];
+        if (strcmp(g_path, "/") == 0) ksnprintf(newpath, sizeof(newpath), "/%s", name);
+        else ksnprintf(newpath, sizeof(newpath), "%s/%s", g_path, name);
