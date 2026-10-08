@@ -104,3 +104,7 @@ namespace {
         else if (strcmp(cmd, "cd") == 0) {
             char path[OJIN_MAX_PATH]; join_path(g_cwd, arg && arg[0] ? arg : "/", path, sizeof(path));
             u32 type, size;
+            if (fs_stat(path, type, size) && type == OJIN_TYPE_DIR) strcpy(g_cwd, path);
+            else push_linef("cd: no such directory: %s", path);
+        } else if (strcmp(cmd, "ls") == 0) cmd_ls(arg);
+        else if (strcmp(cmd, "cat") == 0) cmd_cat(arg);
