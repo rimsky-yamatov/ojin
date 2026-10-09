@@ -125,3 +125,6 @@ namespace {
                 i32 pid = exec(path);
                 if (pid >= 0) push_linef("launched pid %d", pid); else push_line("failed to launch");
             }
+        } else if (strcmp(cmd, "cc") == 0) {
+            if (!arg) { push_line("usage: cc <src.c> <out.elf>"); }
+            else {
