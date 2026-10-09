@@ -41,3 +41,6 @@ namespace {
         int y = 34;
         win_draw_text(g_win, PAD, y, "[..]  (up a level)", rgb(160,190,230));
         y += ROW_H;
+        for (int i = 0; i < g_row_count; i++) {
+            u32 color = g_rows[i].type == OJIN_TYPE_DIR ? rgb(140,190,255) : rgb(215,215,200);
+            char label[40];
