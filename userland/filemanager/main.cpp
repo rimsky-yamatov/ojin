@@ -31,3 +31,6 @@ namespace {
         char newpath[OJIN_MAX_PATH];
         if (strcmp(g_path, "/") == 0) ksnprintf(newpath, sizeof(newpath), "/%s", name);
         else ksnprintf(newpath, sizeof(newpath), "%s/%s", g_path, name);
+        strcpy(g_path, newpath);
+        load_dir();
+    }
