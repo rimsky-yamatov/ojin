@@ -111,3 +111,6 @@ namespace {
         else if (strcmp(cmd, "write") == 0) cmd_write(arg);
         else if (strcmp(cmd, "touch") == 0) {
             if (!arg) push_line("usage: touch <path>");
+            else { char path[OJIN_MAX_PATH]; join_path(g_cwd, arg, path, sizeof(path)); push_linef(fs_open(path, true) >= 0 ? "created %s" : "failed: %s", path); }
+        } else if (strcmp(cmd, "mkdir") == 0) {
+            if (!arg) push_line("usage: mkdir <path>");
