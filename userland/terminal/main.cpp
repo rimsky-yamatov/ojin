@@ -108,3 +108,6 @@ namespace {
             else push_linef("cd: no such directory: %s", path);
         } else if (strcmp(cmd, "ls") == 0) cmd_ls(arg);
         else if (strcmp(cmd, "cat") == 0) cmd_cat(arg);
+        else if (strcmp(cmd, "write") == 0) cmd_write(arg);
+        else if (strcmp(cmd, "touch") == 0) {
+            if (!arg) push_line("usage: touch <path>");
