@@ -38,3 +38,7 @@ namespace {
         win_clear(g_win, rgb(24,26,34));
         win_draw_rect(g_win, 0, 0, WIN_W, 28, rgb(40,44,58));
         win_draw_text(g_win, PAD, 6, g_path, rgb(230,230,235));
+        int y = 34;
+        win_draw_text(g_win, PAD, y, "[..]  (up a level)", rgb(160,190,230));
+        y += ROW_H;
+    // XXX not done yet
