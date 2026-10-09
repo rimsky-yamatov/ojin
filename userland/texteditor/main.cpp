@@ -15,3 +15,6 @@ namespace {
         for (int i = 0; i < MAX_LINES; i++) g_lines[i][0] = 0;
         g_line_count = 1; g_cur_line = 0; g_cur_col = 0;
         int fd = fs_open(g_path, true);
+        if (fd < 0) return;
+        char buf[512]; u32 n; int lp = 0, li = 0;
+        while ((n = fs_read(fd, buf, sizeof(buf))) > 0) {
