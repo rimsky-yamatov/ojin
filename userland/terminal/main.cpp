@@ -114,3 +114,7 @@ namespace {
             else { char path[OJIN_MAX_PATH]; join_path(g_cwd, arg, path, sizeof(path)); push_linef(fs_open(path, true) >= 0 ? "created %s" : "failed: %s", path); }
         } else if (strcmp(cmd, "mkdir") == 0) {
             if (!arg) push_line("usage: mkdir <path>");
+            else { char path[OJIN_MAX_PATH]; join_path(g_cwd, arg, path, sizeof(path)); push_linef(fs_mkdir(path) ? "created %s" : "mkdir failed: %s", path); }
+        } else if (strcmp(cmd, "rm") == 0) {
+            if (!arg) push_line("usage: rm <path>");
+            else { char path[OJIN_MAX_PATH]; join_path(g_cwd, arg, path, sizeof(path)); push_linef(fs_remove(path) ? "removed %s" : "rm failed: %s", path); }
