@@ -18,3 +18,7 @@ namespace {
         if (fd < 0) return;
         char buf[512]; u32 n; int lp = 0, li = 0;
         while ((n = fs_read(fd, buf, sizeof(buf))) > 0) {
+            for (u32 i = 0; i < n; i++) {
+                if (buf[i] == '\n') { g_lines[li][lp] = 0; li++; lp = 0; if (li >= MAX_LINES) break; }
+                else if (lp < LINE_CAP - 1) g_lines[li][lp++] = buf[i];
+            }
