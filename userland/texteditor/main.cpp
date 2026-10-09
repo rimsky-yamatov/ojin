@@ -24,3 +24,7 @@ namespace {
             }
             if (li >= MAX_LINES) break;
         }
+        g_lines[li][lp] = 0;
+        g_line_count = li + 1;
+        fs_close(fd);
+    }
