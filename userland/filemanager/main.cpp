@@ -41,4 +41,3 @@ namespace {
         int y = 34;
         win_draw_text(g_win, PAD, y, "[..]  (up a level)", rgb(160,190,230));
         y += ROW_H;
-    // XXX not done yet
