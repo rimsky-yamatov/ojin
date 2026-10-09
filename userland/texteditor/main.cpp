@@ -28,3 +28,6 @@ namespace {
         g_line_count = li + 1;
         fs_close(fd);
     }
+    void save_file() {
+        int fd = fs_open(g_path, true);
+        if (fd < 0) return;
