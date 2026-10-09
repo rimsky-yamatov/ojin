@@ -128,3 +128,6 @@ namespace {
         } else if (strcmp(cmd, "cc") == 0) {
             if (!arg) { push_line("usage: cc <src.c> <out.elf>"); }
             else {
+                char* sp2 = arg; while (*sp2 && *sp2 != ' ') sp2++;
+                if (*sp2 == ' ') {
+                    *sp2 = 0;
