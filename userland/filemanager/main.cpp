@@ -49,3 +49,6 @@ namespace {
             win_draw_text(g_win, PAD, y, label, color);
             y += ROW_H;
         }
+        if (g_row_count == 0) win_draw_text(g_win, PAD, y, "(empty)", rgb(120,120,130));
+        win_present(g_win);
+    }
