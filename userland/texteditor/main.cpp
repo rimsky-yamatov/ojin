@@ -11,3 +11,7 @@ namespace {
     i32 g_win;
     bool g_dirty = false;
 
+    void load_file() {
+        for (int i = 0; i < MAX_LINES; i++) g_lines[i][0] = 0;
+        g_line_count = 1; g_cur_line = 0; g_cur_col = 0;
+        int fd = fs_open(g_path, true);
