@@ -121,3 +121,7 @@ namespace {
         } else if (strcmp(cmd, "run") == 0 || strcmp(cmd, "exec") == 0) {
             if (!arg) push_line("usage: run <path>");
             else {
+                char path[OJIN_MAX_PATH]; join_path(g_cwd, arg, path, sizeof(path));
+                i32 pid = exec(path);
+                if (pid >= 0) push_linef("launched pid %d", pid); else push_line("failed to launch");
+            }
