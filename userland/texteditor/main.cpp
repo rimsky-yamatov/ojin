@@ -22,3 +22,5 @@ namespace {
                 if (buf[i] == '\n') { g_lines[li][lp] = 0; li++; lp = 0; if (li >= MAX_LINES) break; }
                 else if (lp < LINE_CAP - 1) g_lines[li][lp++] = buf[i];
             }
+            if (li >= MAX_LINES) break;
+        }
