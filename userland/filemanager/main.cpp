@@ -44,3 +44,8 @@ namespace {
         for (int i = 0; i < g_row_count; i++) {
             u32 color = g_rows[i].type == OJIN_TYPE_DIR ? rgb(140,190,255) : rgb(215,215,200);
             char label[40];
+            ksnprintf(label, sizeof(label), "%s%s %s", g_rows[i].type == OJIN_TYPE_DIR ? "[D] " : "[F] ", g_rows[i].name, g_rows[i].type == OJIN_TYPE_DIR ? "/" : "");
+            win_draw_rect(g_win, PAD-2, y-2, WIN_W-PAD*2+4, ROW_H, rgb(32,35,46));
+            win_draw_text(g_win, PAD, y, label, color);
+            y += ROW_H;
+        }
