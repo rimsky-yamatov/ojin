@@ -52,3 +52,5 @@ namespace {
         if (g_row_count == 0) win_draw_text(g_win, PAD, y, "(empty)", rgb(120,120,130));
         win_present(g_win);
     }
+}
+
