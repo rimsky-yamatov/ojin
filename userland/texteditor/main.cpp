@@ -36,3 +36,6 @@ namespace {
             fs_write(fd, g_lines[i], len);
             if (i < g_line_count - 1) fs_write(fd, "\n", 1);
         }
+        fs_close(fd);
+        g_dirty = false;
+    }
