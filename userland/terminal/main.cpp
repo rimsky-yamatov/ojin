@@ -131,3 +131,6 @@ namespace {
                 char* sp2 = arg; while (*sp2 && *sp2 != ' ') sp2++;
                 if (*sp2 == ' ') {
                     *sp2 = 0;
+                    char srcpath[OJIN_MAX_PATH], dstpath[OJIN_MAX_PATH], full_arg[300];
+                    join_path(g_cwd, arg, srcpath, sizeof(srcpath));
+                    join_path(g_cwd, sp2 + 1, dstpath, sizeof(dstpath));
