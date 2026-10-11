@@ -139,3 +139,5 @@ namespace {
                     push_line("compiling...");
                 } else push_line("usage: cc <src.c> <out.elf>");
             }
+        } else if (strcmp(cmd, "edit") == 0) {
+            if (!arg) push_line("usage: edit <path>");
