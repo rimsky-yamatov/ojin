@@ -8,3 +8,4 @@ namespace {
     char g_display[32] = "0";
     i64 g_acc = 0; char g_pending_op = 0; bool g_fresh = true;
     bool g_has_dot = false;
+
