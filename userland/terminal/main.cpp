@@ -134,3 +134,8 @@ namespace {
                     char srcpath[OJIN_MAX_PATH], dstpath[OJIN_MAX_PATH], full_arg[300];
                     join_path(g_cwd, arg, srcpath, sizeof(srcpath));
                     join_path(g_cwd, sp2 + 1, dstpath, sizeof(dstpath));
+                    ksnprintf(full_arg, sizeof(full_arg), "%s %s", srcpath, dstpath);
+                    exec("/bin/cc.elf", full_arg);
+                    push_line("compiling...");
+                } else push_line("usage: cc <src.c> <out.elf>");
+            }
