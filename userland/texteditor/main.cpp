@@ -31,3 +31,8 @@ namespace {
     void save_file() {
         int fd = fs_open(g_path, true);
         if (fd < 0) return;
+        for (int i = 0; i < g_line_count; i++) {
+            u32 len = (u32)strlen(g_lines[i]);
+            fs_write(fd, g_lines[i], len);
+            if (i < g_line_count - 1) fs_write(fd, "\n", 1);
+        }
