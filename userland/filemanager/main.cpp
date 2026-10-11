@@ -54,3 +54,7 @@ namespace {
     }
 }
 
+int main() {
+    g_win = win_create(520, 60, WIN_W, WIN_H, "File Manager");
+    load_dir(); redraw();
+    for (;;) {
