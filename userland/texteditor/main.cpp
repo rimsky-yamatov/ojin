@@ -39,3 +39,5 @@ namespace {
         fs_close(fd);
         g_dirty = false;
     }
+    void redraw() {
+        win_clear(g_win, rgb(20,22,30));
