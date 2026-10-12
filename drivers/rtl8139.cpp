@@ -15,3 +15,6 @@ namespace {
     u32 g_rx_offset = 0;
     u8* g_tx_bufs[4];
     int g_tx_cur = 0;
+    u8 g_mac[6];
+    bool g_present = false;
+    rtl8139::rx_callback_t g_rx_cb = nullptr;
