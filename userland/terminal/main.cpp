@@ -144,3 +144,7 @@ namespace {
             else { char path[OJIN_MAX_PATH]; join_path(g_cwd, arg, path, sizeof(path)); exec("/bin/edit.elf", path); }
         } else if (strcmp(cmd, "myip") == 0) {
             char ip[16]; net_myip(ip); push_line(ip);
+        } else if (strcmp(cmd, "ping") == 0) {
+            if (!arg) push_line("usage: ping <ip>");
+            else push_linef(net_ping(arg) ? "%s is alive" : "%s: no reply", arg);
+        } else if (strcmp(cmd, "wget") == 0) {
