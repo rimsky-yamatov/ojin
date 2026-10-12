@@ -61,3 +61,6 @@ int main() {
         SysEvent ev; bool any = false;
         while (win_poll_event(g_win, ev)) {
             any = true;
+            if (ev.kind == EVT_MOUSE && ev.mouse_left) {
+                int row = (ev.mouse_y - 34) / ROW_H;
+                if (row == 0) go_up();
