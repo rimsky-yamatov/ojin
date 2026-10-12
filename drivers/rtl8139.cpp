@@ -18,3 +18,4 @@ namespace {
     u8 g_mac[6];
     bool g_present = false;
     rtl8139::rx_callback_t g_rx_cb = nullptr;
+
