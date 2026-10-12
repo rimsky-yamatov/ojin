@@ -18,3 +18,6 @@ namespace {
         for (int i = 0; tmp[i]; i++) out[p++] = tmp[i];
         if (frac != 0) {
             out[p++] = '.';
+            char fb[8]; i64 f = frac;
+            for (int i = 0; i < 4; i++) { fb[3-i] = '0' + (char)(f % 10); f /= 10; }
+            fb[4] = 0;
