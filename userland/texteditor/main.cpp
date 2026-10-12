@@ -41,3 +41,6 @@ namespace {
     }
     void redraw() {
         win_clear(g_win, rgb(20,22,30));
+        char title[64]; ksnprintf(title, sizeof(title), "%s%s - Ctrl+S to save", g_path, g_dirty ? "*" : "");
+        win_draw_rect(g_win, 0, 0, WIN_W, 20, rgb(40,44,58));
+        win_draw_text(g_win, PAD, 2, title, rgb(230,230,235));
