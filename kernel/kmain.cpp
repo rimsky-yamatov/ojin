@@ -146,3 +146,6 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "    printf(\"stdio.h printf: %s\\n\", GREETING);\n"
             "    printf(\"printf with numbers: %d + %d = %d\\n\", 2, 3, 2 + 3);\n"
             "    printf(\"SQUARE(7) = %d\\n\", SQUARE(7));\n"
+            "#ifdef DEBUG_MODE\n"
+            "    printf(\"conditional compilation: DEBUG_MODE is active\\n\");\n"
+            "#else\n"
