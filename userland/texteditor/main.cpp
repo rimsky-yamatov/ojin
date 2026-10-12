@@ -44,3 +44,7 @@ namespace {
         char title[64]; ksnprintf(title, sizeof(title), "%s%s - Ctrl+S to save", g_path, g_dirty ? "*" : "");
         win_draw_rect(g_win, 0, 0, WIN_W, 20, rgb(40,44,58));
         win_draw_text(g_win, PAD, 2, title, rgb(230,230,235));
+        int visible = (WIN_H - 24) / LINE_H;
+        int start = g_cur_line >= visible ? g_cur_line - visible + 1 : 0;
+        int y = 24;
+        for (int i = start; i < g_line_count && i < start + visible; i++) {
