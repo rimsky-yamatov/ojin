@@ -48,3 +48,8 @@ namespace {
         int start = g_cur_line >= visible ? g_cur_line - visible + 1 : 0;
         int y = 24;
         for (int i = start; i < g_line_count && i < start + visible; i++) {
+            win_draw_text(g_win, PAD, y, g_lines[i], rgb(220,220,210));
+            if (i == g_cur_line) {
+                int cx = PAD + g_cur_col * 8;
+                win_draw_rect(g_win, cx, y, 2, LINE_H, rgb(255,224,130));
+            }
