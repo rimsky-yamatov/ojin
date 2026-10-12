@@ -11,3 +11,7 @@ namespace {
                    REG_TCR = 0x40, REG_RCR = 0x44, REG_CFG9346 = 0x50, REG_CONFIG1 = 0x52;
     constexpr u32 RX_BUF_SIZE = 8192 + 16 + 1500;
     u16 g_io_base = 0;
+    u8* g_rx_buf = nullptr;
+    u32 g_rx_offset = 0;
+    u8* g_tx_bufs[4];
+    int g_tx_cur = 0;
