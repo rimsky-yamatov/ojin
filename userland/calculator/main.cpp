@@ -21,3 +21,6 @@ namespace {
             char fb[8]; i64 f = frac;
             for (int i = 0; i < 4; i++) { fb[3-i] = '0' + (char)(f % 10); f /= 10; }
             fb[4] = 0;
+            while (strlen(fb) > 1 && fb[strlen(fb)-1] == '0') fb[strlen(fb)-1] = 0;
+            for (int i = 0; fb[i]; i++) out[p++] = fb[i];
+        }
