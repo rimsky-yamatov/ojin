@@ -64,3 +64,6 @@ int main() {
             if (ev.kind == EVT_MOUSE && ev.mouse_left) {
                 int row = (ev.mouse_y - 34) / ROW_H;
                 if (row == 0) go_up();
+                else if (row >= 1 && row - 1 < g_row_count) {
+                    Row& r = g_rows[row - 1];
+                    if (r.type == OJIN_TYPE_DIR) enter(r.name);
