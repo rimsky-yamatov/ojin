@@ -148,3 +148,6 @@ namespace {
             if (!arg) push_line("usage: ping <ip>");
             else push_linef(net_ping(arg) ? "%s is alive" : "%s: no reply", arg);
         } else if (strcmp(cmd, "wget") == 0) {
+            char* sp2 = arg; if (sp2) { while (*sp2 && *sp2 != ' ') sp2++; }
+            char* sp3 = (sp2 && *sp2) ? sp2 + 1 : nullptr; if (sp3) { while (*sp3 && *sp3 != ' ') sp3++; }
+            if (!arg || !sp2 || !*sp2 || !sp3 || !*sp3) { push_line("usage: wget <ip> <path> <outfile>"); }
