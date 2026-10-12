@@ -9,3 +9,8 @@ namespace {
     i64 g_acc = 0; char g_pending_op = 0; bool g_fresh = true;
     bool g_has_dot = false;
 
+    void fixed_to_str(i64 v, char* out) {
+        bool neg = v < 0; if (neg) v = -v;
+        i64 whole = v / SCALE, frac = v % SCALE;
+        char tmp[32]; itoa((int)whole, tmp, 10);
+        int p = 0;
