@@ -14,3 +14,7 @@ namespace {
         i64 whole = v / SCALE, frac = v % SCALE;
         char tmp[32]; itoa((int)whole, tmp, 10);
         int p = 0;
+        if (neg) out[p++] = '-';
+        for (int i = 0; tmp[i]; i++) out[p++] = tmp[i];
+        if (frac != 0) {
+            out[p++] = '.';
