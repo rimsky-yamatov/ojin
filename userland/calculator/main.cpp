@@ -26,3 +26,8 @@ namespace {
         }
         out[p] = 0;
     }
+    i64 str_to_fixed(const char* s) {
+        bool neg = (*s == '-'); if (neg) s++;
+        i64 whole = 0; while (*s && *s != '.') whole = whole * 10 + (*s++ - '0');
+        i64 frac = 0, mult = SCALE / 10;
+        if (*s == '.') { s++; while (*s && mult > 0) { frac += (*s++ - '0') * mult; mult /= 10; } }
