@@ -71,3 +71,6 @@ int main() {
                         char full[OJIN_MAX_PATH];
                         if (strcmp(g_path, "/") == 0) ksnprintf(full, sizeof(full), "/%s", r.name);
                         else ksnprintf(full, sizeof(full), "%s/%s", g_path, r.name);
+                        const char* dot = strrchr(r.name, '.');
+                        if (dot && (strcmp(dot, ".c") == 0 || strcmp(dot, ".txt") == 0 || strcmp(dot, ".md") == 0))
+                            exec("/bin/edit.elf", full);
