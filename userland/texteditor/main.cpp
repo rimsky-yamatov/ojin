@@ -53,3 +53,5 @@ namespace {
                 int cx = PAD + g_cur_col * 8;
                 win_draw_rect(g_win, cx, y, 2, LINE_H, rgb(255,224,130));
             }
+            y += LINE_H;
+        }
