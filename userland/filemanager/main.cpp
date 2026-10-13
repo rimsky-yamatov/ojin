@@ -67,3 +67,7 @@ int main() {
                 else if (row >= 1 && row - 1 < g_row_count) {
                     Row& r = g_rows[row - 1];
                     if (r.type == OJIN_TYPE_DIR) enter(r.name);
+                    else {
+                        char full[OJIN_MAX_PATH];
+                        if (strcmp(g_path, "/") == 0) ksnprintf(full, sizeof(full), "/%s", r.name);
+                        else ksnprintf(full, sizeof(full), "%s/%s", g_path, r.name);
