@@ -154,3 +154,6 @@ namespace {
             else {
                 *sp2 = 0; char* path_arg = sp2 + 1; *sp3 = 0; char* out_arg = sp3 + 1;
                 static char respbuf[16384];
+                push_line("connecting...");
+                i32 n = net_http_get(arg, 80, path_arg, respbuf, sizeof(respbuf));
+                if (n <= 0) push_line("wget: request failed");
