@@ -24,3 +24,5 @@ namespace {
             while (strlen(fb) > 1 && fb[strlen(fb)-1] == '0') fb[strlen(fb)-1] = 0;
             for (int i = 0; fb[i]; i++) out[p++] = fb[i];
         }
+        out[p] = 0;
+    }
