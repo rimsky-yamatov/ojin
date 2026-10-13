@@ -55,3 +55,6 @@ namespace {
             }
             y += LINE_H;
         }
+        win_present(g_win);
+    }
+}
