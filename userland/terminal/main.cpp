@@ -151,3 +151,6 @@ namespace {
             char* sp2 = arg; if (sp2) { while (*sp2 && *sp2 != ' ') sp2++; }
             char* sp3 = (sp2 && *sp2) ? sp2 + 1 : nullptr; if (sp3) { while (*sp3 && *sp3 != ' ') sp3++; }
             if (!arg || !sp2 || !*sp2 || !sp3 || !*sp3) { push_line("usage: wget <ip> <path> <outfile>"); }
+            else {
+                *sp2 = 0; char* path_arg = sp2 + 1; *sp3 = 0; char* out_arg = sp3 + 1;
+                static char respbuf[16384];
