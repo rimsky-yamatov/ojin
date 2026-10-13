@@ -58,3 +58,4 @@ namespace {
         win_present(g_win);
     }
 }
+
