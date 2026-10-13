@@ -19,3 +19,9 @@ namespace {
     bool g_present = false;
     rtl8139::rx_callback_t g_rx_cb = nullptr;
 
+    u32 alloc_dma_pages(u32 bytes) {
+        u32 pages = (bytes + pmm::FRAME_SIZE - 1) / pmm::FRAME_SIZE;
+        u32 phys = pmm::alloc_frames_contiguous(pages);
+        return phys;
+    }
+}
