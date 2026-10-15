@@ -74,3 +74,6 @@ int main() {
                         const char* dot = strrchr(r.name, '.');
                         if (dot && (strcmp(dot, ".c") == 0 || strcmp(dot, ".txt") == 0 || strcmp(dot, ".md") == 0))
                             exec("/bin/edit.elf", full);
+                        else
+                            exec(full);
+                    }
