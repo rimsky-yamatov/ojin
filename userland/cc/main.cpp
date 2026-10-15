@@ -8,3 +8,6 @@
 // blob -- see userland/cc_runtime/), providing: a genuine variadic
 // printf, putchar/puts, fopen/fclose/fread/fwrite/fgets/fputs,
 // malloc/free (a simple bump allocator -- free() is a documented no-op),
+// atoi/abs, and strlen/strcmp/strncmp/strcpy/strncpy/strcat/strchr/
+// strrchr/memcpy/memset/memmove/memcmp. Other #include targets are
+// accepted and ignored. No structs, no floats (no FPU context switch in
