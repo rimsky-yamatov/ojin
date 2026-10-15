@@ -5,3 +5,6 @@
 // #ifdef/#ifndef/#else/#endif, #include). #include <stdio.h>,
 // <string.h>, or <stdlib.h> all link in the same small runtime
 // (compiled separately by a real compiler, spliced in as a machine-code
+// blob -- see userland/cc_runtime/), providing: a genuine variadic
+// printf, putchar/puts, fopen/fclose/fread/fwrite/fgets/fputs,
+// malloc/free (a simple bump allocator -- free() is a documented no-op),
