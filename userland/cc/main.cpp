@@ -16,3 +16,5 @@
 #include "ojin.h"
 #include "cc_runtime_blob.h"
 using namespace ojin;
+
+namespace {
