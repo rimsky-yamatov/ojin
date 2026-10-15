@@ -11,3 +11,8 @@
 // atoi/abs, and strlen/strcmp/strncmp/strcpy/strncpy/strcat/strchr/
 // strrchr/memcpy/memset/memmove/memcmp. Other #include targets are
 // accepted and ignored. No structs, no floats (no FPU context switch in
+// the scheduler), single translation unit, functions must be defined
+// before use.
+#include "ojin.h"
+#include "cc_runtime_blob.h"
+using namespace ojin;
