@@ -34,3 +34,6 @@ namespace {
         i64 v = whole * SCALE + frac;
         return neg ? -v : v;
     }
+    void apply_pending() {
+        i64 cur = str_to_fixed(g_display);
+        if (g_pending_op == '+') g_acc += cur;
