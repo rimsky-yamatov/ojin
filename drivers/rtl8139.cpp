@@ -33,3 +33,4 @@ bool init() {
     pci::enable_bus_mastering(dev);
     g_io_base = (u16)(dev.bar[0] & ~0x3u);
     serial::printf("[ojin] rtl8139: found at %d:%d.%d io_base=%x\n", dev.bus, dev.slot, dev.func, g_io_base);
+
