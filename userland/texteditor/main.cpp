@@ -59,3 +59,8 @@ namespace {
     }
 }
 
+int main() {
+    const char* arg = launch_arg();
+    if (arg && arg[0]) strncpy(g_path, arg, sizeof(g_path) - 1);
+    else strcpy(g_path, "/home/ojin/Documents/untitled.txt");
+    g_win = win_create(140, 100, WIN_W, WIN_H, "Text Editor");
