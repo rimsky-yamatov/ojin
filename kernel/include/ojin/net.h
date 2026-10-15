@@ -7,3 +7,9 @@ namespace net {
     u32  my_ip();
     bool ping(u32 dst_ip, u32 timeout_ticks);
 
+    // Minimal single-connection blocking TCP (enough for an HTTP/1.0 GET client).
+    struct TcpConn;
+    TcpConn* tcp_connect(u32 dst_ip, u16 dst_port, u32 timeout_ticks);
+    i32 tcp_send(TcpConn* c, const void* data, u32 len);
+    i32 tcp_recv(TcpConn* c, void* buf, u32 maxlen, u32 timeout_ticks);
+    void tcp_close(TcpConn* c);
