@@ -161,3 +161,6 @@ namespace {
                     const char* body = respbuf;
                     for (i32 i = 0; i < n - 3; i++) if (respbuf[i]=='\r'&&respbuf[i+1]=='\n'&&respbuf[i+2]=='\r'&&respbuf[i+3]=='\n') { body = respbuf + i + 4; break; }
                     char outpath[OJIN_MAX_PATH]; join_path(g_cwd, out_arg, outpath, sizeof(outpath));
+                    int fd = fs_open(outpath, true);
+                    if (fd >= 0) { fs_write(fd, body, (u32)(n - (body - respbuf))); fs_close(fd); push_linef("saved %d bytes to %s", n, outpath); }
+                }
