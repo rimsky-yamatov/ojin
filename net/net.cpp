@@ -8,3 +8,6 @@
 namespace net {
 namespace {
 
+inline u16 htons(u16 v) { return (u16)((v << 8) | (v >> 8)); }
+inline u32 htonl(u32 v) { return ((v & 0xFF) << 24) | ((v & 0xFF00) << 8) | ((v >> 8) & 0xFF00) | ((v >> 24) & 0xFF); }
+
