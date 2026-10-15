@@ -26,3 +26,10 @@ namespace {
     }
 }
 
+namespace rtl8139 {
+bool init() {
+    PciDevice dev;
+    if (!pci::find_device(0x10EC, 0x8139, dev)) { serial::printf("[ojin] rtl8139: not found\n"); return false; }
+    pci::enable_bus_mastering(dev);
+    g_io_base = (u16)(dev.bar[0] & ~0x3u);
+    serial::printf("[ojin] rtl8139: found at %d:%d.%d io_base=%x\n", dev.bus, dev.slot, dev.func, g_io_base);
