@@ -14,3 +14,9 @@ inline u32 htonl(u32 v) { return ((v & 0xFF) << 24) | ((v & 0xFF00) << 8) | ((v 
 // RAII guard for blocking wait loops: lets timer/NIC interrupts fire (so
 // ticks advance and rtl8139::poll's caller can process RX) but keeps the
 // scheduler from switching processes mid-syscall, which would corrupt the
+// ISR stub's stack-frame handoff. Nesting-safe (send_ip -> resolve_mac can
+// each hold their own guard).
+struct SchedulingPauseGuard {
+    SchedulingPauseGuard() { process::pause_scheduling(); asm volatile("sti"); }
+    ~SchedulingPauseGuard() { if (process::resume_scheduling()) asm volatile("cli"); }
+};
