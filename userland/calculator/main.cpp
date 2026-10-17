@@ -42,3 +42,5 @@ namespace {
         else if (g_pending_op == '/') g_acc = cur != 0 ? (g_acc * SCALE) / cur : 0;
         else g_acc = cur;
     }
+    void press_digit(char d) {
+        if (g_fresh) { strcpy(g_display, "0"); g_fresh = false; g_has_dot = false; }
