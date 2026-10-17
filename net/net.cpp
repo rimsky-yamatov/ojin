@@ -32,3 +32,4 @@ struct __attribute__((packed)) IcmpHdr { u8 type, code; u16 checksum; u16 id, se
 struct __attribute__((packed)) UdpHdr { u16 src_port, dst_port, length, checksum; };
 struct __attribute__((packed)) TcpHdr { u16 src_port, dst_port; u32 seq, ack; u8 doff; u8 flags; u16 window; u16 checksum; u16 urgent; };
 constexpr u8 TCP_FIN=0x01, TCP_SYN=0x02, TCP_RST=0x04, TCP_PSH=0x08, TCP_ACK=0x10;
+
