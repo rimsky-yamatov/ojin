@@ -44,3 +44,7 @@ namespace {
     }
     void press_digit(char d) {
         if (g_fresh) { strcpy(g_display, "0"); g_fresh = false; g_has_dot = false; }
+        int len = (int)strlen(g_display);
+        if (strcmp(g_display, "0") == 0 && d != '.') len = 0;
+        if (len < 20) { g_display[len] = d; g_display[len+1] = 0; }
+    }
