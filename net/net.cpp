@@ -28,3 +28,7 @@ u32 g_my_ip, g_gateway_ip, g_netmask;
 struct __attribute__((packed)) EthHdr { u8 dst[6]; u8 src[6]; u16 ethertype; };
 struct __attribute__((packed)) ArpPkt { u16 htype,ptype; u8 hlen,plen; u16 oper; u8 sha[6]; u32 spa; u8 tha[6]; u32 tpa; };
 struct __attribute__((packed)) Ipv4Hdr { u8 ver_ihl; u8 tos; u16 total_len; u16 id; u16 flags_frag; u8 ttl; u8 proto; u16 checksum; u32 src; u32 dst; };
+struct __attribute__((packed)) IcmpHdr { u8 type, code; u16 checksum; u16 id, seq; };
+struct __attribute__((packed)) UdpHdr { u16 src_port, dst_port, length, checksum; };
+struct __attribute__((packed)) TcpHdr { u16 src_port, dst_port; u32 seq, ack; u8 doff; u8 flags; u16 window; u16 checksum; u16 urgent; };
+constexpr u8 TCP_FIN=0x01, TCP_SYN=0x02, TCP_RST=0x04, TCP_PSH=0x08, TCP_ACK=0x10;
