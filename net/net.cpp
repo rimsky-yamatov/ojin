@@ -24,3 +24,7 @@ struct SchedulingPauseGuard {
 constexpr u8 BCAST_MAC[6] = {0xFF,0xFF,0xFF,0xFF,0xFF,0xFF};
 u8 g_my_mac[6];
 u32 g_my_ip, g_gateway_ip, g_netmask;
+
+struct __attribute__((packed)) EthHdr { u8 dst[6]; u8 src[6]; u16 ethertype; };
+struct __attribute__((packed)) ArpPkt { u16 htype,ptype; u8 hlen,plen; u16 oper; u8 sha[6]; u32 spa; u8 tha[6]; u32 tpa; };
+struct __attribute__((packed)) Ipv4Hdr { u8 ver_ihl; u8 tos; u16 total_len; u16 id; u16 flags_frag; u8 ttl; u8 proto; u16 checksum; u32 src; u32 dst; };
