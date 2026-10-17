@@ -21,3 +21,6 @@ struct SchedulingPauseGuard {
     ~SchedulingPauseGuard() { if (process::resume_scheduling()) asm volatile("cli"); }
 };
 
+constexpr u8 BCAST_MAC[6] = {0xFF,0xFF,0xFF,0xFF,0xFF,0xFF};
+u8 g_my_mac[6];
+u32 g_my_ip, g_gateway_ip, g_netmask;
