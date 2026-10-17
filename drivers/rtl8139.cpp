@@ -34,3 +34,7 @@ bool init() {
     g_io_base = (u16)(dev.bar[0] & ~0x3u);
     serial::printf("[ojin] rtl8139: found at %d:%d.%d io_base=%x\n", dev.bus, dev.slot, dev.func, g_io_base);
 
+    outb(g_io_base + REG_CONFIG1, 0x00);
+    outb(g_io_base + REG_CMD, 0x10);
+    for (int i = 0; i < 1000000 && (inb(g_io_base + REG_CMD) & 0x10); i++) {}
+
