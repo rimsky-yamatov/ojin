@@ -34,3 +34,7 @@ struct Macro {
 Macro g_macros[MAX_MACROS];
 int g_macro_count = 0;
 bool g_want_stdio = false;
+
+bool pp_is_id_start(char c) { return (c>='a'&&c<='z')||(c>='A'&&c<='Z')||c=='_'; }
+bool pp_is_id_char(char c) { return pp_is_id_start(c)||(c>='0'&&c<='9'); }
+void pp_skip_ws(const char*& p) { while (*p==' '||*p=='\t') p++; }
