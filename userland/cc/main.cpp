@@ -28,3 +28,7 @@ struct Macro {
     char name[32];
     bool is_function_like;
     int param_count;
+    char params[8][32];
+    char body[256];
+};
+    // FIXME
