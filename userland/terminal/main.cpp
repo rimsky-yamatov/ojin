@@ -169,3 +169,8 @@ namespace {
     }
 }
 
+int main() {
+    g_win = win_create(60, 60, WIN_W, WIN_H, "Terminal");
+    int fd = fs_open("/home/ojin/.bashrc", false);
+    if (fd >= 0) {
+        char buf[512]; u32 n; char line[LINE_CAP]; int lp = 0;
