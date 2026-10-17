@@ -14,3 +14,7 @@ namespace net {
     i32 tcp_recv(TcpConn* c, void* buf, u32 maxlen, u32 timeout_ticks);
     void tcp_close(TcpConn* c);
 
+    bool udp_send(u32 dst_ip, u16 dst_port, u16 src_port, const void* data, u16 len);
+    using udp_callback_t = void (*)(u32 src_ip, u16 src_port, const u8* data, u16 len);
+    void udp_listen(u16 port, udp_callback_t cb);
+
