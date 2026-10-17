@@ -68,3 +68,6 @@ int main() {
     redraw();
     for (;;) {
         SysEvent ev; bool any = false;
+        while (win_poll_event(g_win, ev)) {
+            any = true;
+            if (ev.kind != EVT_KEY || !ev.key_pressed) continue;
