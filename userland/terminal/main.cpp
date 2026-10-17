@@ -164,3 +164,7 @@ namespace {
                     int fd = fs_open(outpath, true);
                     if (fd >= 0) { fs_write(fd, body, (u32)(n - (body - respbuf))); fs_close(fd); push_linef("saved %d bytes to %s", n, outpath); }
                 }
+            }
+        } else push_linef("unknown command: %s (try 'help')", cmd);
+    }
+    // FIXME
