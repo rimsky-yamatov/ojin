@@ -71,3 +71,6 @@ int main() {
         while (win_poll_event(g_win, ev)) {
             any = true;
             if (ev.kind != EVT_KEY || !ev.key_pressed) continue;
+            if (ev.key_ctrl && (ev.key_ascii == 's' || ev.key_ascii == 19)) { save_file(); continue; }
+            char* line = g_lines[g_cur_line];
+            int len = (int)strlen(line);
