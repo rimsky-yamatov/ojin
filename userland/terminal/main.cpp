@@ -167,4 +167,3 @@ namespace {
             }
         } else push_linef("unknown command: %s (try 'help')", cmd);
     }
-    // FIXME
