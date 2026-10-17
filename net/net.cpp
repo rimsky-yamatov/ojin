@@ -20,3 +20,4 @@ struct SchedulingPauseGuard {
     SchedulingPauseGuard() { process::pause_scheduling(); asm volatile("sti"); }
     ~SchedulingPauseGuard() { if (process::resume_scheduling()) asm volatile("cli"); }
 };
+
