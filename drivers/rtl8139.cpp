@@ -38,3 +38,8 @@ bool init() {
     outb(g_io_base + REG_CMD, 0x10);
     for (int i = 0; i < 1000000 && (inb(g_io_base + REG_CMD) & 0x10); i++) {}
 
+    u32 rx_phys = alloc_dma_pages(RX_BUF_SIZE);
+    if (!rx_phys) { serial::printf("[ojin] rtl8139: OOM rx buffer\n"); return false; }
+    g_rx_buf = (u8*)rx_phys;
+    memset(g_rx_buf, 0, RX_BUF_SIZE);
+    outl(g_io_base + REG_RBSTART, rx_phys);
