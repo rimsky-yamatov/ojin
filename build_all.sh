@@ -9,3 +9,8 @@ echo "############ userland apps ############"
 ./build_userland.sh cc userland/cc
 ./build_userland.sh browser userland/browser
 
+echo "############ initrd ############"
+mkdir -p build
+python3 tools/pack_initrd.py build/initrd.bin \
+    terminal.elf=build/userland/terminal.elf \
+    filemanager.elf=build/userland/filemanager.elf \
