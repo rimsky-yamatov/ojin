@@ -31,3 +31,7 @@ struct Macro {
     char params[8][32];
     char body[256];
 };
+Macro g_macros[MAX_MACROS];
+int g_macro_count = 0;
+bool g_want_stdio = false;
+    // TODO: finish this
