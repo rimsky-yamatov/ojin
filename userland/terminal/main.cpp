@@ -174,3 +174,8 @@ int main() {
     int fd = fs_open("/home/ojin/.bashrc", false);
     if (fd >= 0) {
         char buf[512]; u32 n; char line[LINE_CAP]; int lp = 0;
+        while ((n = fs_read(fd, buf, sizeof(buf))) > 0) {
+            for (u32 i = 0; i < n; i++) {
+                if (buf[i] == '\n') { line[lp] = 0; if (lp > 0) run_command(line); lp = 0; }
+                else if (lp < LINE_CAP - 1) line[lp++] = buf[i];
+            }
