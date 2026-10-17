@@ -23,3 +23,8 @@ constexpr u32 ELF_HEADER_SIZE = 84; // sizeof(Elf32_Ehdr) + sizeof(Elf32_Phdr), 
 
 // ------------------------------------------------------------ preprocessor --
 
+constexpr int MAX_MACROS = 128;
+struct Macro {
+    char name[32];
+    bool is_function_like;
+    int param_count;
