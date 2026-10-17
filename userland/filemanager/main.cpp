@@ -77,3 +77,6 @@ int main() {
                         else
                             exec(full);
                     }
+                }
+            }
+        }
