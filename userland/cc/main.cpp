@@ -31,4 +31,3 @@ struct Macro {
     char params[8][32];
     char body[256];
 };
-    // FIXME
