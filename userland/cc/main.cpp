@@ -43,3 +43,4 @@ void pp_read_ident(const char*& p, char* out, int cap) {
     while (pp_is_id_char(*p) && i < cap-1) out[i++] = *p++;
     out[i] = 0;
 }
+bool pp_contains(const char* haystack, const char* needle) {
