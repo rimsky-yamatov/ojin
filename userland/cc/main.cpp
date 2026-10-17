@@ -34,4 +34,3 @@ struct Macro {
 Macro g_macros[MAX_MACROS];
 int g_macro_count = 0;
 bool g_want_stdio = false;
-    // TODO: finish this
