@@ -37,3 +37,8 @@ namespace {
     void apply_pending() {
         i64 cur = str_to_fixed(g_display);
         if (g_pending_op == '+') g_acc += cur;
+        else if (g_pending_op == '-') g_acc -= cur;
+        else if (g_pending_op == '*') g_acc = (g_acc * cur) / SCALE;
+        else if (g_pending_op == '/') g_acc = cur != 0 ? (g_acc * SCALE) / cur : 0;
+        else g_acc = cur;
+    }
