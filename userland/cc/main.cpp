@@ -18,3 +18,6 @@
 using namespace ojin;
 
 namespace {
+
+constexpr u32 ELF_HEADER_SIZE = 84; // sizeof(Elf32_Ehdr) + sizeof(Elf32_Phdr), defined below
+
