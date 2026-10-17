@@ -48,3 +48,5 @@ namespace {
         if (strcmp(g_display, "0") == 0 && d != '.') len = 0;
         if (len < 20) { g_display[len] = d; g_display[len+1] = 0; }
     }
+    void press_op(char op) {
+        if (!g_fresh) { apply_pending(); fixed_to_str(g_acc, g_display); }
