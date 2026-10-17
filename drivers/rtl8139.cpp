@@ -43,3 +43,4 @@ bool init() {
     g_rx_buf = (u8*)rx_phys;
     memset(g_rx_buf, 0, RX_BUF_SIZE);
     outl(g_io_base + REG_RBSTART, rx_phys);
+
