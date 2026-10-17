@@ -13,3 +13,4 @@ namespace net {
     i32 tcp_send(TcpConn* c, const void* data, u32 len);
     i32 tcp_recv(TcpConn* c, void* buf, u32 maxlen, u32 timeout_ticks);
     void tcp_close(TcpConn* c);
+
