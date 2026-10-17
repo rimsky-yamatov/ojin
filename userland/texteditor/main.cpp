@@ -74,3 +74,7 @@ int main() {
             if (ev.key_ctrl && (ev.key_ascii == 's' || ev.key_ascii == 19)) { save_file(); continue; }
             char* line = g_lines[g_cur_line];
             int len = (int)strlen(line);
+            if (ev.key_special == OJIN_KEY_ENTER) {
+                if (g_line_count < MAX_LINES) {
+                    for (int i = g_line_count; i > g_cur_line + 1; i--) strcpy(g_lines[i], g_lines[i-1]);
+                    strcpy(g_lines[g_cur_line + 1], line + g_cur_col);
