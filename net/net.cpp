@@ -33,3 +33,8 @@ struct __attribute__((packed)) UdpHdr { u16 src_port, dst_port, length, checksum
 struct __attribute__((packed)) TcpHdr { u16 src_port, dst_port; u32 seq, ack; u8 doff; u8 flags; u16 window; u16 checksum; u16 urgent; };
 constexpr u8 TCP_FIN=0x01, TCP_SYN=0x02, TCP_RST=0x04, TCP_PSH=0x08, TCP_ACK=0x10;
 
+u16 checksum16(const void* data, u32 len, u32 seed = 0) {
+    const u8* p = (const u8*)data;
+    u32 sum = seed;
+    while (len > 1) { sum += ((u32)p[0] << 8) | p[1]; p += 2; len -= 2; }
+    if (len) sum += (u32)p[0] << 8;
