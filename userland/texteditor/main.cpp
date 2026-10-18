@@ -78,3 +78,6 @@ int main() {
                 if (g_line_count < MAX_LINES) {
                     for (int i = g_line_count; i > g_cur_line + 1; i--) strcpy(g_lines[i], g_lines[i-1]);
                     strcpy(g_lines[g_cur_line + 1], line + g_cur_col);
+                    line[g_cur_col] = 0;
+                    g_line_count++; g_cur_line++; g_cur_col = 0; g_dirty = true;
+                }
