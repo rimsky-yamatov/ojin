@@ -149,3 +149,7 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "#ifdef DEBUG_MODE\n"
             "    printf(\"conditional compilation: DEBUG_MODE is active\\n\");\n"
             "#else\n"
+            "    printf(\"this should not print\\n\");\n"
+            "#endif\n"
+            "#ifndef NOT_DEFINED\n"
+            "    printf(\"ifndef branch correctly taken\\n\");\n"
