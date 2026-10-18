@@ -44,3 +44,7 @@ void pp_read_ident(const char*& p, char* out, int cap) {
     out[i] = 0;
 }
 bool pp_contains(const char* haystack, const char* needle) {
+    u32 nlen = (u32)strlen(needle);
+    for (const char* h = haystack; *h; h++) if (strncmp(h, needle, nlen) == 0) return true;
+    return false;
+}
