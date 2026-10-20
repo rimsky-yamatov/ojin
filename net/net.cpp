@@ -46,3 +46,11 @@ struct ArpEntry { u32 ip; u8 mac[6]; bool valid; };
 constexpr int ARP_CACHE_SIZE = 16;
 ArpEntry g_arp_cache[ARP_CACHE_SIZE];
 
+void send_eth(const u8 dst_mac[6], u16 ethertype, const void* payload, u16 len) {
+    static u8 buf[1600];
+    EthHdr* eh = (EthHdr*)buf;
+    memcpy(eh->dst, dst_mac, 6); memcpy(eh->src, g_my_mac, 6); eh->ethertype = htons(ethertype);
+    memcpy(buf + sizeof(EthHdr), payload, len);
+    rtl8139::send(buf, (u16)(sizeof(EthHdr) + len));
+}
+    // FIXME
