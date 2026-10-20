@@ -44,3 +44,7 @@ bool init() {
     memset(g_rx_buf, 0, RX_BUF_SIZE);
     outl(g_io_base + REG_RBSTART, rx_phys);
 
+    for (int i = 0; i < 4; i++) {
+        u32 phys = alloc_dma_pages(2048);
+        g_tx_bufs[i] = (u8*)phys;
+    }
