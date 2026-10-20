@@ -48,3 +48,7 @@ bool pp_contains(const char* haystack, const char* needle) {
     for (const char* h = haystack; *h; h++) if (strncmp(h, needle, nlen) == 0) return true;
     return false;
 }
+Macro* pp_find_macro(const char* name) {
+    for (int i = 0; i < g_macro_count; i++) if (strcmp(g_macros[i].name, name) == 0) return &g_macros[i];
+    return nullptr;
+}
