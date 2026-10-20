@@ -38,3 +38,6 @@ u16 checksum16(const void* data, u32 len, u32 seed = 0) {
     u32 sum = seed;
     while (len > 1) { sum += ((u32)p[0] << 8) | p[1]; p += 2; len -= 2; }
     if (len) sum += (u32)p[0] << 8;
+    while (sum >> 16) sum = (sum & 0xFFFF) + (sum >> 16);
+    return (u16)~sum;
+}
