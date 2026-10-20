@@ -58,3 +58,6 @@ void pp_undef(const char* name) {
         g_macro_count--; return;
     }
 }
+void pp_handle_define(const char* p) {
+    pp_skip_ws(p);
+    char name[32]; pp_read_ident(p, name, sizeof(name));
