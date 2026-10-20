@@ -179,3 +179,4 @@ int main() {
                 if (buf[i] == '\n') { line[lp] = 0; if (lp > 0) run_command(line); lp = 0; }
                 else if (lp < LINE_CAP - 1) line[lp++] = buf[i];
             }
+        }
