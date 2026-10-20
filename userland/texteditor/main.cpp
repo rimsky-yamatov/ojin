@@ -81,3 +81,6 @@ int main() {
                     line[g_cur_col] = 0;
                     g_line_count++; g_cur_line++; g_cur_col = 0; g_dirty = true;
                 }
+            } else if (ev.key_special == OJIN_KEY_BACKSPACE) {
+                if (g_cur_col > 0) { for (int i = g_cur_col - 1; i < len; i++) line[i] = line[i+1]; g_cur_col--; g_dirty = true; }
+                else if (g_cur_line > 0) {
