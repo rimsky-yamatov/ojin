@@ -180,3 +180,7 @@ int main() {
                 else if (lp < LINE_CAP - 1) line[lp++] = buf[i];
             }
         }
+        fs_close(fd);
+    } else push_line("Ojin terminal - type 'help' for commands.");
+    redraw();
+
