@@ -52,3 +52,5 @@ Macro* pp_find_macro(const char* name) {
     for (int i = 0; i < g_macro_count; i++) if (strcmp(g_macros[i].name, name) == 0) return &g_macros[i];
     return nullptr;
 }
+void pp_undef(const char* name) {
+    for (int i = 0; i < g_macro_count; i++) if (strcmp(g_macros[i].name, name) == 0) {
