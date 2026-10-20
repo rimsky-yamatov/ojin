@@ -184,3 +184,6 @@ int main() {
     } else push_line("Ojin terminal - type 'help' for commands.");
     redraw();
 
+    for (;;) {
+        SysEvent ev; bool any = false;
+        while (win_poll_event(g_win, ev)) {
