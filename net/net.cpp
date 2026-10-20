@@ -45,3 +45,4 @@ u16 checksum16(const void* data, u32 len, u32 seed = 0) {
 struct ArpEntry { u32 ip; u8 mac[6]; bool valid; };
 constexpr int ARP_CACHE_SIZE = 16;
 ArpEntry g_arp_cache[ARP_CACHE_SIZE];
+
