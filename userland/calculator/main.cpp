@@ -56,4 +56,3 @@ namespace {
     void press_equals() { apply_pending(); fixed_to_str(g_acc, g_display); g_pending_op = 0; g_fresh = true; }
     void press_clear() { g_acc = 0; g_pending_op = 0; strcpy(g_display, "0"); g_fresh = true; g_has_dot = false; }
 
-    // TODO: finish this
