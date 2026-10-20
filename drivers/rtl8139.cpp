@@ -48,3 +48,8 @@ bool init() {
         u32 phys = alloc_dma_pages(2048);
         g_tx_bufs[i] = (u8*)phys;
     }
+
+    outw(g_io_base + REG_IMR, 0x0005);
+    outl(g_io_base + REG_RCR, 0x0000000F | (1 << 7));
+    outl(g_io_base + REG_TCR, 0x03000000);
+    outb(g_io_base + REG_CMD, 0x0C);
