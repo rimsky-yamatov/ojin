@@ -56,3 +56,7 @@ namespace {
     void press_equals() { apply_pending(); fixed_to_str(g_acc, g_display); g_pending_op = 0; g_fresh = true; }
     void press_clear() { g_acc = 0; g_pending_op = 0; strcpy(g_display, "0"); g_fresh = true; g_has_dot = false; }
 
+    struct Btn { const char* label; i32 x, y, w, h; char key; };
+    constexpr int BW = 56, BH = 42, GAP = 6, OX = 10, OY = 90;
+    Btn BUTTONS[] = {
+        {"7",OX,OY,BW,BH,'7'}, {"8",OX+(BW+GAP),OY,BW,BH,'8'}, {"9",OX+2*(BW+GAP),OY,BW,BH,'9'}, {"/",OX+3*(BW+GAP),OY,BW,BH,'/'},
