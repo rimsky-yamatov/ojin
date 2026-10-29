@@ -61,3 +61,6 @@ void pp_undef(const char* name) {
 void pp_handle_define(const char* p) {
     pp_skip_ws(p);
     char name[32]; pp_read_ident(p, name, sizeof(name));
+    if (!name[0]) return;
+    Macro* m = pp_find_macro(name);
+    if (!m) { if (g_macro_count >= MAX_MACROS) return; m = &g_macros[g_macro_count++]; }
