@@ -53,3 +53,4 @@ bool init() {
     outl(g_io_base + REG_RCR, 0x0000000F | (1 << 7));
     outl(g_io_base + REG_TCR, 0x03000000);
     outb(g_io_base + REG_CMD, 0x0C);
+
