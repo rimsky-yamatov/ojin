@@ -53,4 +53,3 @@ void send_eth(const u8 dst_mac[6], u16 ethertype, const void* payload, u16 len) 
     memcpy(buf + sizeof(EthHdr), payload, len);
     rtl8139::send(buf, (u16)(sizeof(EthHdr) + len));
 }
-    // FIXME
