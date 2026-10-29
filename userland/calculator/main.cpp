@@ -60,3 +60,8 @@ namespace {
     constexpr int BW = 56, BH = 42, GAP = 6, OX = 10, OY = 90;
     Btn BUTTONS[] = {
         {"7",OX,OY,BW,BH,'7'}, {"8",OX+(BW+GAP),OY,BW,BH,'8'}, {"9",OX+2*(BW+GAP),OY,BW,BH,'9'}, {"/",OX+3*(BW+GAP),OY,BW,BH,'/'},
+        {"4",OX,OY+(BH+GAP),BW,BH,'4'}, {"5",OX+(BW+GAP),OY+(BH+GAP),BW,BH,'5'}, {"6",OX+2*(BW+GAP),OY+(BH+GAP),BW,BH,'6'}, {"*",OX+3*(BW+GAP),OY+(BH+GAP),BW,BH,'*'},
+        {"1",OX,OY+2*(BH+GAP),BW,BH,'1'}, {"2",OX+(BW+GAP),OY+2*(BH+GAP),BW,BH,'2'}, {"3",OX+2*(BW+GAP),OY+2*(BH+GAP),BW,BH,'3'}, {"-",OX+3*(BW+GAP),OY+2*(BH+GAP),BW,BH,'-'},
+        {"0",OX,OY+3*(BH+GAP),BW,BH,'0'}, {".",OX+(BW+GAP),OY+3*(BH+GAP),BW,BH,'.'}, {"=",OX+2*(BW+GAP),OY+3*(BH+GAP),BW,BH,'='}, {"+",OX+3*(BW+GAP),OY+3*(BH+GAP),BW,BH,'+'},
+        {"C",OX,OY+4*(BH+GAP),BW*4+GAP*3,BH,'C'},
+    };
