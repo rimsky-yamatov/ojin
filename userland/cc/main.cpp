@@ -71,3 +71,8 @@ void pp_handle_define(const char* p) {
         m->param_count = 0;
         pp_skip_ws(p);
         while (*p && *p != ')' && m->param_count < 8) {
+            char pname[32]; pp_read_ident(p, pname, sizeof(pname));
+            strcpy(m->params[m->param_count++], pname);
+            pp_skip_ws(p);
+            if (*p == ',') { p++; pp_skip_ws(p); }
+        }
