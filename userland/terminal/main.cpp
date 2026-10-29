@@ -187,3 +187,7 @@ int main() {
     for (;;) {
         SysEvent ev; bool any = false;
         while (win_poll_event(g_win, ev)) {
+            any = true;
+            if (ev.kind == EVT_KEY && ev.key_pressed) {
+                if (ev.key_special == OJIN_KEY_ENTER) {
+                    char line[LINE_CAP]; strcpy(line, g_input);
