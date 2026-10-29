@@ -87,3 +87,7 @@ int main() {
                     int prev_len = (int)strlen(g_lines[g_cur_line - 1]);
                     if (prev_len + len < LINE_CAP - 1) {
                         strcat(g_lines[g_cur_line - 1], line);
+                        for (int i = g_cur_line; i < g_line_count - 1; i++) strcpy(g_lines[i], g_lines[i+1]);
+                        g_line_count--; g_cur_line--; g_cur_col = prev_len; g_dirty = true;
+                    }
+                }
