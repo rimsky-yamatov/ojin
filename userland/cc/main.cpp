@@ -64,3 +64,6 @@ void pp_handle_define(const char* p) {
     if (!name[0]) return;
     Macro* m = pp_find_macro(name);
     if (!m) { if (g_macro_count >= MAX_MACROS) return; m = &g_macros[g_macro_count++]; }
+    strcpy(m->name, name);
+    if (*p == '(') {
+        m->is_function_like = true;
