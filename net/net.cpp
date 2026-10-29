@@ -54,3 +54,9 @@ void send_eth(const u8 dst_mac[6], u16 ethertype, const void* payload, u16 len) 
     rtl8139::send(buf, (u16)(sizeof(EthHdr) + len));
 }
 void send_arp_request(u32 target_ip) {
+    ArpPkt arp{}; arp.htype = htons(1); arp.ptype = htons(0x0800); arp.hlen = 6; arp.plen = 4; arp.oper = htons(1);
+    memcpy(arp.sha, g_my_mac, 6); arp.spa = htonl(g_my_ip);
+    memset(arp.tha, 0, 6); arp.tpa = htonl(target_ip);
+    send_eth(BCAST_MAC, 0x0806, &arp, sizeof(arp));
+}
+    // XXX not done yet
