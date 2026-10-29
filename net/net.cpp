@@ -59,4 +59,3 @@ void send_arp_request(u32 target_ip) {
     memset(arp.tha, 0, 6); arp.tpa = htonl(target_ip);
     send_eth(BCAST_MAC, 0x0806, &arp, sizeof(arp));
 }
-    // XXX not done yet
