@@ -18,3 +18,7 @@ namespace net {
     using udp_callback_t = void (*)(u32 src_ip, u16 src_port, const u8* data, u16 len);
     void udp_listen(u16 port, udp_callback_t cb);
 
+    // Convenience: full HTTP/1.0 GET (connect, send request, drain response, close).
+    // Returns bytes written into buf (headers included), or -1 on failure.
+    i32 http_get(u32 dst_ip, u16 port, const char* path, char* buf, u32 buf_size);
+
