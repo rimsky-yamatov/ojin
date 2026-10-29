@@ -67,3 +67,7 @@ void pp_handle_define(const char* p) {
     strcpy(m->name, name);
     if (*p == '(') {
         m->is_function_like = true;
+        p++;
+        m->param_count = 0;
+        pp_skip_ws(p);
+        while (*p && *p != ')' && m->param_count < 8) {
