@@ -191,3 +191,6 @@ int main() {
             if (ev.kind == EVT_KEY && ev.key_pressed) {
                 if (ev.key_special == OJIN_KEY_ENTER) {
                     char line[LINE_CAP]; strcpy(line, g_input);
+                    g_input_len = 0; g_input[0] = 0;
+                    run_command(line);
+                } else if (ev.key_special == OJIN_KEY_BACKSPACE) {
