@@ -64,3 +64,4 @@ bool init() {
     g_rx_offset = 0;
     return true;
 }
+void get_mac(u8 mac[6]) { memcpy(mac, g_mac, 6); }
