@@ -54,3 +54,8 @@ bool init() {
     outl(g_io_base + REG_TCR, 0x03000000);
     outb(g_io_base + REG_CMD, 0x0C);
 
+    u32 mac_lo = inl(g_io_base + REG_IDR0);
+    u16 mac_hi = inw(g_io_base + REG_IDR0 + 4);
+    g_mac[0] = mac_lo & 0xFF; g_mac[1] = (mac_lo >> 8) & 0xFF; g_mac[2] = (mac_lo >> 16) & 0xFF; g_mac[3] = (mac_lo >> 24) & 0xFF;
+    g_mac[4] = mac_hi & 0xFF; g_mac[5] = (mac_hi >> 8) & 0xFF;
+    serial::printf("[ojin] rtl8139: mac=%x:%x:%x:%x:%x:%x\n", g_mac[0], g_mac[1], g_mac[2], g_mac[3], g_mac[4], g_mac[5]);
