@@ -63,3 +63,4 @@ bool arp_lookup(u32 ip, u8 out_mac[6]) {
     for (int i = 0; i < ARP_CACHE_SIZE; i++) if (g_arp_cache[i].valid && g_arp_cache[i].ip == ip) { memcpy(out_mac, g_arp_cache[i].mac, 6); return true; }
     return false;
 }
+void arp_store(u32 ip, const u8 mac[6]) {
