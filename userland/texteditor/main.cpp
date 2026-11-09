@@ -100,3 +100,7 @@ int main() {
                 line[g_cur_col] = ev.key_ascii; g_cur_col++; g_dirty = true;
             }
         }
+        if (any) redraw();
+        yield();
+    }
+}
