@@ -71,3 +71,6 @@ void arp_store(u32 ip, const u8 mac[6]) {
 bool resolve_mac(u32 ip, u8 out_mac[6], u32 timeout_ticks) {
     u32 route_ip = ((ip & g_netmask) == (g_my_ip & g_netmask)) ? ip : g_gateway_ip;
     if (arp_lookup(route_ip, out_mac)) return true;
+    send_arp_request(route_ip);
+    SchedulingPauseGuard guard;
+    u64 start = pit::ticks();
