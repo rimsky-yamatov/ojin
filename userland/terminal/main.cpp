@@ -200,3 +200,7 @@ int main() {
                 }
             }
         }
+        if (any) redraw();
+        yield();
+    }
+}
