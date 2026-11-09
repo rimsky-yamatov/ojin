@@ -76,3 +76,4 @@ void pp_handle_define(const char* p) {
             pp_skip_ws(p);
             if (*p == ',') { p++; pp_skip_ws(p); }
         }
+        if (*p == ')') p++;
