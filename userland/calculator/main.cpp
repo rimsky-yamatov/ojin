@@ -70,3 +70,6 @@ namespace {
     void redraw() {
         win_clear(g_win, rgb(28,30,38));
         win_draw_rect(g_win, 10, 14, WIN_W - 20, 56, rgb(14,16,22));
+        int dlen = (int)strlen(g_display);
+        win_draw_text(g_win, WIN_W - 20 - dlen * 8, 40, g_display, rgb(220,240,220));
+        for (int i = 0; i < BTN_COUNT; i++) {
