@@ -86,3 +86,4 @@ void pp_handle_define(const char* p) {
     int len = (int)strlen(m->body);
     while (len > 0 && (m->body[len-1] == ' ' || m->body[len-1] == '\t' || m->body[len-1] == '\r')) m->body[--len] = 0;
 }
+// Expands macros in one line of (non-directive) source. Skips over string
