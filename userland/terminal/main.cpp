@@ -198,3 +198,5 @@ int main() {
                 } else if (ev.key_ascii >= 32 && ev.key_ascii < 127 && g_input_len < LINE_CAP - 1) {
                     g_input[g_input_len++] = ev.key_ascii; g_input[g_input_len] = 0;
                 }
+            }
+        }
