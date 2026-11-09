@@ -79,3 +79,5 @@ bool resolve_mac(u32 ip, u8 out_mac[6], u32 timeout_ticks) {
         if (arp_lookup(route_ip, out_mac)) return true;
         asm volatile("hlt");
     }
+    return false;
+}
