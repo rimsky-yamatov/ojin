@@ -68,3 +68,6 @@ void arp_store(u32 ip, const u8 mac[6]) {
     for (int i = 0; i < ARP_CACHE_SIZE; i++) if (!g_arp_cache[i].valid) { g_arp_cache[i] = {ip, {}, true}; memcpy(g_arp_cache[i].mac, mac, 6); return; }
     g_arp_cache[0] = {ip, {}, true}; memcpy(g_arp_cache[0].mac, mac, 6);
 }
+bool resolve_mac(u32 ip, u8 out_mac[6], u32 timeout_ticks) {
+    u32 route_ip = ((ip & g_netmask) == (g_my_ip & g_netmask)) ? ip : g_gateway_ip;
+    if (arp_lookup(route_ip, out_mac)) return true;
