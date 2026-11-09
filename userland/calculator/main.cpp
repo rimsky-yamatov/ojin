@@ -67,3 +67,6 @@ namespace {
     };
     constexpr int BTN_COUNT = sizeof(BUTTONS) / sizeof(BUTTONS[0]);
 
+    void redraw() {
+        win_clear(g_win, rgb(28,30,38));
+        win_draw_rect(g_win, 10, 14, WIN_W - 20, 56, rgb(14,16,22));
