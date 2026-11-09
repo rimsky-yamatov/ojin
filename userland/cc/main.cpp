@@ -77,3 +77,7 @@ void pp_handle_define(const char* p) {
             if (*p == ',') { p++; pp_skip_ws(p); }
         }
         if (*p == ')') p++;
+    } else {
+        m->is_function_like = false;
+        m->param_count = 0;
+    }
