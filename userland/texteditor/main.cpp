@@ -94,3 +94,8 @@ int main() {
             } else if (ev.key_special == OJIN_KEY_LEFT) { if (g_cur_col > 0) g_cur_col--; else if (g_cur_line > 0) { g_cur_line--; g_cur_col = (int)strlen(g_lines[g_cur_line]); } }
             else if (ev.key_special == OJIN_KEY_RIGHT) { if (g_cur_col < len) g_cur_col++; else if (g_cur_line < g_line_count - 1) { g_cur_line++; g_cur_col = 0; } }
             else if (ev.key_special == OJIN_KEY_UP) { if (g_cur_line > 0) { g_cur_line--; int l2 = (int)strlen(g_lines[g_cur_line]); if (g_cur_col > l2) g_cur_col = l2; } }
+            else if (ev.key_special == OJIN_KEY_DOWN) { if (g_cur_line < g_line_count - 1) { g_cur_line++; int l2 = (int)strlen(g_lines[g_cur_line]); if (g_cur_col > l2) g_cur_col = l2; } }
+            else if (ev.key_ascii >= 32 && ev.key_ascii < 127 && len < LINE_CAP - 1) {
+                for (int i = len + 1; i > g_cur_col; i--) line[i] = line[i-1];
+                line[g_cur_col] = ev.key_ascii; g_cur_col++; g_dirty = true;
+            }
