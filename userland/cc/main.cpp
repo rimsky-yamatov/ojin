@@ -81,3 +81,8 @@ void pp_handle_define(const char* p) {
         m->is_function_like = false;
         m->param_count = 0;
     }
+    pp_skip_ws(p);
+    strncpy(m->body, p, sizeof(m->body) - 1); m->body[sizeof(m->body) - 1] = 0;
+    int len = (int)strlen(m->body);
+    while (len > 0 && (m->body[len-1] == ' ' || m->body[len-1] == '\t' || m->body[len-1] == '\r')) m->body[--len] = 0;
+}
