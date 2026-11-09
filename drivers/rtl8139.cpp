@@ -65,3 +65,6 @@ bool init() {
     return true;
 }
 void get_mac(u8 mac[6]) { memcpy(mac, g_mac, 6); }
+bool send(const void* data, u16 len) {
+    if (!g_present) return false;
+    if (len > 1792) return false;
