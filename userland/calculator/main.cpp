@@ -65,3 +65,5 @@ namespace {
         {"0",OX,OY+3*(BH+GAP),BW,BH,'0'}, {".",OX+(BW+GAP),OY+3*(BH+GAP),BW,BH,'.'}, {"=",OX+2*(BW+GAP),OY+3*(BH+GAP),BW,BH,'='}, {"+",OX+3*(BW+GAP),OY+3*(BH+GAP),BW,BH,'+'},
         {"C",OX,OY+4*(BH+GAP),BW*4+GAP*3,BH,'C'},
     };
+    constexpr int BTN_COUNT = sizeof(BUTTONS) / sizeof(BUTTONS[0]);
+
