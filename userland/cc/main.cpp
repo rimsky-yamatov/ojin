@@ -94,3 +94,7 @@ void pp_expand_line(const char* line, char* out, u32 out_cap) {
     while (*p && opos < out_cap - 1) {
         if (*p == '"') {
             out[opos++] = *p++;
+            while (*p && *p != '"' && opos < out_cap - 1) {
+                if (*p == '\\' && p[1]) { out[opos++] = *p++; if (opos < out_cap - 1) out[opos++] = *p++; }
+                else out[opos++] = *p++;
+            }
