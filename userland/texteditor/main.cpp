@@ -91,3 +91,6 @@ int main() {
                         g_line_count--; g_cur_line--; g_cur_col = prev_len; g_dirty = true;
                     }
                 }
+            } else if (ev.key_special == OJIN_KEY_LEFT) { if (g_cur_col > 0) g_cur_col--; else if (g_cur_line > 0) { g_cur_line--; g_cur_col = (int)strlen(g_lines[g_cur_line]); } }
+            else if (ev.key_special == OJIN_KEY_RIGHT) { if (g_cur_col < len) g_cur_col++; else if (g_cur_line < g_line_count - 1) { g_cur_line++; g_cur_col = 0; } }
+            else if (ev.key_special == OJIN_KEY_UP) { if (g_cur_line > 0) { g_cur_line--; int l2 = (int)strlen(g_lines[g_cur_line]); if (g_cur_col > l2) g_cur_col = l2; } }
