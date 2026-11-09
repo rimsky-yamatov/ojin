@@ -22,3 +22,6 @@ namespace net {
     // Returns bytes written into buf (headers included), or -1 on failure.
     i32 http_get(u32 dst_ip, u16 port, const char* path, char* buf, u32 buf_size);
 
+    u32 parse_ipv4(const char* s);
+    void format_ipv4(u32 ip, char* out);
+}
