@@ -99,3 +99,4 @@ int main() {
                 for (int i = len + 1; i > g_cur_col; i--) line[i] = line[i-1];
                 line[g_cur_col] = ev.key_ascii; g_cur_col++; g_dirty = true;
             }
+        }
