@@ -194,3 +194,7 @@ int main() {
                     g_input_len = 0; g_input[0] = 0;
                     run_command(line);
                 } else if (ev.key_special == OJIN_KEY_BACKSPACE) {
+                    if (g_input_len > 0) g_input[--g_input_len] = 0;
+                } else if (ev.key_ascii >= 32 && ev.key_ascii < 127 && g_input_len < LINE_CAP - 1) {
+                    g_input[g_input_len++] = ev.key_ascii; g_input[g_input_len] = 0;
+                }
