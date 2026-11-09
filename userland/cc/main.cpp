@@ -87,3 +87,7 @@ void pp_handle_define(const char* p) {
     while (len > 0 && (m->body[len-1] == ' ' || m->body[len-1] == '\t' || m->body[len-1] == '\r')) m->body[--len] = 0;
 }
 // Expands macros in one line of (non-directive) source. Skips over string
+// literals verbatim so macro names inside quotes are never substituted.
+void pp_expand_line(const char* line, char* out, u32 out_cap) {
+    const char* p = line;
+    u32 opos = 0;
