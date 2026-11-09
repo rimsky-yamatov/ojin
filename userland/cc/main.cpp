@@ -91,3 +91,6 @@ void pp_handle_define(const char* p) {
 void pp_expand_line(const char* line, char* out, u32 out_cap) {
     const char* p = line;
     u32 opos = 0;
+    while (*p && opos < out_cap - 1) {
+        if (*p == '"') {
+            out[opos++] = *p++;
