@@ -82,3 +82,6 @@ bool send(const void* data, u16 len) {
 void set_rx_callback(rx_callback_t cb) { g_rx_cb = cb; }
 void poll() {
     if (!g_present || !g_rx_cb) return;
+    while (!(inb(g_io_base + REG_CMD) & 0x01)) {
+        u16 flags = *(u16*)(g_rx_buf + g_rx_offset);
+        u16 length = *(u16*)(g_rx_buf + g_rx_offset + 2);
