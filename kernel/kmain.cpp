@@ -161,3 +161,5 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
         int fd = fs::open("/home/ojin/pptest.c", false);
         if (fd >= 0) { fs::write(fd, pp_test, sizeof(pp_test) - 1); fs::close(fd); }
     }
+    if (!fs::exists("/home/ojin/libtest.c")) {
+        static const char lib_test[] =
