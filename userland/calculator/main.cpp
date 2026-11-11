@@ -90,3 +90,7 @@ int main() {
         while (win_poll_event(g_win, ev)) {
             any = true;
             if (ev.kind == EVT_MOUSE && ev.mouse_left) {
+                for (int i = 0; i < BTN_COUNT; i++) {
+                    Btn& b = BUTTONS[i];
+                    if (ev.mouse_x >= b.x && ev.mouse_x < b.x + b.w && ev.mouse_y >= b.y && ev.mouse_y < b.y + b.h) {
+    // TODO: finish this
