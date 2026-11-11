@@ -124,3 +124,6 @@ u16 tcp_udp_checksum(u32 src_ip, u32 dst_ip, u8 proto, const void* seg, u16 seg_
     memcpy(pseudo + 12, seg, seg_len);
     return checksum16(pseudo, 12 + seg_len);
 }
+void tcp_send_segment(u32 seq, u32 ack, u8 flags, const void* data, u16 data_len) {
+    static u8 buf[1600];
+    TcpHdr* th = (TcpHdr*)buf;
