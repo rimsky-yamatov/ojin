@@ -160,4 +160,3 @@ void preprocess(const char* src, char* out, u32 out_cap) {
         const char* lp2 = linebuf;
         pp_skip_ws(lp2);
         if (*lp2 == '#') {
-    // XXX not done yet
