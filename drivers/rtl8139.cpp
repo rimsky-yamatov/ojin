@@ -88,3 +88,8 @@ void poll() {
         if (!(flags & 0x0001) || length < 14 || length > 1600) break;
         const u8* frame = g_rx_buf + g_rx_offset + 4;
         g_rx_cb(frame, (u16)(length - 4));
+        g_rx_offset = (g_rx_offset + length + 4 + 3) & ~3;
+        if (g_rx_offset >= 8192) g_rx_offset -= 8192;
+        outw(g_io_base + REG_CAPR, (u16)(g_rx_offset - 16));
+    }
+    // TODO: finish this
