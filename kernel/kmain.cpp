@@ -153,3 +153,6 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "#endif\n"
             "#ifndef NOT_DEFINED\n"
             "    printf(\"ifndef branch correctly taken\\n\");\n"
+            "#endif\n"
+            "    putchar('O'); putchar('K'); putchar('\\n');\n"
+            "    exit(0);\n"
