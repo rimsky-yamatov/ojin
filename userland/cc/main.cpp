@@ -197,4 +197,3 @@ enum TokType {
     T_AND, T_OR, T_NOT, T_AMP,
     T_KW_INT, T_KW_CHAR, T_KW_IF, T_KW_ELSE, T_KW_WHILE, T_KW_FOR, T_KW_RETURN, T_KW_VOID,
 };
-    // XXX not done yet
