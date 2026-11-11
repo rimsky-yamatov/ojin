@@ -200,3 +200,7 @@ enum TokType {
 struct Token { TokType type; char text[64]; int ival; };
 constexpr int MAX_TOKENS = 8000;
 Token g_tokens[MAX_TOKENS];
+int g_token_count = 0;
+constexpr int MAX_STRINGS = 256;
+char g_strings[MAX_STRINGS][200];
+int g_string_count = 0;
