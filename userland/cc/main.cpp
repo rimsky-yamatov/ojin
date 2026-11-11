@@ -110,3 +110,7 @@ void pp_expand_line(const char* line, char* out, u32 out_cap) {
                 continue;
             }
             const char* save = p;
+            pp_skip_ws(p);
+            if (*p != '(') { for (const char* q = ident; *q && opos < out_cap - 1; q++) out[opos++] = *q; p = save; continue; }
+            p++;
+            static char args[8][128];
