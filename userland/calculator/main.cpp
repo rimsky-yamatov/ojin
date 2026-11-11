@@ -93,3 +93,6 @@ int main() {
                 for (int i = 0; i < BTN_COUNT; i++) {
                     Btn& b = BUTTONS[i];
                     if (ev.mouse_x >= b.x && ev.mouse_x < b.x + b.w && ev.mouse_y >= b.y && ev.mouse_y < b.y + b.h) {
+                        if (b.key >= '0' && b.key <= '9') press_digit(b.key);
+                        else if (b.key == '.') { if (!g_has_dot) { press_digit('.'); g_has_dot = true; } }
+                        else if (b.key == '=') press_equals();
