@@ -96,3 +96,6 @@ int main() {
                         if (b.key >= '0' && b.key <= '9') press_digit(b.key);
                         else if (b.key == '.') { if (!g_has_dot) { press_digit('.'); g_has_dot = true; } }
                         else if (b.key == '=') press_equals();
+                        else if (b.key == 'C') press_clear();
+                        else press_op(b.key);
+                    }
