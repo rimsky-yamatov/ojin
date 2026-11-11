@@ -86,3 +86,7 @@ bool resolve_mac(u32 ip, u8 out_mac[6], u32 timeout_ticks) {
 volatile bool g_ping_got_reply = false;
 u32 g_ping_from_ip = 0;
 
+// -- UDP listener --
+udp_callback_t g_udp_cb = nullptr;
+u16 g_udp_listen_port = 0;
+
