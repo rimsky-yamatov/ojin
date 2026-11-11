@@ -72,3 +72,7 @@ bool send(const void* data, u16 len) {
     u32 phys = (u32)g_tx_bufs[g_tx_cur];
     outl(g_io_base + REG_TSAD0 + g_tx_cur * 4, phys);
     outl(g_io_base + REG_TSD0 + g_tx_cur * 4, len & 0x1FFF);
+    for (int i = 0; i < 500000; i++) {
+        u32 status = inl(g_io_base + REG_TSD0 + g_tx_cur * 4);
+        if (status & 0x8000) break;
+    }
