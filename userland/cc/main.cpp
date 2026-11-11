@@ -147,3 +147,6 @@ void preprocess(const char* src, char* out, u32 out_cap) {
     static char linebuf[512], expanded[600];
     const char* p = src;
     u32 opos = 0;
+    while (*p) {
+        int lp = 0;
+        for (;;) {
