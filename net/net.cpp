@@ -81,3 +81,7 @@ bool resolve_mac(u32 ip, u8 out_mac[6], u32 timeout_ticks) {
     }
     return false;
 }
+
+// -- ICMP echo reply tracking (for ping) --
+volatile bool g_ping_got_reply = false;
+u32 g_ping_from_ip = 0;
