@@ -160,3 +160,6 @@ void preprocess(const char* src, char* out, u32 out_cap) {
         const char* lp2 = linebuf;
         pp_skip_ws(lp2);
         if (*lp2 == '#') {
+            lp2++;
+            pp_skip_ws(lp2);
+            char directive[16]; pp_read_ident(lp2, directive, sizeof(directive));
