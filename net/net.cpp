@@ -100,3 +100,6 @@ struct TcpConnState {
     static constexpr u32 RXBUF_CAP = 16384;
     u8 rxbuf[RXBUF_CAP]; u32 rx_len = 0;
 };
+TcpConnState g_tcp;
+u16 g_next_ephemeral_port = 49152;
+
