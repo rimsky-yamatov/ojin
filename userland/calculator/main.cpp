@@ -78,3 +78,5 @@ namespace {
             win_draw_rect(g_win, b.x, b.y, b.w, b.h, is_op ? rgb(90,70,50) : rgb(50,53,64));
             win_draw_text(g_win, b.x + b.w/2 - 4, b.y + b.h/2 - 8, b.label, rgb(235,235,230));
         }
+        win_present(g_win);
+    }
