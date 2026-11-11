@@ -172,3 +172,4 @@ void preprocess(const char* src, char* out, u32 out_cap) {
                 for (int i = 0; i < cond_depth - 1; i++) if (!cond_active[i]) parent_active = false;
                 if (parent_active) cond_active[cond_depth - 1] = !cond_active[cond_depth - 1];
             }
+            else if (strcmp(directive, "endif") == 0) { if (cond_depth > 0) cond_depth--; }
