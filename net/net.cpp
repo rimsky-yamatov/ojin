@@ -120,3 +120,7 @@ u16 tcp_udp_checksum(u32 src_ip, u32 dst_ip, u8 proto, const void* seg, u16 seg_
     u32 s = htonl(src_ip), d = htonl(dst_ip);
     memcpy(pseudo, &s, 4); memcpy(pseudo + 4, &d, 4);
     pseudo[8] = 0; pseudo[9] = proto;
+    u16 l = htons(seg_len); memcpy(pseudo + 10, &l, 2);
+    memcpy(pseudo + 12, seg, seg_len);
+    return checksum16(pseudo, 12 + seg_len);
+}
