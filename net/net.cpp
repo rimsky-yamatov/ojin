@@ -97,3 +97,6 @@ struct TcpConnState {
     u32 remote_ip; u16 remote_port; u16 local_port;
     u32 seq, ack;
     u8 remote_mac[6];
+    static constexpr u32 RXBUF_CAP = 16384;
+    u8 rxbuf[RXBUF_CAP]; u32 rx_len = 0;
+};
