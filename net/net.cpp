@@ -115,3 +115,5 @@ void send_ip(u32 dst_ip, u8 proto, const void* payload, u16 len) {
     memcpy(buf + sizeof(Ipv4Hdr), payload, len);
     send_eth(mac, 0x0800, buf, (u16)(sizeof(Ipv4Hdr) + len));
 }
+u16 tcp_udp_checksum(u32 src_ip, u32 dst_ip, u8 proto, const void* seg, u16 seg_len) {
+    static u8 pseudo[1600];
