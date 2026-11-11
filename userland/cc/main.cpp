@@ -167,3 +167,8 @@ void preprocess(const char* src, char* out, u32 out_cap) {
             else if (strcmp(directive, "undef") == 0) { if (currently_active()) { pp_skip_ws(lp2); char nm[32]; pp_read_ident(lp2, nm, sizeof(nm)); pp_undef(nm); } }
             else if (strcmp(directive, "ifdef") == 0 && cond_depth < 16) { pp_skip_ws(lp2); char nm[32]; pp_read_ident(lp2, nm, sizeof(nm)); bool parent = currently_active(); cond_active[cond_depth++] = parent && (pp_find_macro(nm) != nullptr); }
             else if (strcmp(directive, "ifndef") == 0 && cond_depth < 16) { pp_skip_ws(lp2); char nm[32]; pp_read_ident(lp2, nm, sizeof(nm)); bool parent = currently_active(); cond_active[cond_depth++] = parent && (pp_find_macro(nm) == nullptr); }
+            else if (strcmp(directive, "else") == 0 && cond_depth > 0) {
+                bool parent_active = true;
+                for (int i = 0; i < cond_depth - 1; i++) if (!cond_active[i]) parent_active = false;
+                if (parent_active) cond_active[cond_depth - 1] = !cond_active[cond_depth - 1];
+            }
