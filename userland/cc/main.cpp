@@ -188,3 +188,8 @@ void preprocess(const char* src, char* out, u32 out_cap) {
 
 // ---------------------------------------------------------------- lexer --
 
+enum TokType {
+    T_EOF, T_IDENT, T_NUM, T_STR,
+    T_LPAREN, T_RPAREN, T_LBRACE, T_RBRACE, T_LBRACKET, T_RBRACKET,
+    T_SEMI, T_COMMA,
+    T_PLUS, T_MINUS, T_STAR, T_SLASH, T_PERCENT,
