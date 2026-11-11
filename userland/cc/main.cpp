@@ -144,3 +144,6 @@ void preprocess(const char* src, char* out, u32 out_cap) {
     int cond_depth = 0;
     auto currently_active = [&]() { for (int i = 0; i < cond_depth; i++) if (!cond_active[i]) return false; return true; };
 
+    static char linebuf[512], expanded[600];
+    const char* p = src;
+    u32 opos = 0;
