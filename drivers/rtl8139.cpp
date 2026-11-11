@@ -85,3 +85,6 @@ void poll() {
     while (!(inb(g_io_base + REG_CMD) & 0x01)) {
         u16 flags = *(u16*)(g_rx_buf + g_rx_offset);
         u16 length = *(u16*)(g_rx_buf + g_rx_offset + 2);
+        if (!(flags & 0x0001) || length < 14 || length > 1600) break;
+        const u8* frame = g_rx_buf + g_rx_offset + 4;
+        g_rx_cb(frame, (u16)(length - 4));
