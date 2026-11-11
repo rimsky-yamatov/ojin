@@ -156,3 +156,10 @@ void handle_tcp(u32 src_ip, const u8* seg, u16 seg_len) {
         if (th->flags & TCP_RST) { g_tcp.state = TcpState::CLOSED; return; }
         if (payload_len > 0 && rseq == g_tcp.ack) {
             u32 room = TcpConnState::RXBUF_CAP - g_tcp.rx_len;
+            u32 n = payload_len < room ? payload_len : room;
+            memcpy(g_tcp.rxbuf + g_tcp.rx_len, payload, n);
+            g_tcp.rx_len += n;
+            g_tcp.ack += payload_len;
+            tcp_send_segment(g_tcp.seq, g_tcp.ack, TCP_ACK, nullptr, 0);
+        }
+    // TODO: finish this
