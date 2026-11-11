@@ -135,3 +135,8 @@ void tcp_send_segment(u32 seq, u32 ack, u8 flags, const void* data, u16 data_len
     send_ip(g_tcp.remote_ip, 6, buf, (u16)(sizeof(TcpHdr) + data_len));
 }
 
+void handle_tcp(u32 src_ip, const u8* seg, u16 seg_len) {
+    if (seg_len < sizeof(TcpHdr)) return;
+    const TcpHdr* th = (const TcpHdr*)seg;
+    u16 src_port = htons(th->src_port), dst_port = htons(th->dst_port);
+    if (g_tcp.state == TcpState::CLOSED) return;
