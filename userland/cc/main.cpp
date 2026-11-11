@@ -137,4 +137,3 @@ void pp_expand_line(const char* line, char* out, u32 out_cap) {
         }
         out[opos++] = *p++;
     }
-    // TODO: finish this
