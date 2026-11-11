@@ -162,4 +162,3 @@ void handle_tcp(u32 src_ip, const u8* seg, u16 seg_len) {
             g_tcp.ack += payload_len;
             tcp_send_segment(g_tcp.seq, g_tcp.ack, TCP_ACK, nullptr, 0);
         }
-    // TODO: finish this
