@@ -154,3 +154,6 @@ void preprocess(const char* src, char* out, u32 out_cap) {
             if (lp > 0 && linebuf[lp-1] == '\\' && *p == '\n') { lp--; p++; continue; }
             break;
         }
+        linebuf[lp] = 0;
+        if (*p == '\n') p++;
+
