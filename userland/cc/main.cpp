@@ -163,3 +163,7 @@ void preprocess(const char* src, char* out, u32 out_cap) {
             lp2++;
             pp_skip_ws(lp2);
             char directive[16]; pp_read_ident(lp2, directive, sizeof(directive));
+            if (strcmp(directive, "define") == 0) { if (currently_active()) pp_handle_define(lp2); }
+            else if (strcmp(directive, "undef") == 0) { if (currently_active()) { pp_skip_ws(lp2); char nm[32]; pp_read_ident(lp2, nm, sizeof(nm)); pp_undef(nm); } }
+            else if (strcmp(directive, "ifdef") == 0 && cond_depth < 16) { pp_skip_ws(lp2); char nm[32]; pp_read_ident(lp2, nm, sizeof(nm)); bool parent = currently_active(); cond_active[cond_depth++] = parent && (pp_find_macro(nm) != nullptr); }
+            else if (strcmp(directive, "ifndef") == 0 && cond_depth < 16) { pp_skip_ws(lp2); char nm[32]; pp_read_ident(lp2, nm, sizeof(nm)); bool parent = currently_active(); cond_active[cond_depth++] = parent && (pp_find_macro(nm) == nullptr); }
