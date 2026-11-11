@@ -104,3 +104,8 @@ void pp_expand_line(const char* line, char* out, u32 out_cap) {
         if (pp_is_id_start(*p)) {
             char ident[64]; pp_read_ident(p, ident, sizeof(ident));
             Macro* m = pp_find_macro(ident);
+            if (!m) { for (const char* q = ident; *q && opos < out_cap - 1; q++) out[opos++] = *q; continue; }
+            if (!m->is_function_like) {
+                for (const char* q = m->body; *q && opos < out_cap - 1; q++) out[opos++] = *q;
+                continue;
+            }
