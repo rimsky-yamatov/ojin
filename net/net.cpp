@@ -146,3 +146,9 @@ void handle_tcp(u32 src_ip, const u8* seg, u16 seg_len) {
     const u8* payload = seg + hlen;
     u16 payload_len = (u16)(seg_len - hlen);
 
+    if (g_tcp.state == TcpState::SYN_SENT && (th->flags & TCP_SYN) && (th->flags & TCP_ACK)) {
+        g_tcp.ack = rseq + 1; g_tcp.seq = rack;
+        tcp_send_segment(g_tcp.seq, g_tcp.ack, TCP_ACK, nullptr, 0);
+        g_tcp.state = TcpState::ESTABLISHED;
+        return;
+    }
