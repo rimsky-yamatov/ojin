@@ -93,4 +93,3 @@ int main() {
                 for (int i = 0; i < BTN_COUNT; i++) {
                     Btn& b = BUTTONS[i];
                     if (ev.mouse_x >= b.x && ev.mouse_x < b.x + b.w && ev.mouse_y >= b.y && ev.mouse_y < b.y + b.h) {
-    // TODO: finish this
