@@ -124,3 +124,6 @@ void pp_expand_line(const char* line, char* out, u32 out_cap) {
             }
             args[argc][apos] = 0; argc++;
             const char* b = m->body;
+            while (*b && opos < out_cap - 1) {
+                if (pp_is_id_start(*b)) {
+                    char bident[64]; pp_read_ident(b, bident, sizeof(bident));
