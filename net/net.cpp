@@ -170,3 +170,6 @@ void handle_tcp(u32 src_ip, const u8* seg, u16 seg_len) {
     }
 }
 
+void handle_udp(u32 src_ip, const u8* seg, u16 seg_len) {
+    if (seg_len < sizeof(UdpHdr)) return;
+    const UdpHdr* uh = (const UdpHdr*)seg;
