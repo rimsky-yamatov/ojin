@@ -94,3 +94,6 @@ u16 g_udp_listen_port = 0;
 enum class TcpState { CLOSED, SYN_SENT, ESTABLISHED, FIN_WAIT, CLOSING };
 struct TcpConnState {
     TcpState state = TcpState::CLOSED;
+    u32 remote_ip; u16 remote_port; u16 local_port;
+    u32 seq, ack;
+    u8 remote_mac[6];
