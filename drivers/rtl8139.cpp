@@ -79,3 +79,6 @@ bool send(const void* data, u16 len) {
     g_tx_cur = (g_tx_cur + 1) % 4;
     return true;
 }
+void set_rx_callback(rx_callback_t cb) { g_rx_cb = cb; }
+void poll() {
+    if (!g_present || !g_rx_cb) return;
