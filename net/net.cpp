@@ -130,3 +130,7 @@ void tcp_send_segment(u32 seq, u32 ack, u8 flags, const void* data, u16 data_len
     th->src_port = htons(g_tcp.local_port); th->dst_port = htons(g_tcp.remote_port);
     th->seq = htonl(seq); th->ack = htonl(ack);
     th->doff = (5 << 4); th->flags = flags; th->window = htons(8192); th->checksum = 0; th->urgent = 0;
+    if (data_len) memcpy(buf + sizeof(TcpHdr), data, data_len);
+    th->checksum = htons(tcp_udp_checksum(g_my_ip, g_tcp.remote_ip, 6, buf, (u16)(sizeof(TcpHdr) + data_len)));
+    send_ip(g_tcp.remote_ip, 6, buf, (u16)(sizeof(TcpHdr) + data_len));
+}
