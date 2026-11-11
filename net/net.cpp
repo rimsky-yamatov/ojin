@@ -103,3 +103,7 @@ struct TcpConnState {
 TcpConnState g_tcp;
 u16 g_next_ephemeral_port = 49152;
 
+void send_ip(u32 dst_ip, u8 proto, const void* payload, u16 len) {
+    u8 mac[6];
+    if (!resolve_mac(dst_ip, mac, 300)) { serial::printf("[ojin] net: ARP resolve failed for send\n"); return; }
+    static u8 buf[1600];
