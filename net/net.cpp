@@ -140,3 +140,8 @@ void handle_tcp(u32 src_ip, const u8* seg, u16 seg_len) {
     const TcpHdr* th = (const TcpHdr*)seg;
     u16 src_port = htons(th->src_port), dst_port = htons(th->dst_port);
     if (g_tcp.state == TcpState::CLOSED) return;
+    if (src_ip != g_tcp.remote_ip || src_port != g_tcp.remote_port || dst_port != g_tcp.local_port) return;
+    u32 rseq = htonl(th->seq), rack = htonl(th->ack);
+    u8 hlen = (u8)((th->doff >> 4) * 4);
+    const u8* payload = seg + hlen;
+    u16 payload_len = (u16)(seg_len - hlen);
