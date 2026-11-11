@@ -117,3 +117,6 @@ void send_ip(u32 dst_ip, u8 proto, const void* payload, u16 len) {
 }
 u16 tcp_udp_checksum(u32 src_ip, u32 dst_ip, u8 proto, const void* seg, u16 seg_len) {
     static u8 pseudo[1600];
+    u32 s = htonl(src_ip), d = htonl(dst_ip);
+    memcpy(pseudo, &s, 4); memcpy(pseudo + 4, &d, 4);
+    pseudo[8] = 0; pseudo[9] = proto;
