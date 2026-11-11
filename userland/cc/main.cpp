@@ -117,3 +117,8 @@ void pp_expand_line(const char* line, char* out, u32 out_cap) {
             int argc = 0, apos = 0, depth = 1;
             args[0][0] = 0;
             while (*p && depth > 0 && argc < 8) {
+                if (*p == '(') { depth++; if (apos < 127) args[argc][apos++] = *p; p++; }
+                else if (*p == ')') { depth--; if (depth > 0 && apos < 127) args[argc][apos++] = *p; p++; }
+                else if (*p == ',' && depth == 1) { args[argc][apos] = 0; argc++; apos = 0; args[argc][0] = 0; p++; }
+                else { if (apos < 127) args[argc][apos++] = *p; p++; }
+            }
