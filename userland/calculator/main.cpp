@@ -86,3 +86,7 @@ int main() {
     g_win = win_create(700, 120, WIN_W, WIN_H, "Calculator");
     redraw();
     for (;;) {
+        SysEvent ev; bool any = false;
+        while (win_poll_event(g_win, ev)) {
+            any = true;
+            if (ev.kind == EVT_MOUSE && ev.mouse_left) {
