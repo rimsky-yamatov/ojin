@@ -14,3 +14,7 @@ mkdir -p build
 python3 tools/pack_initrd.py build/initrd.bin \
     terminal.elf=build/userland/terminal.elf \
     filemanager.elf=build/userland/filemanager.elf \
+    edit.elf=build/userland/texteditor.elf \
+    calculator.elf=build/userland/calculator.elf \
+    cc.elf=build/userland/cc.elf \
+    browser.elf=build/userland/browser.elf
