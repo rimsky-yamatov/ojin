@@ -122,3 +122,5 @@ void pp_expand_line(const char* line, char* out, u32 out_cap) {
                 else if (*p == ',' && depth == 1) { args[argc][apos] = 0; argc++; apos = 0; args[argc][0] = 0; p++; }
                 else { if (apos < 127) args[argc][apos++] = *p; p++; }
             }
+            args[argc][apos] = 0; argc++;
+            const char* b = m->body;
