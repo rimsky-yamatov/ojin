@@ -101,3 +101,6 @@ void pp_expand_line(const char* line, char* out, u32 out_cap) {
             if (*p == '"' && opos < out_cap - 1) out[opos++] = *p++;
             continue;
         }
+        if (pp_is_id_start(*p)) {
+            char ident[64]; pp_read_ident(p, ident, sizeof(ident));
+            Macro* m = pp_find_macro(ident);
