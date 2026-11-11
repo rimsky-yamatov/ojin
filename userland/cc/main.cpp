@@ -139,3 +139,8 @@ void pp_expand_line(const char* line, char* out, u32 out_cap) {
     }
     out[opos] = 0;
 }
+void preprocess(const char* src, char* out, u32 out_cap) {
+    bool cond_active[16];
+    int cond_depth = 0;
+    auto currently_active = [&]() { for (int i = 0; i < cond_depth; i++) if (!cond_active[i]) return false; return true; };
+
