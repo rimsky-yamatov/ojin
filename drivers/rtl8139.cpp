@@ -76,3 +76,6 @@ bool send(const void* data, u16 len) {
         u32 status = inl(g_io_base + REG_TSD0 + g_tx_cur * 4);
         if (status & 0x8000) break;
     }
+    g_tx_cur = (g_tx_cur + 1) % 4;
+    return true;
+}
