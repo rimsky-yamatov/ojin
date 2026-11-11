@@ -82,3 +82,7 @@ namespace {
     }
 }
 
+int main() {
+    g_win = win_create(700, 120, WIN_W, WIN_H, "Calculator");
+    redraw();
+    for (;;) {
