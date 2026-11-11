@@ -90,3 +90,7 @@ u32 g_ping_from_ip = 0;
 udp_callback_t g_udp_cb = nullptr;
 u16 g_udp_listen_port = 0;
 
+// -- minimal single-connection TCP state --
+enum class TcpState { CLOSED, SYN_SENT, ESTABLISHED, FIN_WAIT, CLOSING };
+struct TcpConnState {
+    TcpState state = TcpState::CLOSED;
