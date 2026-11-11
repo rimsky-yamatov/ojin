@@ -110,3 +110,8 @@ void send_ip(u32 dst_ip, u8 proto, const void* payload, u16 len) {
     Ipv4Hdr* ip = (Ipv4Hdr*)buf;
     ip->ver_ihl = 0x45; ip->tos = 0; ip->total_len = htons((u16)(sizeof(Ipv4Hdr) + len));
     ip->id = htons(0); ip->flags_frag = htons(0x4000); ip->ttl = 64; ip->proto = proto; ip->checksum = 0;
+    ip->src = htonl(g_my_ip); ip->dst = htonl(dst_ip);
+    ip->checksum = htons(checksum16(ip, sizeof(Ipv4Hdr)));
+    memcpy(buf + sizeof(Ipv4Hdr), payload, len);
+    send_eth(mac, 0x0800, buf, (u16)(sizeof(Ipv4Hdr) + len));
+}
