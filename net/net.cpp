@@ -163,3 +163,7 @@ void handle_tcp(u32 src_ip, const u8* seg, u16 seg_len) {
             tcp_send_segment(g_tcp.seq, g_tcp.ack, TCP_ACK, nullptr, 0);
         }
         if (th->flags & TCP_FIN) {
+            g_tcp.ack += 1;
+            tcp_send_segment(g_tcp.seq, g_tcp.ack, TCP_ACK, nullptr, 0);
+            g_tcp.state = TcpState::CLOSING;
+        }
