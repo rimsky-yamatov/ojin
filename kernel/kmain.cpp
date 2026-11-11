@@ -156,3 +156,8 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "#endif\n"
             "    putchar('O'); putchar('K'); putchar('\\n');\n"
             "    exit(0);\n"
+            "}\n";
+        fs::create_file("/home/ojin/pptest.c");
+        int fd = fs::open("/home/ojin/pptest.c", false);
+        if (fd >= 0) { fs::write(fd, pp_test, sizeof(pp_test) - 1); fs::close(fd); }
+    }
