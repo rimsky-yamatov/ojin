@@ -127,3 +127,6 @@ u16 tcp_udp_checksum(u32 src_ip, u32 dst_ip, u8 proto, const void* seg, u16 seg_
 void tcp_send_segment(u32 seq, u32 ack, u8 flags, const void* data, u16 data_len) {
     static u8 buf[1600];
     TcpHdr* th = (TcpHdr*)buf;
+    th->src_port = htons(g_tcp.local_port); th->dst_port = htons(g_tcp.remote_port);
+    th->seq = htonl(seq); th->ack = htonl(ack);
+    th->doff = (5 << 4); th->flags = flags; th->window = htons(8192); th->checksum = 0; th->urgent = 0;
