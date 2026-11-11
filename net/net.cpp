@@ -153,3 +153,6 @@ void handle_tcp(u32 src_ip, const u8* seg, u16 seg_len) {
         return;
     }
     if (g_tcp.state == TcpState::ESTABLISHED) {
+        if (th->flags & TCP_RST) { g_tcp.state = TcpState::CLOSED; return; }
+        if (payload_len > 0 && rseq == g_tcp.ack) {
+            u32 room = TcpConnState::RXBUF_CAP - g_tcp.rx_len;
