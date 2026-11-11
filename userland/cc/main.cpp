@@ -178,3 +178,5 @@ void preprocess(const char* src, char* out, u32 out_cap) {
             }
             continue;
         }
+        if (!currently_active()) continue;
+        pp_expand_line(linebuf, expanded, sizeof(expanded));
