@@ -204,3 +204,6 @@ int g_token_count = 0;
 constexpr int MAX_STRINGS = 256;
 char g_strings[MAX_STRINGS][200];
 int g_string_count = 0;
+
+bool is_ident_start(char c) { return (c>='a'&&c<='z')||(c>='A'&&c<='Z')||c=='_'; }
+bool is_ident_char(char c) { return is_ident_start(c)||(c>='0'&&c<='9'); }
