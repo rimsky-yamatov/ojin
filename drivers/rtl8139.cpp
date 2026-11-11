@@ -92,3 +92,6 @@ void poll() {
         if (g_rx_offset >= 8192) g_rx_offset -= 8192;
         outw(g_io_base + REG_CAPR, (u16)(g_rx_offset - 16));
     }
+    outw(g_io_base + REG_ISR, 0xFFFF);
+}
+}
