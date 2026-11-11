@@ -109,3 +109,4 @@ void pp_expand_line(const char* line, char* out, u32 out_cap) {
                 for (const char* q = m->body; *q && opos < out_cap - 1; q++) out[opos++] = *q;
                 continue;
             }
+            const char* save = p;
