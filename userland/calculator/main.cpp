@@ -73,3 +73,8 @@ namespace {
         int dlen = (int)strlen(g_display);
         win_draw_text(g_win, WIN_W - 20 - dlen * 8, 40, g_display, rgb(220,240,220));
         for (int i = 0; i < BTN_COUNT; i++) {
+            Btn& b = BUTTONS[i];
+            bool is_op = (b.key=='+'||b.key=='-'||b.key=='*'||b.key=='/'||b.key=='=');
+            win_draw_rect(g_win, b.x, b.y, b.w, b.h, is_op ? rgb(90,70,50) : rgb(50,53,64));
+            win_draw_text(g_win, b.x + b.w/2 - 4, b.y + b.h/2 - 8, b.label, rgb(235,235,230));
+        }
