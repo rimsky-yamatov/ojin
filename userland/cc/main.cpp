@@ -130,3 +130,8 @@ void pp_expand_line(const char* line, char* out, u32 out_cap) {
                     int pi = -1;
                     for (int i = 0; i < m->param_count; i++) if (strcmp(m->params[i], bident) == 0) { pi = i; break; }
                     if (pi >= 0 && pi < argc) { for (const char* q = args[pi]; *q && opos < out_cap - 1; q++) out[opos++] = *q; }
+                    else { for (const char* q = bident; *q && opos < out_cap - 1; q++) out[opos++] = *q; }
+                } else out[opos++] = *b++;
+            }
+            continue;
+        }
