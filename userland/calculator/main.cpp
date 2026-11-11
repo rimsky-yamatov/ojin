@@ -99,3 +99,6 @@ int main() {
                         else if (b.key == 'C') press_clear();
                         else press_op(b.key);
                     }
+                }
+            }
+        }
