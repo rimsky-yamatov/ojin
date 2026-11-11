@@ -173,3 +173,8 @@ void preprocess(const char* src, char* out, u32 out_cap) {
                 if (parent_active) cond_active[cond_depth - 1] = !cond_active[cond_depth - 1];
             }
             else if (strcmp(directive, "endif") == 0) { if (cond_depth > 0) cond_depth--; }
+            else if (strcmp(directive, "include") == 0) {
+                if (currently_active() && (pp_contains(lp2, "stdio.h") || pp_contains(lp2, "string.h") || pp_contains(lp2, "stdlib.h"))) g_want_stdio = true;
+            }
+            continue;
+        }
