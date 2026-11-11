@@ -42,3 +42,9 @@ Requires: gcc-multilib/g++-multilib, grub-pc-bin, xorriso, mtools.
   integrated into the scheduler — see kernel/smp.cpp for why)
 - USB: UHCI controller reset + per-port reset with device presence/speed
   detection (`-usb -device usb-tablet` to see it detect something)
+- A kernel-space GUI compositor (window manager) with an Ubuntu-styled
+  desktop and taskbar
+- Userland: Terminal (shell), File Manager, Text Editor, Calculator,
+  Browser, and `cc` — a small hand-written C compiler (preprocessor,
+  lexer/parser/x86 codegen/ELF writer) that compiles a useful subset of
+  C directly to native Ojin executables, including pointer-typed
