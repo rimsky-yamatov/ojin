@@ -183,3 +183,7 @@ void preprocess(const char* src, char* out, u32 out_cap) {
         for (const char* q = expanded; *q && opos < out_cap - 1; q++) out[opos++] = *q;
         if (opos < out_cap - 1) out[opos++] = '\n';
     }
+    out[opos] = 0;
+}
+
+// ---------------------------------------------------------------- lexer --
