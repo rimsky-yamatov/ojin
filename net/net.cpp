@@ -107,3 +107,6 @@ void send_ip(u32 dst_ip, u8 proto, const void* payload, u16 len) {
     u8 mac[6];
     if (!resolve_mac(dst_ip, mac, 300)) { serial::printf("[ojin] net: ARP resolve failed for send\n"); return; }
     static u8 buf[1600];
+    Ipv4Hdr* ip = (Ipv4Hdr*)buf;
+    ip->ver_ihl = 0x45; ip->tos = 0; ip->total_len = htons((u16)(sizeof(Ipv4Hdr) + len));
+    ip->id = htons(0); ip->flags_frag = htons(0x4000); ip->ttl = 64; ip->proto = proto; ip->checksum = 0;
