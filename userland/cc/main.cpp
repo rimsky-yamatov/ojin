@@ -150,3 +150,7 @@ void preprocess(const char* src, char* out, u32 out_cap) {
     while (*p) {
         int lp = 0;
         for (;;) {
+            while (*p && *p != '\n' && lp < (int)sizeof(linebuf) - 1) linebuf[lp++] = *p++;
+            if (lp > 0 && linebuf[lp-1] == '\\' && *p == '\n') { lp--; p++; continue; }
+            break;
+        }
