@@ -114,3 +114,6 @@ void pp_expand_line(const char* line, char* out, u32 out_cap) {
             if (*p != '(') { for (const char* q = ident; *q && opos < out_cap - 1; q++) out[opos++] = *q; p = save; continue; }
             p++;
             static char args[8][128];
+            int argc = 0, apos = 0, depth = 1;
+            args[0][0] = 0;
+            while (*p && depth > 0 && argc < 8) {
