@@ -222,3 +222,7 @@ void on_frame(const u8* frame, u16 len) {
             memcpy(reply.tha, arp->sha, 6); reply.tpa = arp->spa;
             send_eth(arp->sha, 0x0806, &reply, sizeof(reply));
         }
+    } else if (ethertype == 0x0800) {
+        handle_ip(payload, payload_len);
+    }
+}
