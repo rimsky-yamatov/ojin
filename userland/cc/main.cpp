@@ -269,3 +269,7 @@ void lex(const char* src) {
             case ',': t.type=T_COMMA; p++; break;
             case '+': t.type=T_PLUS; p++; break;
             case '-': t.type=T_MINUS; p++; break;
+            case '*': t.type=T_STAR; p++; break;
+            case '%': t.type=T_PERCENT; p++; break;
+            case '&': if (p[1]=='&') { t.type=T_AND; p+=2; } else { t.type=T_AMP; p++; } break;
+            case '|': if (p[1]=='|') { t.type=T_OR; p+=2; } else { p++; continue; } break;
