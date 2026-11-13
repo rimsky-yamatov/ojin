@@ -212,3 +212,7 @@ void on_frame(const u8* frame, u16 len) {
     u16 payload_len = (u16)(len - sizeof(EthHdr));
     if (ethertype == 0x0806) {
         if (payload_len < sizeof(ArpPkt)) return;
+        const ArpPkt* arp = (const ArpPkt*)payload;
+        u32 spa = htonl(arp->spa), tpa = htonl(arp->tpa);
+        u16 oper = htons(arp->oper);
+        arp_store(spa, arp->sha);
