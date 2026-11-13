@@ -253,3 +253,8 @@ void lex(const char* src) {
             if (*p=='\\'&&p[1]) {
                 char e = p[1];
                 val = (e=='n') ? '\n' : (e=='t') ? '\t' : (e=='r') ? '\r' : (e=='0') ? '\0' : (e=='\\') ? '\\' : (e=='\'') ? '\'' : (e=='"') ? '"' : (unsigned char)e;
+                p += 2;
+            } else { val = (unsigned char)*p; p++; }
+            if (*p=='\'') p++;
+            t.type=T_NUM; t.ival=val; g_token_count++; continue;
+        }
