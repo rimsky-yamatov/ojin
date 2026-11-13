@@ -18,3 +18,6 @@ python3 tools/pack_initrd.py build/initrd.bin \
     calculator.elf=build/userland/calculator.elf \
     cc.elf=build/userland/cc.elf \
     browser.elf=build/userland/browser.elf
+
+cd build && objcopy -I binary -O elf32-i386 -B i386 initrd.bin initrd_embed.o && cd ..
+
