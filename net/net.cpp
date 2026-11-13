@@ -199,3 +199,8 @@ void handle_ip(const u8* pkt, u16 len) {
     if (total_len > len) return;
     u32 src_ip = htonl(ip->src);
     const u8* seg = pkt + ihl;
+    u16 seg_len = (u16)(total_len - ihl);
+    if (ip->proto == 1) handle_icmp(src_ip, seg, seg_len);
+    else if (ip->proto == 17) handle_udp(src_ip, seg, seg_len);
+    else if (ip->proto == 6) handle_tcp(src_ip, seg, seg_len);
+}
