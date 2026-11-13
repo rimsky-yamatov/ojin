@@ -163,3 +163,6 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     }
     if (!fs::exists("/home/ojin/libtest.c")) {
         static const char lib_test[] =
+            "#include <stdlib.h>\n"
+            "#include <string.h>\n"
+            "#include <stdio.h>\n"
