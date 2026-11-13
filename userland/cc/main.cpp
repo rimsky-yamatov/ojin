@@ -220,3 +220,6 @@ void lex(const char* src) {
         if (is_ident_start(*p)) {
             int i=0; while (is_ident_char(*p)&&i<63) t.text[i++]=*p++;
             t.text[i]=0;
+            if (strcmp(t.text,"int")==0) t.type=T_KW_INT;
+            else if (strcmp(t.text,"char")==0) t.type=T_KW_CHAR;
+            else if (strcmp(t.text,"void")==0) t.type=T_KW_VOID;
