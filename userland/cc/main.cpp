@@ -249,3 +249,7 @@ void lex(const char* src) {
         }
         if (*p=='\'') {
             p++;
+            int val;
+            if (*p=='\\'&&p[1]) {
+                char e = p[1];
+                val = (e=='n') ? '\n' : (e=='t') ? '\t' : (e=='r') ? '\r' : (e=='0') ? '\0' : (e=='\\') ? '\\' : (e=='\'') ? '\'' : (e=='"') ? '"' : (unsigned char)e;
