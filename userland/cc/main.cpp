@@ -208,3 +208,9 @@ int g_string_count = 0;
 bool is_ident_start(char c) { return (c>='a'&&c<='z')||(c>='A'&&c<='Z')||c=='_'; }
 bool is_ident_char(char c) { return is_ident_start(c)||(c>='0'&&c<='9'); }
 
+void lex(const char* src) {
+    const char* p = src;
+    while (*p) {
+        if (*p==' '||*p=='\t'||*p=='\n'||*p=='\r') { p++; continue; }
+        if (*p=='/'&&p[1]=='/') { while (*p&&*p!='\n') p++; continue; }
+    // FIXME
