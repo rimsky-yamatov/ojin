@@ -183,4 +183,3 @@ void handle_icmp(u32 src_ip, const u8* seg, u16 seg_len) {
         static u8 buf[1600];
         u16 total = seg_len;
         memcpy(buf, seg, total);
-    // TODO: finish this
