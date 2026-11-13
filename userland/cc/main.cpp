@@ -258,3 +258,4 @@ void lex(const char* src) {
             if (*p=='\'') p++;
             t.type=T_NUM; t.ival=val; g_token_count++; continue;
         }
+        switch (*p) {
