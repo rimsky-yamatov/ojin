@@ -239,3 +239,8 @@ void lex(const char* src) {
             p++; int i=0; char* dst=g_strings[g_string_count];
             while (*p&&*p!='"'&&i<199) {
                 if (*p=='\\'&&p[1]) {
+                    char e = p[1];
+                    char v = (e=='n') ? '\n' : (e=='t') ? '\t' : (e=='r') ? '\r' : (e=='0') ? '\0' : (e=='\\') ? '\\' : (e=='"') ? '"' : (e=='\'') ? '\'' : e;
+                    dst[i++] = v; p += 2;
+                } else dst[i++]=*p++;
+            }
