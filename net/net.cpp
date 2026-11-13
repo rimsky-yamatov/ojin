@@ -190,3 +190,4 @@ void handle_icmp(u32 src_ip, const u8* seg, u16 seg_len) {
     } else if (ih->type == 0) {
         g_ping_got_reply = true; g_ping_from_ip = src_ip;
     }
+}
