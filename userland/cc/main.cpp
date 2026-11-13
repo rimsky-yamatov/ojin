@@ -259,3 +259,7 @@ void lex(const char* src) {
             t.type=T_NUM; t.ival=val; g_token_count++; continue;
         }
         switch (*p) {
+            case '(': t.type=T_LPAREN; p++; break;
+            case ')': t.type=T_RPAREN; p++; break;
+            case '{': t.type=T_LBRACE; p++; break;
+            case '}': t.type=T_RBRACE; p++; break;
