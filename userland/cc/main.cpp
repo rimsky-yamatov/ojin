@@ -213,4 +213,3 @@ void lex(const char* src) {
     while (*p) {
         if (*p==' '||*p=='\t'||*p=='\n'||*p=='\r') { p++; continue; }
         if (*p=='/'&&p[1]=='/') { while (*p&&*p!='\n') p++; continue; }
-    // FIXME
