@@ -176,3 +176,7 @@ void handle_udp(u32 src_ip, const u8* seg, u16 seg_len) {
     u16 dst_port = htons(uh->dst_port), src_port = htons(uh->src_port);
     if (g_udp_cb && dst_port == g_udp_listen_port) g_udp_cb(src_ip, src_port, seg + sizeof(UdpHdr), (u16)(seg_len - sizeof(UdpHdr)));
 }
+void handle_icmp(u32 src_ip, const u8* seg, u16 seg_len) {
+    if (seg_len < sizeof(IcmpHdr)) return;
+    const IcmpHdr* ih = (const IcmpHdr*)seg;
+    if (ih->type == 8) {
