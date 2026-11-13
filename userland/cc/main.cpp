@@ -266,3 +266,6 @@ void lex(const char* src) {
             case '[': t.type=T_LBRACKET; p++; break;
             case ']': t.type=T_RBRACKET; p++; break;
             case ';': t.type=T_SEMI; p++; break;
+            case ',': t.type=T_COMMA; p++; break;
+            case '+': t.type=T_PLUS; p++; break;
+            case '-': t.type=T_MINUS; p++; break;
