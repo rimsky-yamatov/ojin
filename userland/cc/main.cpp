@@ -247,3 +247,5 @@ void lex(const char* src) {
             dst[i]=0; if (*p=='"') p++;
             t.type=T_STR; t.ival=g_string_count; g_string_count++; g_token_count++; continue;
         }
+        if (*p=='\'') {
+            p++;
