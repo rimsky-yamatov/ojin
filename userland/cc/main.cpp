@@ -263,3 +263,6 @@ void lex(const char* src) {
             case ')': t.type=T_RPAREN; p++; break;
             case '{': t.type=T_LBRACE; p++; break;
             case '}': t.type=T_RBRACE; p++; break;
+            case '[': t.type=T_LBRACKET; p++; break;
+            case ']': t.type=T_RBRACKET; p++; break;
+            case ';': t.type=T_SEMI; p++; break;
