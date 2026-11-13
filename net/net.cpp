@@ -204,3 +204,5 @@ void handle_ip(const u8* pkt, u16 len) {
     else if (ip->proto == 17) handle_udp(src_ip, seg, seg_len);
     else if (ip->proto == 6) handle_tcp(src_ip, seg, seg_len);
 }
+void on_frame(const u8* frame, u16 len) {
+    if (len < sizeof(EthHdr)) return;
