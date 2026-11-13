@@ -226,3 +226,8 @@ void lex(const char* src) {
             else if (strcmp(t.text,"if")==0) t.type=T_KW_IF;
             else if (strcmp(t.text,"else")==0) t.type=T_KW_ELSE;
             else if (strcmp(t.text,"while")==0) t.type=T_KW_WHILE;
+            else if (strcmp(t.text,"for")==0) t.type=T_KW_FOR;
+            else if (strcmp(t.text,"return")==0) t.type=T_KW_RETURN;
+            else t.type=T_IDENT;
+            g_token_count++; continue;
+        }
