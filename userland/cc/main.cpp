@@ -216,3 +216,7 @@ void lex(const char* src) {
         if (*p=='/'&&p[1]=='*') { p+=2; while (*p&&!(*p=='*'&&p[1]=='/')) p++; if (*p) p+=2; continue; }
         if (*p=='#') { while (*p&&*p!='\n') p++; continue; }
         Token& t = g_tokens[g_token_count];
+        memset(&t, 0, sizeof(t));
+        if (is_ident_start(*p)) {
+            int i=0; while (is_ident_char(*p)&&i<63) t.text[i++]=*p++;
+            t.text[i]=0;
