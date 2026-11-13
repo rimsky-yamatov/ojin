@@ -180,3 +180,7 @@ void handle_icmp(u32 src_ip, const u8* seg, u16 seg_len) {
     if (seg_len < sizeof(IcmpHdr)) return;
     const IcmpHdr* ih = (const IcmpHdr*)seg;
     if (ih->type == 8) {
+        static u8 buf[1600];
+        u16 total = seg_len;
+        memcpy(buf, seg, total);
+    // TODO: finish this
