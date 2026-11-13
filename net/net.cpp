@@ -209,3 +209,6 @@ void on_frame(const u8* frame, u16 len) {
     const EthHdr* eh = (const EthHdr*)frame;
     u16 ethertype = htons(eh->ethertype);
     const u8* payload = frame + sizeof(EthHdr);
+    u16 payload_len = (u16)(len - sizeof(EthHdr));
+    if (ethertype == 0x0806) {
+        if (payload_len < sizeof(ArpPkt)) return;
