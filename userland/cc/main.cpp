@@ -213,3 +213,6 @@ void lex(const char* src) {
     while (*p) {
         if (*p==' '||*p=='\t'||*p=='\n'||*p=='\r') { p++; continue; }
         if (*p=='/'&&p[1]=='/') { while (*p&&*p!='\n') p++; continue; }
+        if (*p=='/'&&p[1]=='*') { p+=2; while (*p&&!(*p=='*'&&p[1]=='/')) p++; if (*p) p+=2; continue; }
+        if (*p=='#') { while (*p&&*p!='\n') p++; continue; }
+        Token& t = g_tokens[g_token_count];
