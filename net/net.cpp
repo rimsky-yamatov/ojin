@@ -196,3 +196,6 @@ void handle_ip(const u8* pkt, u16 len) {
     const Ipv4Hdr* ip = (const Ipv4Hdr*)pkt;
     u8 ihl = (u8)((ip->ver_ihl & 0x0F) * 4);
     u16 total_len = htons(ip->total_len);
+    if (total_len > len) return;
+    u32 src_ip = htonl(ip->src);
+    const u8* seg = pkt + ihl;
