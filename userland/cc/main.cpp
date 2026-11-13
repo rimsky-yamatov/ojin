@@ -236,3 +236,6 @@ void lex(const char* src) {
             t.type=T_NUM; t.ival=v; g_token_count++; continue;
         }
         if (*p=='"') {
+            p++; int i=0; char* dst=g_strings[g_string_count];
+            while (*p&&*p!='"'&&i<199) {
+                if (*p=='\\'&&p[1]) {
