@@ -216,3 +216,6 @@ void on_frame(const u8* frame, u16 len) {
         u32 spa = htonl(arp->spa), tpa = htonl(arp->tpa);
         u16 oper = htons(arp->oper);
         arp_store(spa, arp->sha);
+        if (oper == 1 && tpa == g_my_ip) {
+            ArpPkt reply{}; reply.htype = htons(1); reply.ptype = htons(0x0800); reply.hlen = 6; reply.plen = 4; reply.oper = htons(2);
+            memcpy(reply.sha, g_my_mac, 6); reply.spa = htonl(g_my_ip);
