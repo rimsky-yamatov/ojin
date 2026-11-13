@@ -219,3 +219,6 @@ void on_frame(const u8* frame, u16 len) {
         if (oper == 1 && tpa == g_my_ip) {
             ArpPkt reply{}; reply.htype = htons(1); reply.ptype = htons(0x0800); reply.hlen = 6; reply.plen = 4; reply.oper = htons(2);
             memcpy(reply.sha, g_my_mac, 6); reply.spa = htonl(g_my_ip);
+            memcpy(reply.tha, arp->sha, 6); reply.tpa = arp->spa;
+            send_eth(arp->sha, 0x0806, &reply, sizeof(reply));
+        }
