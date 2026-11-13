@@ -206,3 +206,6 @@ void handle_ip(const u8* pkt, u16 len) {
 }
 void on_frame(const u8* frame, u16 len) {
     if (len < sizeof(EthHdr)) return;
+    const EthHdr* eh = (const EthHdr*)frame;
+    u16 ethertype = htons(eh->ethertype);
+    const u8* payload = frame + sizeof(EthHdr);
