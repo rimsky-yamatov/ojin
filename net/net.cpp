@@ -186,3 +186,7 @@ void handle_icmp(u32 src_ip, const u8* seg, u16 seg_len) {
         IcmpHdr* reply = (IcmpHdr*)buf;
         reply->type = 0; reply->checksum = 0;
         reply->checksum = htons(checksum16(buf, total));
+        send_ip(src_ip, 1, buf, total);
+    } else if (ih->type == 0) {
+        g_ping_got_reply = true; g_ping_from_ip = src_ip;
+    }
