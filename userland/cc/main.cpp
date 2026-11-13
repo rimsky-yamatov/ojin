@@ -231,3 +231,7 @@ void lex(const char* src) {
             else t.type=T_IDENT;
             g_token_count++; continue;
         }
+        if (*p>='0'&&*p<='9') {
+            int v=0; while (*p>='0'&&*p<='9') v=v*10+(*p++-'0');
+            t.type=T_NUM; t.ival=v; g_token_count++; continue;
+        }
