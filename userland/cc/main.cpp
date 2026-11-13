@@ -223,3 +223,6 @@ void lex(const char* src) {
             if (strcmp(t.text,"int")==0) t.type=T_KW_INT;
             else if (strcmp(t.text,"char")==0) t.type=T_KW_CHAR;
             else if (strcmp(t.text,"void")==0) t.type=T_KW_VOID;
+            else if (strcmp(t.text,"if")==0) t.type=T_KW_IF;
+            else if (strcmp(t.text,"else")==0) t.type=T_KW_ELSE;
+            else if (strcmp(t.text,"while")==0) t.type=T_KW_WHILE;
