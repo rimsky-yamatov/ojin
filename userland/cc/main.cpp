@@ -282,3 +282,6 @@ void lex(const char* src) {
         }
         g_token_count++;
     }
+    g_tokens[g_token_count].type = T_EOF; g_token_count++;
+}
+
