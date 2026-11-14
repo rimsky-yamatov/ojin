@@ -232,3 +232,7 @@ void on_frame(const u8* frame, u16 len) {
 void init() {
     if (!rtl8139::init()) { serial::printf("[ojin] net: no NIC, networking disabled\n"); return; }
     rtl8139::get_mac(g_my_mac);
+    rtl8139::set_rx_callback(on_frame);
+    g_my_ip = (10u << 24) | (0u << 16) | (2u << 8) | 15u;
+    g_gateway_ip = (10u << 24) | (0u << 16) | (2u << 8) | 2u;
+    g_netmask = 0xFFFFFF00u;
