@@ -280,3 +280,5 @@ void lex(const char* src) {
             case '/': t.type=T_SLASH; p++; break;
             default: p++; continue;
         }
+        g_token_count++;
+    }
