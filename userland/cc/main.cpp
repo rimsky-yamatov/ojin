@@ -276,3 +276,7 @@ void lex(const char* src) {
             case '!': if (p[1]=='=') { t.type=T_NE; p+=2; } else { t.type=T_NOT; p++; } break;
             case '=': if (p[1]=='=') { t.type=T_EQ; p+=2; } else { t.type=T_ASSIGN; p++; } break;
             case '<': if (p[1]=='=') { t.type=T_LE; p+=2; } else { t.type=T_LT; p++; } break;
+            case '>': if (p[1]=='=') { t.type=T_GE; p+=2; } else { t.type=T_GT; p++; } break;
+            case '/': t.type=T_SLASH; p++; break;
+            default: p++; continue;
+        }
