@@ -226,3 +226,6 @@ void on_frame(const u8* frame, u16 len) {
         handle_ip(payload, payload_len);
     }
 }
+
+} // namespace
+
