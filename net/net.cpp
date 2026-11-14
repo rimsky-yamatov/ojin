@@ -236,3 +236,7 @@ void init() {
     g_my_ip = (10u << 24) | (0u << 16) | (2u << 8) | 15u;
     g_gateway_ip = (10u << 24) | (0u << 16) | (2u << 8) | 2u;
     g_netmask = 0xFFFFFF00u;
+    memset(g_arp_cache, 0, sizeof(g_arp_cache));
+    char ipstr[16]; format_ipv4(g_my_ip, ipstr);
+    serial::printf("[ojin] net: ip=%s (static, matches QEMU usermode networking)\n", ipstr);
+}
