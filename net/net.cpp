@@ -229,3 +229,6 @@ void on_frame(const u8* frame, u16 len) {
 
 } // namespace
 
+void init() {
+    if (!rtl8139::init()) { serial::printf("[ojin] net: no NIC, networking disabled\n"); return; }
+    rtl8139::get_mac(g_my_mac);
