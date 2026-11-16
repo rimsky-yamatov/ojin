@@ -289,3 +289,6 @@ enum NodeType { N_NUM,N_STR,N_VAR,N_ASSIGN,N_BINOP,N_UNOP,N_CALL,N_IF,N_WHILE,N_
 constexpr int MAX_NODES = 8000;
 struct Node { NodeType type; int ival; char name[32]; int a=-1,b=-1,c=-1,d=-1; int list[64]; int list_count=0; };
 Node g_nodes[MAX_NODES];
+int g_node_count = 0;
+int new_node(NodeType t) {
+    g_nodes[g_node_count].type=t; g_nodes[g_node_count].a=g_nodes[g_node_count].b=g_nodes[g_node_count].c=g_nodes[g_node_count].d=-1;
