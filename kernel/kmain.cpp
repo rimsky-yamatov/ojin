@@ -166,3 +166,6 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "#include <stdlib.h>\n"
             "#include <string.h>\n"
             "#include <stdio.h>\n"
+            "int main() {\n"
+            "    char buf[64];\n"
+            "    strcpy(buf, \"Hello\");\n"
