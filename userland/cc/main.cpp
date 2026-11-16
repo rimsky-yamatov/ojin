@@ -295,3 +295,7 @@ int new_node(NodeType t) {
     g_nodes[g_node_count].list_count=0; g_nodes[g_node_count].ival=0; g_nodes[g_node_count].name[0]=0;
     return g_node_count++;
 }
+int g_pos = 0; bool g_had_error = false;
+Token& cur() { return g_tokens[g_pos]; }
+bool check(TokType t) { return cur().type == t; }
+Token& advance() { Token& t = g_tokens[g_pos]; if (cur().type != T_EOF) g_pos++; return t; }
