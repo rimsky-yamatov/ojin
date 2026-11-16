@@ -285,3 +285,7 @@ void lex(const char* src) {
     g_tokens[g_token_count].type = T_EOF; g_token_count++;
 }
 
+enum NodeType { N_NUM,N_STR,N_VAR,N_ASSIGN,N_BINOP,N_UNOP,N_CALL,N_IF,N_WHILE,N_FOR,N_RETURN,N_BLOCK,N_VARDECL,N_EXPRSTMT,N_FUNC,N_PROGRAM,N_INDEX,N_ADDR,N_DEREF,N_NOP };
+constexpr int MAX_NODES = 8000;
+struct Node { NodeType type; int ival; char name[32]; int a=-1,b=-1,c=-1,d=-1; int list[64]; int list_count=0; };
+Node g_nodes[MAX_NODES];
