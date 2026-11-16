@@ -292,3 +292,6 @@ Node g_nodes[MAX_NODES];
 int g_node_count = 0;
 int new_node(NodeType t) {
     g_nodes[g_node_count].type=t; g_nodes[g_node_count].a=g_nodes[g_node_count].b=g_nodes[g_node_count].c=g_nodes[g_node_count].d=-1;
+    g_nodes[g_node_count].list_count=0; g_nodes[g_node_count].ival=0; g_nodes[g_node_count].name[0]=0;
+    return g_node_count++;
+}
