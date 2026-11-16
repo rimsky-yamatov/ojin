@@ -240,3 +240,5 @@ void init() {
     char ipstr[16]; format_ipv4(g_my_ip, ipstr);
     serial::printf("[ojin] net: ip=%s (static, matches QEMU usermode networking)\n", ipstr);
 }
+void poll() { rtl8139::poll(); }
+u32 my_ip() { return g_my_ip; }
