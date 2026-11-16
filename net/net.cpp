@@ -246,3 +246,6 @@ u32 my_ip() { return g_my_ip; }
 bool ping(u32 dst_ip, u32 timeout_ticks) {
     g_ping_got_reply = false; g_ping_from_ip = 0;
     IcmpHdr icmp{}; icmp.type = 8; icmp.code = 0; icmp.id = htons(1); icmp.seq = htons(1); icmp.checksum = 0;
+    icmp.checksum = htons(checksum16(&icmp, sizeof(icmp)));
+    send_ip(dst_ip, 1, &icmp, sizeof(icmp));
+    SchedulingPauseGuard guard;
