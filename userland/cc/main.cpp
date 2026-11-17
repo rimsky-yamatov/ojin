@@ -299,3 +299,7 @@ int g_pos = 0; bool g_had_error = false;
 Token& cur() { return g_tokens[g_pos]; }
 bool check(TokType t) { return cur().type == t; }
 Token& advance() { Token& t = g_tokens[g_pos]; if (cur().type != T_EOF) g_pos++; return t; }
+void expect(TokType t, const char* what) {
+    if (!check(t)) { debug_print("[cc] parse error: expected "); debug_print(what); debug_print("\n"); g_had_error = true; return; }
+    advance();
+}
