@@ -8,3 +8,7 @@ namespace {
     bool g_editing_addr = false;
     int g_addr_len = 0;
     constexpr int MAX_LINES = 400, LINE_CAP = 100;
+    char g_lines[MAX_LINES][LINE_CAP];
+    int g_line_count = 0;
+    char g_status[80] = "Enter an address (ip:port/path) and press Enter.";
+    static char g_respbuf[16384];
