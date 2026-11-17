@@ -316,3 +316,7 @@ int parse_primary() {
         }
         int n=new_node(N_VAR); strcpy(g_nodes[n].name, name); return n;
     }
+    if (check(T_LPAREN)) { advance(); int n=parse_expr(); expect(T_RPAREN, ")"); return n; }
+    debug_print("[cc] parse error: expected expression\n"); g_had_error = true;
+    return new_node(N_NOP);
+}
