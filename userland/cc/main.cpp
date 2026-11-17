@@ -357,3 +357,5 @@ int parse_and() {
     while (check(T_AND)) { advance(); int b=new_node(N_BINOP); g_nodes[b].ival='A'; g_nodes[b].a=n; g_nodes[b].b=parse_equality(); n=b; }
     return n;
 }
+int parse_or() {
+    int n = parse_and();
