@@ -314,3 +314,5 @@ int parse_primary() {
             if (!check(T_RPAREN)) { g_nodes[n].list[g_nodes[n].list_count++]=parse_expr(); while (check(T_COMMA)) { advance(); g_nodes[n].list[g_nodes[n].list_count++]=parse_expr(); } }
             expect(T_RPAREN, ")"); return n;
         }
+        int n=new_node(N_VAR); strcpy(g_nodes[n].name, name); return n;
+    }
