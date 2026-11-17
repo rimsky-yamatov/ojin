@@ -292,3 +292,6 @@ i32 tcp_send(TcpConn* c, const void* data, u32 len) {
     TcpConnState* s = (TcpConnState*)c;
     if (s->state != TcpState::ESTABLISHED) return -1;
     SchedulingPauseGuard guard;
+    constexpr u32 MSS = 1400;
+    u32 sent = 0;
+    const u8* p = (const u8*)data;
