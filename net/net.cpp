@@ -303,3 +303,5 @@ i32 tcp_send(TcpConn* c, const void* data, u32 len) {
     }
     return (i32)sent;
 }
+i32 tcp_recv(TcpConn* c, void* buf, u32 maxlen, u32 timeout_ticks) {
+    TcpConnState* s = (TcpConnState*)c;
