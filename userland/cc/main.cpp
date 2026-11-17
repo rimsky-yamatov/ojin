@@ -367,3 +367,4 @@ int parse_expr() {
     if (check(T_ASSIGN)) { advance(); int a=new_node(N_ASSIGN); g_nodes[a].a=n; g_nodes[a].b=parse_expr(); return a; }
     return n;
 }
+bool check_type() { return check(T_KW_INT) || check(T_KW_CHAR); }
