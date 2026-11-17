@@ -337,3 +337,5 @@ int parse_term() {
     while (check(T_STAR)||check(T_SLASH)||check(T_PERCENT)) { int op=check(T_STAR)?'*':check(T_SLASH)?'/':'%'; advance(); int b=new_node(N_BINOP); g_nodes[b].ival=op; g_nodes[b].a=n; g_nodes[b].b=parse_unary(); n=b; }
     return n;
 }
+int parse_additive() {
+    int n = parse_term();
