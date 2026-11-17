@@ -295,3 +295,6 @@ i32 tcp_send(TcpConn* c, const void* data, u32 len) {
     constexpr u32 MSS = 1400;
     u32 sent = 0;
     const u8* p = (const u8*)data;
+    while (sent < len) {
+        u16 chunk = (u16)((len - sent) > MSS ? MSS : (len - sent));
+        tcp_send_segment(s->seq, s->ack, TCP_PSH | TCP_ACK, p + sent, chunk);
