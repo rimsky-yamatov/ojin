@@ -266,3 +266,5 @@ bool udp_send(u32 dst_ip, u16 dst_port, u16 src_port, const void* data, u16 len)
     send_ip(dst_ip, 17, buf, (u16)(sizeof(UdpHdr) + len));
     return true;
 }
+void udp_listen(u16 port, udp_callback_t cb) { g_udp_listen_port = port; g_udp_cb = cb; }
+
