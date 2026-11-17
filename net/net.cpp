@@ -249,3 +249,6 @@ bool ping(u32 dst_ip, u32 timeout_ticks) {
     icmp.checksum = htons(checksum16(&icmp, sizeof(icmp)));
     send_ip(dst_ip, 1, &icmp, sizeof(icmp));
     SchedulingPauseGuard guard;
+    u64 start = pit::ticks();
+    while (pit::ticks() - start < timeout_ticks) {
+        rtl8139::poll();
