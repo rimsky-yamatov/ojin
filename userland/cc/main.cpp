@@ -332,3 +332,8 @@ int parse_unary() {
     if (check(T_AMP)) { advance(); int n=new_node(N_ADDR); g_nodes[n].a=parse_unary(); return n; }
     return parse_postfix();
 }
+int parse_term() {
+    int n = parse_unary();
+    while (check(T_STAR)||check(T_SLASH)||check(T_PERCENT)) { int op=check(T_STAR)?'*':check(T_SLASH)?'/':'%'; advance(); int b=new_node(N_BINOP); g_nodes[b].ival=op; g_nodes[b].a=n; g_nodes[b].b=parse_unary(); n=b; }
+    return n;
+}
