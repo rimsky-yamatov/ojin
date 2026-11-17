@@ -169,3 +169,6 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "int main() {\n"
             "    char buf[64];\n"
             "    strcpy(buf, \"Hello\");\n"
+            "    strcat(buf, \", \");\n"
+            "    strcat(buf, \"Ojin!\");\n"
+            "    printf(\"strcpy/strcat: %s (len=%d)\\n\", buf, strlen(buf));\n"
