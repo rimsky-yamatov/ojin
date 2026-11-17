@@ -298,3 +298,8 @@ i32 tcp_send(TcpConn* c, const void* data, u32 len) {
     while (sent < len) {
         u16 chunk = (u16)((len - sent) > MSS ? MSS : (len - sent));
         tcp_send_segment(s->seq, s->ack, TCP_PSH | TCP_ACK, p + sent, chunk);
+        s->seq += chunk; sent += chunk;
+        rtl8139::poll();
+    }
+    return (i32)sent;
+}
