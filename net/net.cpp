@@ -272,3 +272,6 @@ TcpConn* tcp_connect(u32 dst_ip, u16 dst_port, u32 timeout_ticks) {
     if (g_tcp.state != TcpState::CLOSED) g_tcp.state = TcpState::CLOSED;
     g_tcp = TcpConnState{};
     g_tcp.remote_ip = dst_ip; g_tcp.remote_port = dst_port; g_tcp.local_port = g_next_ephemeral_port++;
+    if (g_next_ephemeral_port == 0) g_next_ephemeral_port = 49152;
+    g_tcp.seq = 0x1000; g_tcp.ack = 0;
+    g_tcp.state = TcpState::SYN_SENT;
