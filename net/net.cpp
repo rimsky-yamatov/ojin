@@ -252,3 +252,6 @@ bool ping(u32 dst_ip, u32 timeout_ticks) {
     u64 start = pit::ticks();
     while (pit::ticks() - start < timeout_ticks) {
         rtl8139::poll();
+        if (g_ping_got_reply && g_ping_from_ip == dst_ip) return true;
+        asm volatile("hlt");
+    }
