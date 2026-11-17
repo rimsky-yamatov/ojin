@@ -322,3 +322,6 @@ int parse_primary() {
 }
 int parse_postfix() {
     int n = parse_primary();
+    while (check(T_LBRACKET)) { advance(); int idx=parse_expr(); expect(T_RBRACKET, "]"); int ix=new_node(N_INDEX); g_nodes[ix].a=n; g_nodes[ix].b=idx; n=ix; }
+    return n;
+}
