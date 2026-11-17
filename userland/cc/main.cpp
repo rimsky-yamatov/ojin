@@ -339,3 +339,6 @@ int parse_term() {
 }
 int parse_additive() {
     int n = parse_term();
+    while (check(T_PLUS)||check(T_MINUS)) { int op=check(T_PLUS)?'+':'-'; advance(); int b=new_node(N_BINOP); g_nodes[b].ival=op; g_nodes[b].a=n; g_nodes[b].b=parse_term(); n=b; }
+    return n;
+}
