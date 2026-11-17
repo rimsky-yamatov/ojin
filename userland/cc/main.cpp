@@ -352,3 +352,8 @@ int parse_equality() {
     while (check(T_EQ)||check(T_NE)) { int op=check(T_EQ)?'E':'N'; advance(); int b=new_node(N_BINOP); g_nodes[b].ival=op; g_nodes[b].a=n; g_nodes[b].b=parse_relational(); n=b; }
     return n;
 }
+int parse_and() {
+    int n = parse_equality();
+    while (check(T_AND)) { advance(); int b=new_node(N_BINOP); g_nodes[b].ival='A'; g_nodes[b].a=n; g_nodes[b].b=parse_equality(); n=b; }
+    return n;
+}
