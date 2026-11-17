@@ -320,3 +320,5 @@ int parse_primary() {
     debug_print("[cc] parse error: expected expression\n"); g_had_error = true;
     return new_node(N_NOP);
 }
+int parse_postfix() {
+    int n = parse_primary();
