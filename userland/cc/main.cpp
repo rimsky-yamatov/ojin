@@ -303,3 +303,6 @@ void expect(TokType t, const char* what) {
     if (!check(t)) { debug_print("[cc] parse error: expected "); debug_print(what); debug_print("\n"); g_had_error = true; return; }
     advance();
 }
+int parse_expr(); int parse_stmt();
+int parse_primary() {
+    if (check(T_NUM)) { int n=new_node(N_NUM); g_nodes[n].ival=advance().ival; return n; }
