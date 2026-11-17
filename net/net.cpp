@@ -278,3 +278,7 @@ TcpConn* tcp_connect(u32 dst_ip, u16 dst_port, u32 timeout_ticks) {
     tcp_send_segment(g_tcp.seq, 0, TCP_SYN, nullptr, 0);
     g_tcp.seq += 1;
     SchedulingPauseGuard guard;
+    u64 start = pit::ticks();
+    while (pit::ticks() - start < timeout_ticks) {
+        rtl8139::poll();
+        if (g_tcp.state == TcpState::ESTABLISHED) return (TcpConn*)&g_tcp;
