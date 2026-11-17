@@ -275,3 +275,6 @@ TcpConn* tcp_connect(u32 dst_ip, u16 dst_port, u32 timeout_ticks) {
     if (g_next_ephemeral_port == 0) g_next_ephemeral_port = 49152;
     g_tcp.seq = 0x1000; g_tcp.ack = 0;
     g_tcp.state = TcpState::SYN_SENT;
+    tcp_send_segment(g_tcp.seq, 0, TCP_SYN, nullptr, 0);
+    g_tcp.seq += 1;
+    SchedulingPauseGuard guard;
