@@ -332,4 +332,3 @@ int parse_unary() {
     if (check(T_AMP)) { advance(); int n=new_node(N_ADDR); g_nodes[n].a=parse_unary(); return n; }
     return parse_postfix();
 }
-    // TODO: finish this
