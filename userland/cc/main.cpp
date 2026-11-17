@@ -325,3 +325,7 @@ int parse_postfix() {
     while (check(T_LBRACKET)) { advance(); int idx=parse_expr(); expect(T_RBRACKET, "]"); int ix=new_node(N_INDEX); g_nodes[ix].a=n; g_nodes[ix].b=idx; n=ix; }
     return n;
 }
+int parse_unary() {
+    if (check(T_MINUS)) { advance(); int n=new_node(N_UNOP); g_nodes[n].ival='-'; g_nodes[n].a=parse_unary(); return n; }
+    if (check(T_NOT)) { advance(); int n=new_node(N_UNOP); g_nodes[n].ival='!'; g_nodes[n].a=parse_unary(); return n; }
+    if (check(T_STAR)) { advance(); int n=new_node(N_DEREF); g_nodes[n].a=parse_unary(); return n; }
