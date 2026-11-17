@@ -329,3 +329,7 @@ int parse_unary() {
     if (check(T_MINUS)) { advance(); int n=new_node(N_UNOP); g_nodes[n].ival='-'; g_nodes[n].a=parse_unary(); return n; }
     if (check(T_NOT)) { advance(); int n=new_node(N_UNOP); g_nodes[n].ival='!'; g_nodes[n].a=parse_unary(); return n; }
     if (check(T_STAR)) { advance(); int n=new_node(N_DEREF); g_nodes[n].a=parse_unary(); return n; }
+    if (check(T_AMP)) { advance(); int n=new_node(N_ADDR); g_nodes[n].a=parse_unary(); return n; }
+    return parse_postfix();
+}
+    // TODO: finish this
