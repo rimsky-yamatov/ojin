@@ -282,3 +282,6 @@ TcpConn* tcp_connect(u32 dst_ip, u16 dst_port, u32 timeout_ticks) {
     while (pit::ticks() - start < timeout_ticks) {
         rtl8139::poll();
         if (g_tcp.state == TcpState::ESTABLISHED) return (TcpConn*)&g_tcp;
+        if (g_tcp.state == TcpState::CLOSED) return nullptr;
+        asm volatile("hlt");
+    }
