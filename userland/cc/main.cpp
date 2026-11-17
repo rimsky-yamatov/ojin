@@ -342,3 +342,8 @@ int parse_additive() {
     while (check(T_PLUS)||check(T_MINUS)) { int op=check(T_PLUS)?'+':'-'; advance(); int b=new_node(N_BINOP); g_nodes[b].ival=op; g_nodes[b].a=n; g_nodes[b].b=parse_term(); n=b; }
     return n;
 }
+int parse_relational() {
+    int n = parse_additive();
+    while (check(T_LT)||check(T_GT)||check(T_LE)||check(T_GE)) { int op=check(T_LT)?'L':check(T_GT)?'G':check(T_LE)?'l':'g'; advance(); int b=new_node(N_BINOP); g_nodes[b].ival=op; g_nodes[b].a=n; g_nodes[b].b=parse_additive(); n=b; }
+    return n;
+}
