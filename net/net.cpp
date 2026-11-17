@@ -268,3 +268,7 @@ bool udp_send(u32 dst_ip, u16 dst_port, u16 src_port, const void* data, u16 len)
 }
 void udp_listen(u16 port, udp_callback_t cb) { g_udp_listen_port = port; g_udp_cb = cb; }
 
+TcpConn* tcp_connect(u32 dst_ip, u16 dst_port, u32 timeout_ticks) {
+    if (g_tcp.state != TcpState::CLOSED) g_tcp.state = TcpState::CLOSED;
+    g_tcp = TcpConnState{};
+    g_tcp.remote_ip = dst_ip; g_tcp.remote_port = dst_port; g_tcp.local_port = g_next_ephemeral_port++;
