@@ -21,3 +21,6 @@ python3 tools/pack_initrd.py build/initrd.bin \
 
 cd build && objcopy -I binary -O elf32-i386 -B i386 initrd.bin initrd_embed.o && cd ..
 
+echo "############ AP trampoline ############"
+./tools/build_trampoline.sh
+
