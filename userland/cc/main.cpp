@@ -306,3 +306,6 @@ void expect(TokType t, const char* what) {
 int parse_expr(); int parse_stmt();
 int parse_primary() {
     if (check(T_NUM)) { int n=new_node(N_NUM); g_nodes[n].ival=advance().ival; return n; }
+    if (check(T_STR)) { int n=new_node(N_STR); g_nodes[n].ival=advance().ival; return n; }
+    if (check(T_IDENT)) {
+        char name[64]; strcpy(name, advance().text);
