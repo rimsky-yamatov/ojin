@@ -258,3 +258,7 @@ bool ping(u32 dst_ip, u32 timeout_ticks) {
     return false;
 }
 
+bool udp_send(u32 dst_ip, u16 dst_port, u16 src_port, const void* data, u16 len) {
+    static u8 buf[1600];
+    UdpHdr* uh = (UdpHdr*)buf;
+    uh->src_port = htons(src_port); uh->dst_port = htons(dst_port); uh->length = htons((u16)(sizeof(UdpHdr) + len)); uh->checksum = 0;
