@@ -309,3 +309,8 @@ int parse_primary() {
     if (check(T_STR)) { int n=new_node(N_STR); g_nodes[n].ival=advance().ival; return n; }
     if (check(T_IDENT)) {
         char name[64]; strcpy(name, advance().text);
+        if (check(T_LPAREN)) {
+            advance(); int n=new_node(N_CALL); strcpy(g_nodes[n].name, name);
+            if (!check(T_RPAREN)) { g_nodes[n].list[g_nodes[n].list_count++]=parse_expr(); while (check(T_COMMA)) { advance(); g_nodes[n].list[g_nodes[n].list_count++]=parse_expr(); } }
+            expect(T_RPAREN, ")"); return n;
+        }
