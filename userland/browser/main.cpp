@@ -12,3 +12,4 @@ namespace {
     int g_line_count = 0;
     char g_status[80] = "Enter an address (ip:port/path) and press Enter.";
     static char g_respbuf[16384];
+
