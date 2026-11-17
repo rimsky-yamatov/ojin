@@ -288,3 +288,8 @@ TcpConn* tcp_connect(u32 dst_ip, u16 dst_port, u32 timeout_ticks) {
     g_tcp.state = TcpState::CLOSED;
     return nullptr;
 }
+i32 tcp_send(TcpConn* c, const void* data, u32 len) {
+    TcpConnState* s = (TcpConnState*)c;
+    if (s->state != TcpState::ESTABLISHED) return -1;
+    SchedulingPauseGuard guard;
+    // XXX not done yet
