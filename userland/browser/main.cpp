@@ -22,3 +22,7 @@ namespace {
             if (lp >= LINE_CAP - 1) { line[lp] = 0; strcpy(g_lines[g_line_count++], line); lp = 0; col = 0; }
             line[lp++] = *p; col++;
         }
+        if (lp > 0 && g_line_count < MAX_LINES) { line[lp] = 0; strcpy(g_lines[g_line_count++], line); }
+    }
+
+    // FIXME
