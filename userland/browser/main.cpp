@@ -25,3 +25,6 @@ namespace {
         if (lp > 0 && g_line_count < MAX_LINES) { line[lp] = 0; strcpy(g_lines[g_line_count++], line); }
     }
 
+    // Extremely small HTML-to-text: strips tags, decodes a few common entities, collapses whitespace.
+    void html_to_text(const char* html, char* out, u32 out_cap) {
+        u32 o = 0; bool in_tag = false, in_script = false;
