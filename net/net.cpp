@@ -318,3 +318,6 @@ i32 tcp_recv(TcpConn* c, void* buf, u32 maxlen, u32 timeout_ticks) {
     s->rx_len -= n;
     return (i32)n;
 }
+void tcp_close(TcpConn* c) {
+    TcpConnState* s = (TcpConnState*)c;
+    if (s->state == TcpState::ESTABLISHED || s->state == TcpState::CLOSING) {
