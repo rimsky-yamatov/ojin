@@ -48,3 +48,8 @@ Requires: gcc-multilib/g++-multilib, grub-pc-bin, xorriso, mtools.
   Browser, and `cc` — a small hand-written C compiler (preprocessor,
   lexer/parser/x86 codegen/ELF writer) that compiles a useful subset of
   C directly to native Ojin executables, including pointer-typed
+  declarations (`int* p`). Has real macros (object- and function-like),
+  `#ifdef`/`#ifndef`/`#else`/`#endif`, and `#include <stdio.h>` /
+  `<string.h>` / `<stdlib.h>` for a genuine variadic
+  `printf`/`putchar`/`puts`, `fopen`/`fclose`/`fread`/`fwrite`/`fgets`/
+  `fputs`, `malloc`/`free` (a simple bump allocator — `free` is a
