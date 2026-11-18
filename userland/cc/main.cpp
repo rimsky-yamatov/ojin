@@ -397,3 +397,5 @@ int parse_stmt() {
         else if (check(T_ASSIGN)) { advance(); g_nodes[n].a=parse_expr(); }
         expect(T_SEMI,";"); return n;
     }
+    int n=new_node(N_EXPRSTMT); g_nodes[n].a=parse_expr(); expect(T_SEMI,";"); return n;
+}
