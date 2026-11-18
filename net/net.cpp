@@ -308,3 +308,6 @@ i32 tcp_recv(TcpConn* c, void* buf, u32 maxlen, u32 timeout_ticks) {
     SchedulingPauseGuard guard;
     u64 start = pit::ticks();
     while (s->rx_len == 0 && s->state == TcpState::ESTABLISHED && pit::ticks() - start < timeout_ticks) {
+        rtl8139::poll();
+        asm volatile("hlt");
+    }
