@@ -18,3 +18,7 @@ namespace {
         int col = 0;
         char line[LINE_CAP]; int lp = 0;
         for (const char* p = text; *p && g_line_count < MAX_LINES; p++) {
+            if (*p == '\n') { line[lp] = 0; strcpy(g_lines[g_line_count++], line); lp = 0; col = 0; continue; }
+            if (lp >= LINE_CAP - 1) { line[lp] = 0; strcpy(g_lines[g_line_count++], line); lp = 0; col = 0; }
+            line[lp++] = *p; col++;
+        }
