@@ -392,3 +392,8 @@ int parse_stmt() {
     }
     if (check(T_KW_RETURN)) { advance(); int n=new_node(N_RETURN); if (!check(T_SEMI)) g_nodes[n].a=parse_expr(); expect(T_SEMI,";"); return n; }
     if (check_type()) {
+        advance(); skip_stars(); int n=new_node(N_VARDECL); strcpy(g_nodes[n].name, advance().text);
+        if (check(T_LBRACKET)) { advance(); g_nodes[n].ival=advance().ival; expect(T_RBRACKET,"]"); g_nodes[n].c=1; }
+        else if (check(T_ASSIGN)) { advance(); g_nodes[n].a=parse_expr(); }
+        expect(T_SEMI,";"); return n;
+    }
