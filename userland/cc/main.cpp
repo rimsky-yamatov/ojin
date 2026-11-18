@@ -368,3 +368,9 @@ int parse_expr() {
     return n;
 }
 bool check_type() { return check(T_KW_INT) || check(T_KW_CHAR); }
+void skip_stars() { while (check(T_STAR)) advance(); } // `int*`, `char**`, etc. -- the language doesn't distinguish pointer types from plain words, so we just accept and discard the stars syntactically
+int parse_block() {
+    expect(T_LBRACE, "{"); int blk = new_node(N_BLOCK);
+    while (!check(T_RBRACE) && !check(T_EOF)) g_nodes[blk].list[g_nodes[blk].list_count++] = parse_stmt();
+    expect(T_RBRACE, "}"); return blk;
+}
