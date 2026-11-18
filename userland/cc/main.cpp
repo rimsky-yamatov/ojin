@@ -374,3 +374,4 @@ int parse_block() {
     while (!check(T_RBRACE) && !check(T_EOF)) g_nodes[blk].list[g_nodes[blk].list_count++] = parse_stmt();
     expect(T_RBRACE, "}"); return blk;
 }
+int parse_stmt() {
