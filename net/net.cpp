@@ -305,3 +305,6 @@ i32 tcp_send(TcpConn* c, const void* data, u32 len) {
 }
 i32 tcp_recv(TcpConn* c, void* buf, u32 maxlen, u32 timeout_ticks) {
     TcpConnState* s = (TcpConnState*)c;
+    SchedulingPauseGuard guard;
+    u64 start = pit::ticks();
+    while (s->rx_len == 0 && s->state == TcpState::ESTABLISHED && pit::ticks() - start < timeout_ticks) {
