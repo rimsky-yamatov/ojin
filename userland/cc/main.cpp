@@ -399,3 +399,6 @@ int parse_stmt() {
     }
     int n=new_node(N_EXPRSTMT); g_nodes[n].a=parse_expr(); expect(T_SEMI,";"); return n;
 }
+int parse_program() {
+    int prog = new_node(N_PROGRAM);
+    while (!check(T_EOF)) {
