@@ -382,4 +382,3 @@ int parse_stmt() {
         if (check(T_KW_ELSE)) { advance(); g_nodes[n].c=parse_stmt(); }
         return n;
     }
-    // FIXME
