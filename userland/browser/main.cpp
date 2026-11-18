@@ -13,3 +13,8 @@ namespace {
     char g_status[80] = "Enter an address (ip:port/path) and press Enter.";
     static char g_respbuf[16384];
 
+    void wrap_and_store(const char* text) {
+        g_line_count = 0;
+        int col = 0;
+        char line[LINE_CAP]; int lp = 0;
+        for (const char* p = text; *p && g_line_count < MAX_LINES; p++) {
