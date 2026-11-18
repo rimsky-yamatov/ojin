@@ -311,3 +311,7 @@ i32 tcp_recv(TcpConn* c, void* buf, u32 maxlen, u32 timeout_ticks) {
         rtl8139::poll();
         asm volatile("hlt");
     }
+    if (s->rx_len == 0) return (s->state == TcpState::ESTABLISHED) ? 0 : -1;
+    u32 n = s->rx_len < maxlen ? s->rx_len : maxlen;
+    memcpy(buf, s->rxbuf, n);
+    memmove(s->rxbuf, s->rxbuf + n, s->rx_len - n);
