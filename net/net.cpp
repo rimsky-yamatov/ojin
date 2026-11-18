@@ -327,3 +327,7 @@ void tcp_close(TcpConn* c) {
     s->state = TcpState::CLOSED;
 }
 
+u32 parse_ipv4(const char* s) {
+    u32 parts[4] = {0,0,0,0};
+    int idx = 0;
+    while (*s && idx < 4) {
