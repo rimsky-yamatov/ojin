@@ -382,3 +382,6 @@ int parse_stmt() {
         if (check(T_KW_ELSE)) { advance(); g_nodes[n].c=parse_stmt(); }
         return n;
     }
+    if (check(T_KW_WHILE)) { advance(); expect(T_LPAREN,"("); int n=new_node(N_WHILE); g_nodes[n].a=parse_expr(); expect(T_RPAREN,")"); g_nodes[n].b=parse_stmt(); return n; }
+    if (check(T_KW_FOR)) {
+        advance(); expect(T_LPAREN,"("); int n=new_node(N_FOR);
