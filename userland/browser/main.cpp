@@ -25,4 +25,3 @@ namespace {
         if (lp > 0 && g_line_count < MAX_LINES) { line[lp] = 0; strcpy(g_lines[g_line_count++], line); }
     }
 
-    // FIXME
