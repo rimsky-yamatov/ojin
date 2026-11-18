@@ -375,3 +375,6 @@ int parse_block() {
     expect(T_RBRACE, "}"); return blk;
 }
 int parse_stmt() {
+    if (check(T_LBRACE)) return parse_block();
+    if (check(T_KW_IF)) {
+        advance(); expect(T_LPAREN,"("); int n=new_node(N_IF); g_nodes[n].a=parse_expr(); expect(T_RPAREN,")");
