@@ -321,3 +321,8 @@ i32 tcp_recv(TcpConn* c, void* buf, u32 maxlen, u32 timeout_ticks) {
 void tcp_close(TcpConn* c) {
     TcpConnState* s = (TcpConnState*)c;
     if (s->state == TcpState::ESTABLISHED || s->state == TcpState::CLOSING) {
+        tcp_send_segment(s->seq, s->ack, TCP_FIN | TCP_ACK, nullptr, 0);
+        s->seq += 1;
+    }
+    s->state = TcpState::CLOSED;
+}
