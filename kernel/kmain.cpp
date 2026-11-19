@@ -176,3 +176,7 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "    else printf(\"strcmp: FAIL\\n\");\n"
             "    int n = atoi(\"12345\");\n"
             "    printf(\"atoi(\\\"12345\\\") = %d\\n\", n);\n"
+            "    printf(\"abs(-42) = %d\\n\", abs(-42));\n"
+            "    int* nums = malloc(5 * 4);\n"
+            "    int i = 0;\n"
+    // TODO: finish this
