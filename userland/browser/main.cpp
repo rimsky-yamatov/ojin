@@ -39,4 +39,3 @@ namespace {
                 if ((strncmp(p, "<br", 3) == 0 || strncmp(p, "<p", 2) == 0 || strncmp(p, "<div", 4) == 0 || strncmp(p, "<li", 3) == 0) && o < out_cap - 1) out[o++] = '\n';
                 continue;
             }
-    // XXX not done yet
