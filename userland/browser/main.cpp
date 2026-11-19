@@ -52,3 +52,6 @@ namespace {
             if (*p == '\t') { out[o++] = ' '; continue; }
             out[o++] = *p;
         }
+        out[o] = 0;
+    }
+
