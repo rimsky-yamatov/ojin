@@ -342,3 +342,9 @@ void format_ipv4(u32 ip, char* out) {
     ksnprintf(out, 16, "%d.%d.%d.%d", (ip >> 24) & 0xFF, (ip >> 16) & 0xFF, (ip >> 8) & 0xFF, ip & 0xFF);
 }
 
+i32 http_get(u32 dst_ip, u16 port, const char* path, char* buf, u32 buf_size) {
+    TcpConn* c = tcp_connect(dst_ip, port, 500);
+    if (!c) return -1;
+    char req[512];
+    char ipstr[16]; format_ipv4(dst_ip, ipstr);
+    int req_len = ksnprintf(req, sizeof(req), "GET %s HTTP/1.0\r\nHost: %s\r\nConnection: close\r\n\r\n", path, ipstr);
