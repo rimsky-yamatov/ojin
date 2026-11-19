@@ -464,3 +464,7 @@ void op_mov_ebx_eax() { emit8(0x89); emit8(0xC3); }
 void op_mov_ecx_eax() { emit8(0x89); emit8(0xC1); }
 void op_mov_eax_ecx() { emit8(0x89); emit8(0xC8); }
 void op_shl_eax_imm(u8 n) { emit8(0xC1); emit8(0xE0); emit8(n); }
+
+struct LocalVar { char name[32]; i32 offset; bool is_array; };
+LocalVar g_locals[128]; int g_local_count; i32 g_next_local_off;
+struct FuncSym { char name[32]; u32 code_addr; };
