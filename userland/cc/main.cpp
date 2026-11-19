@@ -491,4 +491,3 @@ void gen_lvalue_addr(int idx) {
         gen_expr(n.a);
     } else if (n.type == N_INDEX) {
         gen_expr(n.b); op_shl_eax_imm(2); op_push_eax();
-    // TODO: finish this
