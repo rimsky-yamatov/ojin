@@ -29,3 +29,4 @@ static void rt_itoa(int value, char* buf, int base) {
     while (i > 0) buf[j++] = tmp[--i];
     buf[j] = 0;
 }
+
