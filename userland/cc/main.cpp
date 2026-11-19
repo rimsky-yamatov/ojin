@@ -468,3 +468,7 @@ void op_shl_eax_imm(u8 n) { emit8(0xC1); emit8(0xE0); emit8(n); }
 struct LocalVar { char name[32]; i32 offset; bool is_array; };
 LocalVar g_locals[128]; int g_local_count; i32 g_next_local_off;
 struct FuncSym { char name[32]; u32 code_addr; };
+FuncSym g_funcs[128]; int g_func_count = 0;
+constexpr u32 LOAD_BASE = 0x40000000;
+u32 g_data_base = 0;
+    // TODO: finish this
