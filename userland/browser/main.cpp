@@ -28,3 +28,8 @@ namespace {
     // Extremely small HTML-to-text: strips tags, decodes a few common entities, collapses whitespace.
     void html_to_text(const char* html, char* out, u32 out_cap) {
         u32 o = 0; bool in_tag = false, in_script = false;
+        for (const char* p = html; *p && o < out_cap - 1; p++) {
+            if (in_script) {
+                if (strncmp(p, "</script>", 9) == 0) { in_script = false; p += 8; }
+                continue;
+            }
