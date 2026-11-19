@@ -351,3 +351,8 @@ i32 http_get(u32 dst_ip, u16 port, const char* path, char* buf, u32 buf_size) {
     tcp_send(c, req, (u32)req_len);
     u32 total = 0;
     for (;;) {
+        if (total >= buf_size) break;
+        i32 n = tcp_recv(c, buf + total, buf_size - total, 300);
+        if (n <= 0) break;
+        total += (u32)n;
+    }
