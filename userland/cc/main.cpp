@@ -430,3 +430,4 @@ u8 g_code[CODE_CAP]; u32 g_code_len = 0;
 void emit8(u8 b) { if (g_code_len < CODE_CAP) g_code[g_code_len++] = b; }
 void emit32(u32 v) { emit8((u8)v); emit8((u8)(v>>8)); emit8((u8)(v>>16)); emit8((u8)(v>>24)); }
 void patch32(u32 at, u32 v) { g_code[at]=(u8)v; g_code[at+1]=(u8)(v>>8); g_code[at+2]=(u8)(v>>16); g_code[at+3]=(u8)(v>>24); }
+
