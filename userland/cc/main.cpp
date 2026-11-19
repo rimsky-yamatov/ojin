@@ -405,3 +405,6 @@ int parse_program() {
         if (!check_type() && !check(T_KW_VOID)) { debug_print("[cc] parse error: expected type\n"); g_had_error=true; break; }
         advance(); skip_stars();
         if (!check(T_IDENT)) { debug_print("[cc] parse error: expected function name\n"); g_had_error=true; break; }
+        int fn = new_node(N_FUNC); strcpy(g_nodes[fn].name, advance().text);
+        expect(T_LPAREN, "(");
+        if (!check(T_RPAREN)) {
