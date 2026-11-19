@@ -41,3 +41,7 @@ namespace {
             }
             if (*p == '>') { in_tag = false; continue; }
             if (in_tag) continue;
+            if (*p == '&') {
+                if (strncmp(p, "&amp;", 5) == 0) { out[o++] = '&'; p += 4; continue; }
+                if (strncmp(p, "&lt;", 4) == 0) { out[o++] = '<'; p += 3; continue; }
+                if (strncmp(p, "&gt;", 4) == 0) { out[o++] = '>'; p += 3; continue; }
