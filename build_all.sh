@@ -24,3 +24,6 @@ cd build && objcopy -I binary -O elf32-i386 -B i386 initrd.bin initrd_embed.o &&
 echo "############ AP trampoline ############"
 ./tools/build_trampoline.sh
 
+echo "############ kernel ############"
+rm -rf build/obj build/kernel.elf
+./build.sh
