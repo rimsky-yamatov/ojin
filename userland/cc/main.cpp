@@ -441,3 +441,7 @@ void op_pop_ebp() { emit8(0x5D); }
 void op_sub_esp_imm(u32 v) { emit8(0x81); emit8(0xEC); emit32(v); }
 void op_add_esp_imm(u32 v) { emit8(0x81); emit8(0xC4); emit32(v); }
 void op_ret() { emit8(0xC3); }
+void op_mov_eax_mem_ebp(i32 disp) { emit8(0x8B); emit8(0x85); emit32((u32)disp); }
+void op_mov_mem_ebp_eax(i32 disp) { emit8(0x89); emit8(0x85); emit32((u32)disp); }
+void op_lea_eax_mem_ebp(i32 disp) { emit8(0x8D); emit8(0x85); emit32((u32)disp); }
+void op_add_eax_ecx() { emit8(0x01); emit8(0xC8); }
