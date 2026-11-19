@@ -35,3 +35,6 @@ static void rt_itoa(int value, char* buf, int base) {
 // then writes the result out via the debug-print syscall (the console).
 void printf(const char* fmt, ...) {
     char out[1024]; size_t pos = 0;
+    va_list args; va_start(args, fmt);
+    for (const char* p = fmt; *p && pos < sizeof(out) - 1; p++) {
+        if (*p != '%') { out[pos++] = *p; continue; }
