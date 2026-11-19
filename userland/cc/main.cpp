@@ -471,4 +471,3 @@ struct FuncSym { char name[32]; u32 code_addr; };
 FuncSym g_funcs[128]; int g_func_count = 0;
 constexpr u32 LOAD_BASE = 0x40000000;
 u32 g_data_base = 0;
-    // TODO: finish this
