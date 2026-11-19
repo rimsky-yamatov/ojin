@@ -480,3 +480,7 @@ bool find_runtime_offset(const char* name, u32& offset) {
     return false;
 }
 
+void gen_expr(int idx);
+void gen_lvalue_addr(int idx) {
+    Node& n = g_nodes[idx];
+    if (n.type == N_VAR) {
