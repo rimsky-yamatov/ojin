@@ -179,4 +179,3 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "    printf(\"abs(-42) = %d\\n\", abs(-42));\n"
             "    int* nums = malloc(5 * 4);\n"
             "    int i = 0;\n"
-    // TODO: finish this
