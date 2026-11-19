@@ -11,3 +11,9 @@
 #include <stdint.h>
 
 extern "C" {
+
+static inline uint32_t ojin_sc(uint32_t num, uint32_t a1 = 0, uint32_t a2 = 0, uint32_t a3 = 0, uint32_t a4 = 0) {
+    uint32_t ret;
+    asm volatile("int $0x80" : "=a"(ret) : "a"(num), "b"(a1), "c"(a2), "d"(a3), "S"(a4) : "memory");
+    return ret;
+}
