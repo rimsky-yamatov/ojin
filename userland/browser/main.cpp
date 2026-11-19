@@ -45,3 +45,6 @@ namespace {
                 if (strncmp(p, "&amp;", 5) == 0) { out[o++] = '&'; p += 4; continue; }
                 if (strncmp(p, "&lt;", 4) == 0) { out[o++] = '<'; p += 3; continue; }
                 if (strncmp(p, "&gt;", 4) == 0) { out[o++] = '>'; p += 3; continue; }
+                if (strncmp(p, "&nbsp;", 6) == 0) { out[o++] = ' '; p += 5; continue; }
+                if (strncmp(p, "&quot;", 6) == 0) { out[o++] = '"'; p += 5; continue; }
+            }
