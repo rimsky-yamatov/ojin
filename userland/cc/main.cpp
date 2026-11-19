@@ -402,3 +402,6 @@ int parse_stmt() {
 int parse_program() {
     int prog = new_node(N_PROGRAM);
     while (!check(T_EOF)) {
+        if (!check_type() && !check(T_KW_VOID)) { debug_print("[cc] parse error: expected type\n"); g_had_error=true; break; }
+        advance(); skip_stars();
+        if (!check(T_IDENT)) { debug_print("[cc] parse error: expected function name\n"); g_had_error=true; break; }
