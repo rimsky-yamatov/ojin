@@ -67,3 +67,7 @@ namespace {
         win_present(g_win);
     }
 
+    void navigate() {
+        char host[64] = {0}; u16 port = 80; char path[128] = "/";
+        const char* p = g_addr;
+        int hi = 0; while (*p && *p != ':' && *p != '/' && hi < 63) host[hi++] = *p++;
