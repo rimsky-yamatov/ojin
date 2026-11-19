@@ -451,3 +451,7 @@ void op_cdq() { emit8(0x99); }
 void op_idiv_ecx() { emit8(0xF7); emit8(0xF9); }
 void op_neg_eax() { emit8(0xF7); emit8(0xD8); }
 void op_cmp_eax_ecx() { emit8(0x39); emit8(0xC8); }
+void op_setcc_al(u8 cc) { emit8(0x0F); emit8(cc); emit8(0xC0); }
+void op_movzx_eax_al() { emit8(0x0F); emit8(0xB6); emit8(0xC0); }
+void op_test_eax_eax() { emit8(0x85); emit8(0xC0); }
+u32 op_jz_placeholder() { emit8(0x0F); emit8(0x84); u32 at=g_code_len; emit32(0); return at; }
