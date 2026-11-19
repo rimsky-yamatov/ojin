@@ -338,3 +338,6 @@ u32 parse_ipv4(const char* s) {
     }
     return (parts[0] << 24) | (parts[1] << 16) | (parts[2] << 8) | parts[3];
 }
+void format_ipv4(u32 ip, char* out) {
+    ksnprintf(out, 16, "%d.%d.%d.%d", (ip >> 24) & 0xFF, (ip >> 16) & 0xFF, (ip >> 8) & 0xFF, ip & 0xFF);
+}
