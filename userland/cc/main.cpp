@@ -472,3 +472,10 @@ FuncSym g_funcs[128]; int g_func_count = 0;
 constexpr u32 LOAD_BASE = 0x40000000;
 u32 g_data_base = 0;
 
+int find_local(const char* name) { for (int i=g_local_count-1;i>=0;i--) if (strcmp(g_locals[i].name,name)==0) return i; return -1; }
+u32 find_func(const char* name) { for (int i=0;i<g_func_count;i++) if (strcmp(g_funcs[i].name,name)==0) return g_funcs[i].code_addr; return 0; }
+bool find_runtime_offset(const char* name, u32& offset) {
+    if (!g_want_stdio) return false;
+    for (int i = 0; i < CC_RUNTIME_SYM_COUNT; i++) if (strcmp(CC_RUNTIME_SYMS[i].name, name) == 0) { offset = CC_RUNTIME_SYMS[i].offset; return true; }
+    return false;
+}
