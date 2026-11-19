@@ -25,3 +25,8 @@ static void rt_itoa(int value, char* buf, int base) {
     if (v == 0) tmp[i++] = '0';
     while (v) { int d = (int)(v % (unsigned)base); tmp[i++] = (char)(d < 10 ? '0' + d : 'a' + d - 10); v /= (unsigned)base; }
     int j = 0;
+    if (neg) buf[j++] = '-';
+    while (i > 0) buf[j++] = tmp[--i];
+    buf[j] = 0;
+}
+    // FIXME
