@@ -435,3 +435,6 @@ void op_push_eax() { emit8(0x50); }
 void op_pop_eax() { emit8(0x58); }
 void op_pop_ecx() { emit8(0x59); }
 void op_mov_eax_imm(u32 v) { emit8(0xB8); emit32(v); }
+void op_mov_ebp_esp() { emit8(0x89); emit8(0xE5); }
+void op_push_ebp() { emit8(0x55); }
+void op_pop_ebp() { emit8(0x5D); }
