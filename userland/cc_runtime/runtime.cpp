@@ -38,3 +38,6 @@ void printf(const char* fmt, ...) {
     va_list args; va_start(args, fmt);
     for (const char* p = fmt; *p && pos < sizeof(out) - 1; p++) {
         if (*p != '%') { out[pos++] = *p; continue; }
+        p++;
+        if (!*p) break;
+        char numbuf[32];
