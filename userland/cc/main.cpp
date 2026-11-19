@@ -431,3 +431,7 @@ void emit8(u8 b) { if (g_code_len < CODE_CAP) g_code[g_code_len++] = b; }
 void emit32(u32 v) { emit8((u8)v); emit8((u8)(v>>8)); emit8((u8)(v>>16)); emit8((u8)(v>>24)); }
 void patch32(u32 at, u32 v) { g_code[at]=(u8)v; g_code[at+1]=(u8)(v>>8); g_code[at+2]=(u8)(v>>16); g_code[at+3]=(u8)(v>>24); }
 
+void op_push_eax() { emit8(0x50); }
+void op_pop_eax() { emit8(0x58); }
+void op_pop_ecx() { emit8(0x59); }
+void op_mov_eax_imm(u32 v) { emit8(0xB8); emit32(v); }
