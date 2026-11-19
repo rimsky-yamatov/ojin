@@ -461,3 +461,6 @@ void op_mov_eax_ind_eax() { emit8(0x8B); emit8(0x00); }
 void op_mov_ind_eax_ecx() { emit8(0x89); emit8(0x08); }
 void op_int80() { emit8(0xCD); emit8(0x80); }
 void op_mov_ebx_eax() { emit8(0x89); emit8(0xC3); }
+void op_mov_ecx_eax() { emit8(0x89); emit8(0xC1); }
+void op_mov_eax_ecx() { emit8(0x89); emit8(0xC8); }
+void op_shl_eax_imm(u8 n) { emit8(0xC1); emit8(0xE0); emit8(n); }
