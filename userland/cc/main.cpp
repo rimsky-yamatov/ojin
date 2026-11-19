@@ -448,3 +448,6 @@ void op_add_eax_ecx() { emit8(0x01); emit8(0xC8); }
 void op_sub_eax_ecx() { emit8(0x29); emit8(0xC8); }
 void op_imul_eax_ecx() { emit8(0x0F); emit8(0xAF); emit8(0xC1); }
 void op_cdq() { emit8(0x99); }
+void op_idiv_ecx() { emit8(0xF7); emit8(0xF9); }
+void op_neg_eax() { emit8(0xF7); emit8(0xD8); }
+void op_cmp_eax_ecx() { emit8(0x39); emit8(0xC8); }
