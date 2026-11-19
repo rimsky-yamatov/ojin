@@ -458,3 +458,6 @@ u32 op_jz_placeholder() { emit8(0x0F); emit8(0x84); u32 at=g_code_len; emit32(0)
 u32 op_jmp_placeholder() { emit8(0xE9); u32 at=g_code_len; emit32(0); return at; }
 u32 op_call_placeholder() { emit8(0xE8); u32 at=g_code_len; emit32(0); return at; }
 void op_mov_eax_ind_eax() { emit8(0x8B); emit8(0x00); }
+void op_mov_ind_eax_ecx() { emit8(0x89); emit8(0x08); }
+void op_int80() { emit8(0xCD); emit8(0x80); }
+void op_mov_ebx_eax() { emit8(0x89); emit8(0xC3); }
