@@ -66,3 +66,4 @@ namespace {
         for (int i = 0; i < g_line_count && y < WIN_H - LINE_H; i++) { win_draw_text(g_win, PAD, y, g_lines[i], rgb(210,210,205)); y += LINE_H; }
         win_present(g_win);
     }
+
