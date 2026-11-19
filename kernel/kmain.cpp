@@ -172,3 +172,7 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "    strcat(buf, \", \");\n"
             "    strcat(buf, \"Ojin!\");\n"
             "    printf(\"strcpy/strcat: %s (len=%d)\\n\", buf, strlen(buf));\n"
+            "    if (strcmp(buf, \"Hello, Ojin!\") == 0) printf(\"strcmp: PASS\\n\");\n"
+            "    else printf(\"strcmp: FAIL\\n\");\n"
+            "    int n = atoi(\"12345\");\n"
+            "    printf(\"atoi(\\\"12345\\\") = %d\\n\", n);\n"
