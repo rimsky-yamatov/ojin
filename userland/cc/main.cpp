@@ -479,3 +479,4 @@ bool find_runtime_offset(const char* name, u32& offset) {
     for (int i = 0; i < CC_RUNTIME_SYM_COUNT; i++) if (strcmp(CC_RUNTIME_SYMS[i].name, name) == 0) { offset = CC_RUNTIME_SYMS[i].offset; return true; }
     return false;
 }
+
