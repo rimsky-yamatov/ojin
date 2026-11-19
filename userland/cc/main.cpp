@@ -445,3 +445,6 @@ void op_mov_eax_mem_ebp(i32 disp) { emit8(0x8B); emit8(0x85); emit32((u32)disp);
 void op_mov_mem_ebp_eax(i32 disp) { emit8(0x89); emit8(0x85); emit32((u32)disp); }
 void op_lea_eax_mem_ebp(i32 disp) { emit8(0x8D); emit8(0x85); emit32((u32)disp); }
 void op_add_eax_ecx() { emit8(0x01); emit8(0xC8); }
+void op_sub_eax_ecx() { emit8(0x29); emit8(0xC8); }
+void op_imul_eax_ecx() { emit8(0x0F); emit8(0xAF); emit8(0xC1); }
+void op_cdq() { emit8(0x99); }
