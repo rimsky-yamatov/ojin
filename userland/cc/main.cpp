@@ -484,3 +484,7 @@ void gen_expr(int idx);
 void gen_lvalue_addr(int idx) {
     Node& n = g_nodes[idx];
     if (n.type == N_VAR) {
+        int li = find_local(n.name);
+        if (li < 0) { debug_print("[cc] codegen error: unknown variable\n"); g_had_error=true; return; }
+        op_lea_eax_mem_ebp(g_locals[li].offset);
+    } else if (n.type == N_DEREF) {
