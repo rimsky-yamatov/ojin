@@ -422,3 +422,6 @@ int parse_program() {
         g_nodes[fn].a = parse_block();
         g_nodes[prog].list[g_nodes[prog].list_count++] = fn;
     }
+    return prog;
+}
+
