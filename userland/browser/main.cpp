@@ -33,3 +33,5 @@ namespace {
                 if (strncmp(p, "</script>", 9) == 0) { in_script = false; p += 8; }
                 continue;
             }
+            if (*p == '<') {
+                if (strncmp(p, "<script", 7) == 0) in_script = true;
