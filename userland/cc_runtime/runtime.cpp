@@ -30,3 +30,8 @@ static void rt_itoa(int value, char* buf, int base) {
     buf[j] = 0;
 }
 
+// A self-contained printf: formats into a local buffer using a real
+// va_list (this file IS compiled by a real, fully-conformant compiler),
+// then writes the result out via the debug-print syscall (the console).
+void printf(const char* fmt, ...) {
+    char out[1024]; size_t pos = 0;
