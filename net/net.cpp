@@ -348,3 +348,6 @@ i32 http_get(u32 dst_ip, u16 port, const char* path, char* buf, u32 buf_size) {
     char req[512];
     char ipstr[16]; format_ipv4(dst_ip, ipstr);
     int req_len = ksnprintf(req, sizeof(req), "GET %s HTTP/1.0\r\nHost: %s\r\nConnection: close\r\n\r\n", path, ipstr);
+    tcp_send(c, req, (u32)req_len);
+    u32 total = 0;
+    for (;;) {
