@@ -48,3 +48,7 @@ namespace {
                 if (strncmp(p, "&nbsp;", 6) == 0) { out[o++] = ' '; p += 5; continue; }
                 if (strncmp(p, "&quot;", 6) == 0) { out[o++] = '"'; p += 5; continue; }
             }
+            if (*p == '\r') continue;
+            if (*p == '\t') { out[o++] = ' '; continue; }
+            out[o++] = *p;
+        }
