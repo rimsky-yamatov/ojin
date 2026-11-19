@@ -331,3 +331,8 @@ u32 parse_ipv4(const char* s) {
     u32 parts[4] = {0,0,0,0};
     int idx = 0;
     while (*s && idx < 4) {
+        u32 v = 0;
+        while (*s >= '0' && *s <= '9') v = v * 10 + (u32)(*s++ - '0');
+        parts[idx++] = v;
+        if (*s == '.') s++;
+    }
