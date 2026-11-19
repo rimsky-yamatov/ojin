@@ -417,3 +417,4 @@ int parse_program() {
                 if (check(T_COMMA)) { advance(); continue; }
                 break;
             }
+        }
