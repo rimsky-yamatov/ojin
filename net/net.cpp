@@ -336,3 +336,5 @@ u32 parse_ipv4(const char* s) {
         parts[idx++] = v;
         if (*s == '.') s++;
     }
+    return (parts[0] << 24) | (parts[1] << 16) | (parts[2] << 8) | parts[3];
+}
