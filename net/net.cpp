@@ -359,3 +359,5 @@ i32 http_get(u32 dst_ip, u16 port, const char* path, char* buf, u32 buf_size) {
     tcp_close(c);
     return (i32)total;
 }
+
+}
