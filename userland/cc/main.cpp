@@ -412,3 +412,8 @@ int parse_program() {
                 if (check(T_KW_VOID) && g_nodes[fn].list_count==0) { advance(); break; }
                 if (!check_type()) { debug_print("[cc] parse error: expected param type\n"); g_had_error=true; break; }
                 advance(); skip_stars();
+                int p=new_node(N_VAR); strcpy(g_nodes[p].name, advance().text);
+                g_nodes[fn].list[g_nodes[fn].list_count++]=p;
+                if (check(T_COMMA)) { advance(); continue; }
+                break;
+            }
