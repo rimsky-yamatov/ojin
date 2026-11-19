@@ -58,3 +58,6 @@ namespace {
     void redraw() {
         win_clear(g_win, rgb(24,26,32));
         win_draw_rect(g_win, 0, 0, WIN_W, 30, rgb(42,46,58));
+        char abuf[136]; ksnprintf(abuf, sizeof(abuf), "%s%s_", g_addr, g_editing_addr ? "" : " ");
+        win_draw_rect(g_win, PAD, 5, WIN_W - PAD*2, 20, g_editing_addr ? rgb(20,22,28) : rgb(30,33,42));
+        win_draw_text(g_win, PAD+4, 8, abuf, rgb(220,230,220));
