@@ -18,3 +18,6 @@ static inline uint32_t ojin_sc(uint32_t num, uint32_t a1 = 0, uint32_t a2 = 0, u
     return ret;
 }
 
+static size_t rt_strlen(const char* s) { size_t n = 0; while (s[n]) n++; return n; }
+static void rt_itoa(int value, char* buf, int base) {
+    unsigned int v; int neg = 0; char tmp[32]; int i = 0;
