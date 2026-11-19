@@ -418,3 +418,7 @@ int parse_program() {
                 break;
             }
         }
+        expect(T_RPAREN, ")");
+        g_nodes[fn].a = parse_block();
+        g_nodes[prog].list[g_nodes[prog].list_count++] = fn;
+    }
