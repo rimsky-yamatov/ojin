@@ -55,3 +55,6 @@ namespace {
         out[o] = 0;
     }
 
+    void redraw() {
+        win_clear(g_win, rgb(24,26,32));
+        win_draw_rect(g_win, 0, 0, WIN_W, 30, rgb(42,46,58));
