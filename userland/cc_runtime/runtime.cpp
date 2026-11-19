@@ -5,3 +5,7 @@
 // resulting machine code as a flat blob and splices it into the front of
 // every compiled program's code section, then calls into it directly by
 // address. See tools/build_cc_runtime.sh.
+#include "../shared/syscall_defs.h"
+#include <stdarg.h>
+#include <stddef.h>
+#include <stdint.h>
