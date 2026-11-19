@@ -412,4 +412,3 @@ int parse_program() {
                 if (check(T_KW_VOID) && g_nodes[fn].list_count==0) { advance(); break; }
                 if (!check_type()) { debug_print("[cc] parse error: expected param type\n"); g_had_error=true; break; }
                 advance(); skip_stars();
-    // XXX not done yet
