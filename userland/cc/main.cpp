@@ -488,3 +488,7 @@ void gen_lvalue_addr(int idx) {
         if (li < 0) { debug_print("[cc] codegen error: unknown variable\n"); g_had_error=true; return; }
         op_lea_eax_mem_ebp(g_locals[li].offset);
     } else if (n.type == N_DEREF) {
+        gen_expr(n.a);
+    } else if (n.type == N_INDEX) {
+        gen_expr(n.b); op_shl_eax_imm(2); op_push_eax();
+    // TODO: finish this
