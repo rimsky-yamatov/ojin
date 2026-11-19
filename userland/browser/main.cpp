@@ -61,3 +61,8 @@ namespace {
         char abuf[136]; ksnprintf(abuf, sizeof(abuf), "%s%s_", g_addr, g_editing_addr ? "" : " ");
         win_draw_rect(g_win, PAD, 5, WIN_W - PAD*2, 20, g_editing_addr ? rgb(20,22,28) : rgb(30,33,42));
         win_draw_text(g_win, PAD+4, 8, abuf, rgb(220,230,220));
+        win_draw_text(g_win, PAD, 34, g_status, rgb(150,170,220));
+        int y = 52;
+        for (int i = 0; i < g_line_count && y < WIN_H - LINE_H; i++) { win_draw_text(g_win, PAD, y, g_lines[i], rgb(210,210,205)); y += LINE_H; }
+        win_present(g_win);
+    }
