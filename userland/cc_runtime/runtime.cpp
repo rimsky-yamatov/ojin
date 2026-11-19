@@ -41,3 +41,7 @@ void printf(const char* fmt, ...) {
         p++;
         if (!*p) break;
         char numbuf[32];
+        switch (*p) {
+            case 'd': case 'i': { int v = va_arg(args, int); rt_itoa(v, numbuf, 10); for (char* q = numbuf; *q && pos < sizeof(out)-1; q++) out[pos++] = *q; break; }
+            case 'u': { unsigned v = va_arg(args, unsigned); rt_itoa((int)v, numbuf, 10); for (char* q = numbuf; *q && pos < sizeof(out)-1; q++) out[pos++] = *q; break; }
+            case 'x': { unsigned v = va_arg(args, unsigned); rt_itoa((int)v, numbuf, 16); for (char* q = numbuf; *q && pos < sizeof(out)-1; q++) out[pos++] = *q; break; }
