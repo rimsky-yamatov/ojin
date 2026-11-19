@@ -408,3 +408,8 @@ int parse_program() {
         int fn = new_node(N_FUNC); strcpy(g_nodes[fn].name, advance().text);
         expect(T_LPAREN, "(");
         if (!check(T_RPAREN)) {
+            for (;;) {
+                if (check(T_KW_VOID) && g_nodes[fn].list_count==0) { advance(); break; }
+                if (!check_type()) { debug_print("[cc] parse error: expected param type\n"); g_had_error=true; break; }
+                advance(); skip_stars();
+    // XXX not done yet
