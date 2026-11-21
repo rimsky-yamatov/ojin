@@ -491,3 +491,6 @@ void gen_lvalue_addr(int idx) {
         gen_expr(n.a);
     } else if (n.type == N_INDEX) {
         gen_expr(n.b); op_shl_eax_imm(2); op_push_eax();
+        // The base's VALUE is what indexing is relative to -- for a true
+        // fixed array that value IS its own address (gen_expr already
+        // returns that via LEA for is_array locals); for a pointer
