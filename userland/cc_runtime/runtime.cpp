@@ -45,3 +45,8 @@ void printf(const char* fmt, ...) {
             case 'd': case 'i': { int v = va_arg(args, int); rt_itoa(v, numbuf, 10); for (char* q = numbuf; *q && pos < sizeof(out)-1; q++) out[pos++] = *q; break; }
             case 'u': { unsigned v = va_arg(args, unsigned); rt_itoa((int)v, numbuf, 10); for (char* q = numbuf; *q && pos < sizeof(out)-1; q++) out[pos++] = *q; break; }
             case 'x': { unsigned v = va_arg(args, unsigned); rt_itoa((int)v, numbuf, 16); for (char* q = numbuf; *q && pos < sizeof(out)-1; q++) out[pos++] = *q; break; }
+            case 'c': { char c = (char)va_arg(args, int); out[pos++] = c; break; }
+            case 's': { const char* s = va_arg(args, const char*); if (!s) s = "(null)"; for (const char* q = s; *q && pos < sizeof(out)-1; q++) out[pos++] = *q; break; }
+            case '%': out[pos++] = '%'; break;
+            default: out[pos++] = '%'; if (pos < sizeof(out)-1) out[pos++] = *p;
+        }
