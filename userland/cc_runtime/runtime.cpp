@@ -50,3 +50,4 @@ void printf(const char* fmt, ...) {
             case '%': out[pos++] = '%'; break;
             default: out[pos++] = '%'; if (pos < sizeof(out)-1) out[pos++] = *p;
         }
+    }
