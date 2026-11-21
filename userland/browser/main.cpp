@@ -71,3 +71,7 @@ namespace {
         char host[64] = {0}; u16 port = 80; char path[128] = "/";
         const char* p = g_addr;
         int hi = 0; while (*p && *p != ':' && *p != '/' && hi < 63) host[hi++] = *p++;
+        host[hi] = 0;
+        if (*p == ':') { p++; port = 0; while (*p >= '0' && *p <= '9') port = (u16)(port * 10 + (*p++ - '0')); }
+        if (*p == '/') { strncpy(path, p, sizeof(path) - 1); } else strcpy(path, "/");
+        ksnprintf(g_status, sizeof(g_status), "Connecting to %s:%d ...", host, port);
