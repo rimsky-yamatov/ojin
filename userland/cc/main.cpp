@@ -498,3 +498,6 @@ void gen_lvalue_addr(int idx) {
         // returns that via MOV). Either way gen_expr is the right call
         // here, not gen_lvalue_addr (which would wrongly hand back the
         // pointer VARIABLE's own slot address instead of what it points to).
+        gen_expr(n.a); op_pop_ecx(); op_add_eax_ecx();
+    } else { debug_print("[cc] codegen error: not an lvalue\n"); g_had_error=true; }
+}
