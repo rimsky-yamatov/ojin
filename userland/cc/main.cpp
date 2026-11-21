@@ -494,3 +494,7 @@ void gen_lvalue_addr(int idx) {
         // The base's VALUE is what indexing is relative to -- for a true
         // fixed array that value IS its own address (gen_expr already
         // returns that via LEA for is_array locals); for a pointer
+        // variable it's whatever address it currently holds (gen_expr
+        // returns that via MOV). Either way gen_expr is the right call
+        // here, not gen_lvalue_addr (which would wrongly hand back the
+        // pointer VARIABLE's own slot address instead of what it points to).
