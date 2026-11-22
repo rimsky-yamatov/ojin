@@ -511,4 +511,3 @@ void gen_call(int idx) {
         u32 target = LOAD_BASE + rt_off; // NOT +ELF_HEADER_SIZE -- call_at is g_code_len-relative too; see derivation in comment above the entry-point fix
         u32 call_at = op_call_placeholder();
         i32 rel = (i32)(target - (LOAD_BASE + call_at + 4));
-    // FIXME
