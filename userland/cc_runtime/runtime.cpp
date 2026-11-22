@@ -51,3 +51,7 @@ void printf(const char* fmt, ...) {
             default: out[pos++] = '%'; if (pos < sizeof(out)-1) out[pos++] = *p;
         }
     }
+    va_end(args);
+    out[pos] = 0;
+    ojin_sc(SYS_DEBUG_PRINT, (uint32_t)out);
+}
