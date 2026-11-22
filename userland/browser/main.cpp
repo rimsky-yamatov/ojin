@@ -75,3 +75,6 @@ namespace {
         if (*p == ':') { p++; port = 0; while (*p >= '0' && *p <= '9') port = (u16)(port * 10 + (*p++ - '0')); }
         if (*p == '/') { strncpy(path, p, sizeof(path) - 1); } else strcpy(path, "/");
         ksnprintf(g_status, sizeof(g_status), "Connecting to %s:%d ...", host, port);
+        redraw();
+        i32 n = net_http_get(host, port, path, g_respbuf, sizeof(g_respbuf) - 1);
+        if (n <= 0) { ksnprintf(g_status, sizeof(g_status), "Failed to load %s", g_addr); g_line_count = 0; redraw(); return; }
