@@ -55,3 +55,6 @@ void printf(const char* fmt, ...) {
     out[pos] = 0;
     ojin_sc(SYS_DEBUG_PRINT, (uint32_t)out);
 }
+void putchar(int c) { char buf[2] = { (char)c, 0 }; ojin_sc(SYS_DEBUG_PRINT, (uint32_t)buf); }
+void puts(const char* s) {
+    ojin_sc(SYS_DEBUG_PRINT, (uint32_t)s);
