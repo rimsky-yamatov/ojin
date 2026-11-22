@@ -515,3 +515,5 @@ void gen_call(int idx) {
         if (n.list_count > 0) op_add_esp_imm((u32)(n.list_count * 4));
         return;
     }
+    for (int i=n.list_count-1;i>=0;i--) { gen_expr(n.list[i]); op_push_eax(); }
+    u32 target = find_func(n.name);
