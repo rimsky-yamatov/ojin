@@ -27,3 +27,8 @@ echo "############ AP trampoline ############"
 echo "############ kernel ############"
 rm -rf build/obj build/kernel.elf
 ./build.sh
+
+echo "############ final link ############"
+g++ -m32 -ffreestanding -nostdlib -static -T linker/kernel.ld -o build/kernel.elf \
+    build/obj/*.o build/initrd_embed.o -lgcc
+grub-file --is-x86-multiboot2 build/kernel.elf && echo "MULTIBOOT2: OK"
