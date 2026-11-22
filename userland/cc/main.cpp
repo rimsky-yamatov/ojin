@@ -507,3 +507,8 @@ void gen_call(int idx) {
     if (strcmp(n.name,"exit")==0) { if (n.list_count==1) gen_expr(n.list[0]); op_mov_eax_imm(SYS_EXIT); op_int80(); return; }
     u32 rt_off;
     if (find_runtime_offset(n.name, rt_off)) {
+        for (int i=n.list_count-1;i>=0;i--) { gen_expr(n.list[i]); op_push_eax(); }
+        u32 target = LOAD_BASE + rt_off; // NOT +ELF_HEADER_SIZE -- call_at is g_code_len-relative too; see derivation in comment above the entry-point fix
+        u32 call_at = op_call_placeholder();
+        i32 rel = (i32)(target - (LOAD_BASE + call_at + 4));
+    // FIXME
