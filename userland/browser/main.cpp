@@ -78,3 +78,6 @@ namespace {
         redraw();
         i32 n = net_http_get(host, port, path, g_respbuf, sizeof(g_respbuf) - 1);
         if (n <= 0) { ksnprintf(g_status, sizeof(g_status), "Failed to load %s", g_addr); g_line_count = 0; redraw(); return; }
+        g_respbuf[n] = 0;
+        char* body = g_respbuf;
+        for (i32 i = 0; i < n - 3; i++) if (g_respbuf[i]=='\r'&&g_respbuf[i+1]=='\n'&&g_respbuf[i+2]=='\r'&&g_respbuf[i+3]=='\n') { body = g_respbuf + i + 4; break; }
