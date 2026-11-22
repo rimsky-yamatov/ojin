@@ -501,3 +501,6 @@ void gen_lvalue_addr(int idx) {
         gen_expr(n.a); op_pop_ecx(); op_add_eax_ecx();
     } else { debug_print("[cc] codegen error: not an lvalue\n"); g_had_error=true; }
 }
+void gen_call(int idx) {
+    Node& n = g_nodes[idx];
+    if (strcmp(n.name,"print")==0 && n.list_count==1) { gen_expr(n.list[0]); op_mov_ebx_eax(); op_mov_eax_imm(SYS_DEBUG_PRINT); op_int80(); return; }
