@@ -81,3 +81,9 @@ namespace {
         g_respbuf[n] = 0;
         char* body = g_respbuf;
         for (i32 i = 0; i < n - 3; i++) if (g_respbuf[i]=='\r'&&g_respbuf[i+1]=='\n'&&g_respbuf[i+2]=='\r'&&g_respbuf[i+3]=='\n') { body = g_respbuf + i + 4; break; }
+        static char text[16384];
+        html_to_text(body, text, sizeof(text));
+        wrap_and_store(text);
+        ksnprintf(g_status, sizeof(g_status), "Loaded %s (%d bytes)", g_addr, n);
+        redraw();
+    }
