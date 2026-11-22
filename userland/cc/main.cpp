@@ -504,3 +504,6 @@ void gen_lvalue_addr(int idx) {
 void gen_call(int idx) {
     Node& n = g_nodes[idx];
     if (strcmp(n.name,"print")==0 && n.list_count==1) { gen_expr(n.list[0]); op_mov_ebx_eax(); op_mov_eax_imm(SYS_DEBUG_PRINT); op_int80(); return; }
+    if (strcmp(n.name,"exit")==0) { if (n.list_count==1) gen_expr(n.list[0]); op_mov_eax_imm(SYS_EXIT); op_int80(); return; }
+    u32 rt_off;
+    if (find_runtime_offset(n.name, rt_off)) {
