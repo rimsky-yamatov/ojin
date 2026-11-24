@@ -87,3 +87,4 @@ namespace {
         ksnprintf(g_status, sizeof(g_status), "Loaded %s (%d bytes)", g_addr, n);
         redraw();
     }
+}
