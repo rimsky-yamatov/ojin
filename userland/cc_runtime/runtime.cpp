@@ -65,3 +65,8 @@ void puts(const char* s) {
 // Tiny FILE abstraction over Ojin's fs syscalls -- "FILE*" here is just the
 // fd (cast through a pointer) plus 1, so nullptr reliably means failure.
 int fopen(const char* path, const char* mode) {
+    int create = (mode && (mode[0] == 'w' || mode[0] == 'a')) ? 1 : 0;
+    int fd = (int)(int32_t)ojin_sc(SYS_FS_OPEN, (uint32_t)path, (uint32_t)create);
+    if (fd < 0) return 0;
+    return fd + 1;
+}
