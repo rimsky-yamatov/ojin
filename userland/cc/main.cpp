@@ -517,3 +517,8 @@ void gen_call(int idx) {
     }
     for (int i=n.list_count-1;i>=0;i--) { gen_expr(n.list[i]); op_push_eax(); }
     u32 target = find_func(n.name);
+    if (target == 0) { debug_print("[cc] codegen error: unknown function\n"); g_had_error=true; }
+    u32 call_at = op_call_placeholder();
+    if (target != 0) { i32 rel = (i32)(target - (LOAD_BASE + call_at + 4)); patch32(call_at, (u32)rel); }
+    if (n.list_count > 0) op_add_esp_imm((u32)(n.list_count * 4));
+}
