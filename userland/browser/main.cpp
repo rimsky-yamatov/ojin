@@ -89,3 +89,9 @@ namespace {
     }
 }
 
+int main() {
+    g_win = win_create(80, 80, WIN_W, WIN_H, "Browser");
+    g_addr_len = (int)strlen(g_addr);
+    redraw();
+    for (;;) {
+        SysEvent ev; bool any = false;
