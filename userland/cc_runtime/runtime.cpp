@@ -72,3 +72,7 @@ int fopen(const char* path, const char* mode) {
 }
 void fclose(int f) { if (f > 0) ojin_sc(SYS_FS_CLOSE, (uint32_t)(f - 1)); }
 int fread(void* buf, int size, int count, int f) {
+    if (f <= 0) return 0;
+    uint32_t n = ojin_sc(SYS_FS_READ, (uint32_t)(f - 1), (uint32_t)buf, (uint32_t)(size * count));
+    return (int)(n / (uint32_t)(size > 0 ? size : 1));
+}
