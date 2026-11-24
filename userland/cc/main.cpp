@@ -534,3 +534,6 @@ void gen_expr(int idx) {
     }
     if (n.type==N_ASSIGN) {
         gen_expr(n.b); op_push_eax();
+        gen_lvalue_addr(n.a);
+        op_pop_ecx();
+        op_mov_ind_eax_ecx();
