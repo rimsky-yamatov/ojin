@@ -527,3 +527,8 @@ void gen_expr(int idx) {
     if (n.type==N_NUM) { op_mov_eax_imm((u32)n.ival); return; }
     if (n.type==N_STR) { op_mov_eax_imm(g_data_base + (u32)n.ival*200); return; }
     if (n.type==N_VAR) {
+        int li = find_local(n.name);
+        if (li < 0) { debug_print("[cc] codegen error: unknown variable\n"); g_had_error=true; return; }
+        if (g_locals[li].is_array) op_lea_eax_mem_ebp(g_locals[li].offset); else op_mov_eax_mem_ebp(g_locals[li].offset);
+        return;
+    }
