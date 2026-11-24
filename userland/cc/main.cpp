@@ -532,3 +532,5 @@ void gen_expr(int idx) {
         if (g_locals[li].is_array) op_lea_eax_mem_ebp(g_locals[li].offset); else op_mov_eax_mem_ebp(g_locals[li].offset);
         return;
     }
+    if (n.type==N_ASSIGN) {
+        gen_expr(n.b); op_push_eax();
