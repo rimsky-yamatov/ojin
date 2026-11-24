@@ -522,3 +522,5 @@ void gen_call(int idx) {
     if (target != 0) { i32 rel = (i32)(target - (LOAD_BASE + call_at + 4)); patch32(call_at, (u32)rel); }
     if (n.list_count > 0) op_add_esp_imm((u32)(n.list_count * 4));
 }
+void gen_expr(int idx) {
+    Node& n = g_nodes[idx];
