@@ -537,3 +537,6 @@ void gen_expr(int idx) {
         gen_lvalue_addr(n.a);
         op_pop_ecx();
         op_mov_ind_eax_ecx();
+        op_mov_eax_ecx();
+        return;
+    }
