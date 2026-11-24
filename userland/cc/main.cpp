@@ -524,3 +524,6 @@ void gen_call(int idx) {
 }
 void gen_expr(int idx) {
     Node& n = g_nodes[idx];
+    if (n.type==N_NUM) { op_mov_eax_imm((u32)n.ival); return; }
+    if (n.type==N_STR) { op_mov_eax_imm(g_data_base + (u32)n.ival*200); return; }
+    if (n.type==N_VAR) {
