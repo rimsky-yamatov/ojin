@@ -95,3 +95,6 @@ int main() {
     redraw();
     for (;;) {
         SysEvent ev; bool any = false;
+        while (win_poll_event(g_win, ev)) {
+            any = true;
+            if (ev.kind == EVT_MOUSE && ev.mouse_left && ev.mouse_y < 30) { g_editing_addr = true; }
