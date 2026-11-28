@@ -540,3 +540,9 @@ void gen_expr(int idx) {
         op_mov_eax_ecx();
         return;
     }
+    if (n.type==N_UNOP) {
+        gen_expr(n.a);
+        if (n.ival=='-') op_neg_eax();
+        else if (n.ival=='!') { op_test_eax_eax(); op_setcc_al(0x94); op_movzx_eax_al(); }
+        return;
+    }
