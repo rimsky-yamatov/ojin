@@ -8,3 +8,6 @@ g++ $CXXFLAGS -c shared/liteclib.cpp -o build/cc_runtime_obj/liteclib.o
 ld -m elf_i386 -Ttext 0x40000054 --oformat elf32-i386 -o build/cc_runtime.elf build/cc_runtime_obj/runtime.o build/cc_runtime_obj/liteclib.o
 objcopy -O binary -j .text -j .rodata -j .data build/cc_runtime.elf build/cc_runtime.bin
 SIZE=$(stat -c%s build/cc_runtime.bin)
+echo "cc runtime blob: $SIZE bytes"
+python3 - "$SIZE" <<'PYEOF'
+import sys, subprocess
