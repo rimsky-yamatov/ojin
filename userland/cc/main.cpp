@@ -546,3 +546,4 @@ void gen_expr(int idx) {
         else if (n.ival=='!') { op_test_eax_eax(); op_setcc_al(0x94); op_movzx_eax_al(); }
         return;
     }
+    if (n.type==N_DEREF) { gen_expr(n.a); op_mov_eax_ind_eax(); return; }
