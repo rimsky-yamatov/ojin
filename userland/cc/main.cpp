@@ -550,3 +550,7 @@ void gen_expr(int idx) {
     if (n.type==N_ADDR) { gen_lvalue_addr(n.a); return; }
     if (n.type==N_INDEX) { gen_lvalue_addr(idx); op_mov_eax_ind_eax(); return; }
     if (n.type==N_CALL) { gen_call(idx); return; }
+    if (n.type==N_BINOP) {
+        if (n.ival=='A') {
+            gen_expr(n.a); op_test_eax_eax(); u32 j1=op_jz_placeholder();
+            gen_expr(n.b); op_test_eax_eax(); u32 j2=op_jz_placeholder();
