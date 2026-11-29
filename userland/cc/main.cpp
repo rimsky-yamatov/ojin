@@ -587,3 +587,5 @@ void gen_expr(int idx) {
         }
         return;
     }
+    debug_print("[cc] codegen error: bad expr node\n"); g_had_error=true;
+}
