@@ -577,3 +577,6 @@ void gen_expr(int idx) {
             case '-': op_sub_eax_ecx(); break;
             case '*': op_imul_eax_ecx(); break;
             case '/': op_cdq(); op_idiv_ecx(); break;
+            case '%': op_cdq(); op_idiv_ecx(); emit8(0x89); emit8(0xD0); break;
+            case 'L': op_cmp_eax_ecx(); op_setcc_al(0x9C); op_movzx_eax_al(); break;
+            case 'G': op_cmp_eax_ecx(); op_setcc_al(0x9F); op_movzx_eax_al(); break;
