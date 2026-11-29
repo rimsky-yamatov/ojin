@@ -14,3 +14,7 @@ import sys, subprocess
 size = int(sys.argv[1])
 with open("build/cc_runtime.bin", "rb") as f:
     data = f.read()
+out_lines = subprocess.check_output(["nm", "build/cc_runtime.elf"]).decode().splitlines()
+syms = {}
+for line in out_lines:
+    parts = line.split()
