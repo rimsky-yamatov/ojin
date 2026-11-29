@@ -18,3 +18,6 @@ out_lines = subprocess.check_output(["nm", "build/cc_runtime.elf"]).decode().spl
 syms = {}
 for line in out_lines:
     parts = line.split()
+    if len(parts) == 3 and parts[1] in ("T", "t"):
+        syms[parts[2]] = int(parts[0], 16)
+base = 0x40000054
