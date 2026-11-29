@@ -585,3 +585,5 @@ void gen_expr(int idx) {
             case 'E': op_cmp_eax_ecx(); op_setcc_al(0x94); op_movzx_eax_al(); break;
             case 'N': op_cmp_eax_ecx(); op_setcc_al(0x95); op_movzx_eax_al(); break;
         }
+        return;
+    }
