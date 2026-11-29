@@ -11,3 +11,6 @@ SIZE=$(stat -c%s build/cc_runtime.bin)
 echo "cc runtime blob: $SIZE bytes"
 python3 - "$SIZE" <<'PYEOF'
 import sys, subprocess
+size = int(sys.argv[1])
+with open("build/cc_runtime.bin", "rb") as f:
+    data = f.read()
