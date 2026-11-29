@@ -88,3 +88,6 @@ char* fgets(char* buf, int cap, int f) {
         char c;
         uint32_t n = ojin_sc(SYS_FS_READ, (uint32_t)(f - 1), (uint32_t)&c, 1);
         if (n == 0) break;
+        buf[i++] = c;
+        if (c == '\n') break;
+    }
