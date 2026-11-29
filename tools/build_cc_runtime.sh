@@ -21,3 +21,6 @@ for line in out_lines:
     if len(parts) == 3 and parts[1] in ("T", "t"):
         syms[parts[2]] = int(parts[0], 16)
 base = 0x40000054
+names = ["printf", "putchar", "puts", "fopen", "fclose", "fread", "fwrite", "fgets", "fputs",
+         "malloc", "free", "atoi", "abs",
+         "strlen", "strcmp", "strncmp", "strcpy", "strncpy", "strcat", "strchr", "strrchr",
