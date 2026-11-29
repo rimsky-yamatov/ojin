@@ -81,3 +81,7 @@ int fwrite(const void* buf, int size, int count, int f) {
     uint32_t n = ojin_sc(SYS_FS_WRITE, (uint32_t)(f - 1), (uint32_t)buf, (uint32_t)(size * count));
     return (int)(n / (uint32_t)(size > 0 ? size : 1));
 }
+char* fgets(char* buf, int cap, int f) {
+    if (f <= 0 || cap <= 0) return 0;
+    int i = 0;
+    while (i < cap - 1) {
