@@ -559,3 +559,4 @@ void gen_expr(int idx) {
             op_mov_eax_imm(0); patch32(j3,g_code_len-j3-4);
             return;
         }
+        if (n.ival=='O') {
