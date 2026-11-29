@@ -554,3 +554,8 @@ void gen_expr(int idx) {
         if (n.ival=='A') {
             gen_expr(n.a); op_test_eax_eax(); u32 j1=op_jz_placeholder();
             gen_expr(n.b); op_test_eax_eax(); u32 j2=op_jz_placeholder();
+            op_mov_eax_imm(1); u32 j3=op_jmp_placeholder();
+            patch32(j1,g_code_len-j1-4); patch32(j2,g_code_len-j2-4);
+            op_mov_eax_imm(0); patch32(j3,g_code_len-j3-4);
+            return;
+        }
