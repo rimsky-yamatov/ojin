@@ -560,3 +560,7 @@ void gen_expr(int idx) {
             return;
         }
         if (n.ival=='O') {
+            gen_expr(n.a); op_test_eax_eax(); u32 j1=op_jz_placeholder();
+            op_mov_eax_imm(1); u32 j2=op_jmp_placeholder();
+            patch32(j1,g_code_len-j1-4);
+            gen_expr(n.b); op_test_eax_eax(); u32 j3=op_jz_placeholder();
