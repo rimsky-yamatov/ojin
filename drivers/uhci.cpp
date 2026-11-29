@@ -11,3 +11,7 @@ namespace {
     constexpr u16 CMD_RS = 1 << 0, CMD_HCRESET = 1 << 1, CMD_GRESET = 1 << 2;
     constexpr u16 PORTSC_CCS = 1 << 0, PORTSC_CSC = 1 << 1, PORTSC_PE = 1 << 2, PORTSC_LSDA = 1 << 8, PORTSC_PR = 1 << 9;
 
+    u16 g_io_base = 0;
+    bool g_present = false;
+    u32* g_frame_list = nullptr;
+
