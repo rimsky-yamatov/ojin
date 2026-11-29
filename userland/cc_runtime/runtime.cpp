@@ -91,3 +91,6 @@ char* fgets(char* buf, int cap, int f) {
         buf[i++] = c;
         if (c == '\n') break;
     }
+    buf[i] = 0;
+    return i > 0 ? buf : 0;
+}
