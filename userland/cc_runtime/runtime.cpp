@@ -78,3 +78,6 @@ int fread(void* buf, int size, int count, int f) {
 }
 int fwrite(const void* buf, int size, int count, int f) {
     if (f <= 0) return 0;
+    uint32_t n = ojin_sc(SYS_FS_WRITE, (uint32_t)(f - 1), (uint32_t)buf, (uint32_t)(size * count));
+    return (int)(n / (uint32_t)(size > 0 ? size : 1));
+}
