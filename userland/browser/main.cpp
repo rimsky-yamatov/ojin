@@ -103,3 +103,4 @@ int main() {
                 else if (ev.key_special == OJIN_KEY_BACKSPACE) { if (g_addr_len > 0) g_addr[--g_addr_len] = 0; }
                 else if (ev.key_ascii >= 32 && ev.key_ascii < 127 && g_addr_len < (int)sizeof(g_addr) - 1) { g_addr[g_addr_len++] = ev.key_ascii; g_addr[g_addr_len] = 0; }
             }
+        }
