@@ -5,3 +5,8 @@
 #include "ojin/serial.h"
 #include "liteclib.h"
 
+namespace {
+    constexpr u16 REG_CMD = 0x00, REG_STS = 0x02, REG_INTR = 0x04, REG_FRNUM = 0x06,
+                   REG_FRBASEADD = 0x08, REG_SOFMOD = 0x0C, REG_PORTSC1 = 0x10, REG_PORTSC2 = 0x12;
+    constexpr u16 CMD_RS = 1 << 0, CMD_HCRESET = 1 << 1, CMD_GRESET = 1 << 2;
+    constexpr u16 PORTSC_CCS = 1 << 0, PORTSC_CSC = 1 << 1, PORTSC_PE = 1 << 2, PORTSC_LSDA = 1 << 8, PORTSC_PR = 1 << 9;
