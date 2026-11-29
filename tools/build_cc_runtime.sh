@@ -24,3 +24,6 @@ base = 0x40000054
 names = ["printf", "putchar", "puts", "fopen", "fclose", "fread", "fwrite", "fgets", "fputs",
          "malloc", "free", "atoi", "abs",
          "strlen", "strcmp", "strncmp", "strcpy", "strncpy", "strcat", "strchr", "strrchr",
+         "memcpy", "memset", "memmove", "memcmp"]
+missing = [n for n in names if n not in syms]
+if missing:
