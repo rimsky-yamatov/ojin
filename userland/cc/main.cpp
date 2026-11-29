@@ -574,3 +574,6 @@ void gen_expr(int idx) {
         gen_expr(n.b); op_mov_ecx_eax(); op_pop_eax();
         switch (n.ival) {
             case '+': op_add_eax_ecx(); break;
+            case '-': op_sub_eax_ecx(); break;
+            case '*': op_imul_eax_ecx(); break;
+            case '/': op_cdq(); op_idiv_ecx(); break;
