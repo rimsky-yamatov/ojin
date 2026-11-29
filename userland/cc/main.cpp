@@ -570,3 +570,7 @@ void gen_expr(int idx) {
             patch32(j2,g_code_len-j2-4); patch32(j4,g_code_len-j4-4);
             return;
         }
+        gen_expr(n.a); op_push_eax();
+        gen_expr(n.b); op_mov_ecx_eax(); op_pop_eax();
+        switch (n.ival) {
+            case '+': op_add_eax_ecx(); break;
