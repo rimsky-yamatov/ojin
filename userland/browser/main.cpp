@@ -98,3 +98,8 @@ int main() {
         while (win_poll_event(g_win, ev)) {
             any = true;
             if (ev.kind == EVT_MOUSE && ev.mouse_left && ev.mouse_y < 30) { g_editing_addr = true; }
+            else if (ev.kind == EVT_KEY && ev.key_pressed && g_editing_addr) {
+                if (ev.key_special == OJIN_KEY_ENTER) { g_editing_addr = false; navigate(); }
+                else if (ev.key_special == OJIN_KEY_BACKSPACE) { if (g_addr_len > 0) g_addr[--g_addr_len] = 0; }
+                else if (ev.key_ascii >= 32 && ev.key_ascii < 127 && g_addr_len < (int)sizeof(g_addr) - 1) { g_addr[g_addr_len++] = ev.key_ascii; g_addr[g_addr_len] = 0; }
+            }
