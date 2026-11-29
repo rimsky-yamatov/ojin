@@ -15,3 +15,6 @@ namespace {
     bool g_present = false;
     u32* g_frame_list = nullptr;
 
+    void delay_ms(u32 ms) {
+        u64 start = pit::ticks();
+        u64 target_ticks = (u64)ms * pit::frequency() / 1000;
