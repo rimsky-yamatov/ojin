@@ -182,3 +182,7 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "    while (i < 5) { nums[i] = i * i; i = i + 1; }\n"
             "    i = 0;\n"
             "    while (i < 5) { printf(\"nums[%d] = %d\\n\", i, nums[i]); i = i + 1; }\n"
+            "    char* copy = malloc(20);\n"
+            "    memcpy(copy, buf, 13);\n"
+            "    printf(\"memcpy copy: %s\\n\", copy);\n"
+            "    exit(0);\n"
