@@ -580,3 +580,8 @@ void gen_expr(int idx) {
             case '%': op_cdq(); op_idiv_ecx(); emit8(0x89); emit8(0xD0); break;
             case 'L': op_cmp_eax_ecx(); op_setcc_al(0x9C); op_movzx_eax_al(); break;
             case 'G': op_cmp_eax_ecx(); op_setcc_al(0x9F); op_movzx_eax_al(); break;
+            case 'l': op_cmp_eax_ecx(); op_setcc_al(0x9E); op_movzx_eax_al(); break;
+            case 'g': op_cmp_eax_ecx(); op_setcc_al(0x9D); op_movzx_eax_al(); break;
+            case 'E': op_cmp_eax_ecx(); op_setcc_al(0x94); op_movzx_eax_al(); break;
+            case 'N': op_cmp_eax_ecx(); op_setcc_al(0x95); op_movzx_eax_al(); break;
+        }
