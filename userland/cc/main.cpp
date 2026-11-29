@@ -567,3 +567,6 @@ void gen_expr(int idx) {
             op_mov_eax_imm(1); u32 j4=op_jmp_placeholder();
             patch32(j3,g_code_len-j3-4);
             op_mov_eax_imm(0);
+            patch32(j2,g_code_len-j2-4); patch32(j4,g_code_len-j4-4);
+            return;
+        }
