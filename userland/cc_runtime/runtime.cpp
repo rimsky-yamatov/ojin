@@ -94,3 +94,7 @@ char* fgets(char* buf, int cap, int f) {
     buf[i] = 0;
     return i > 0 ? buf : 0;
 }
+void fputs(const char* s, int f) {
+    if (f <= 0) return;
+    ojin_sc(SYS_FS_WRITE, (uint32_t)(f - 1), (uint32_t)s, (uint32_t)rt_strlen(s));
+}
