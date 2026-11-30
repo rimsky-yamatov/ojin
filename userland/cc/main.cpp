@@ -593,3 +593,7 @@ void gen_stmt(int idx);
 void gen_block(int idx) { Node& n=g_nodes[idx]; for (int i=0;i<n.list_count;i++) gen_stmt(n.list[i]); }
 void gen_stmt(int idx) {
     Node& n = g_nodes[idx];
+    if (n.type==N_BLOCK) { gen_block(idx); return; }
+    if (n.type==N_EXPRSTMT) { gen_expr(n.a); return; }
+    if (n.type==N_RETURN) { if (n.a>=0) gen_expr(n.a); op_mov_ebp_esp(); op_pop_ebp(); op_ret(); return; }
+    if (n.type==N_VARDECL) {
