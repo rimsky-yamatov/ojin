@@ -597,3 +597,6 @@ void gen_stmt(int idx) {
     if (n.type==N_EXPRSTMT) { gen_expr(n.a); return; }
     if (n.type==N_RETURN) { if (n.a>=0) gen_expr(n.a); op_mov_ebp_esp(); op_pop_ebp(); op_ret(); return; }
     if (n.type==N_VARDECL) {
+        if (n.c == 1) {
+            g_next_local_off -= n.ival * 4;
+            g_locals[g_local_count].offset = g_next_local_off;
