@@ -22,3 +22,4 @@ namespace {
         while (pit::ticks() - start < target_ticks) asm volatile("hlt");
     }
 }
+
