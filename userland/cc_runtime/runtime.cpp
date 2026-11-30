@@ -102,3 +102,6 @@ void fputs(const char* s, int f) {
 // ---- stdlib.h: a simple bump allocator (free() is a documented no-op --
 // keeping this genuinely simple was chosen over a free-list to minimize
 // bugs). The arena's own first 4 bytes double as the bump cursor; giving
+// them a non-zero initializer forces the whole array into .data (an
+// all-zero array would land in .bss, which isn't part of the extracted
+// blob -- see build_cc_runtime.sh).
