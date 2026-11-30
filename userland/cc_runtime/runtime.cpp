@@ -98,3 +98,7 @@ void fputs(const char* s, int f) {
     if (f <= 0) return;
     ojin_sc(SYS_FS_WRITE, (uint32_t)(f - 1), (uint32_t)s, (uint32_t)rt_strlen(s));
 }
+
+// ---- stdlib.h: a simple bump allocator (free() is a documented no-op --
+// keeping this genuinely simple was chosen over a free-list to minimize
+// bugs). The arena's own first 4 bytes double as the bump cursor; giving
