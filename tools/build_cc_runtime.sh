@@ -34,3 +34,6 @@ with open("userland/cc/cc_runtime_blob.h", "w") as out:
     out.write(f"constexpr u32 CC_RUNTIME_SIZE = {size};\n")
     out.write("struct CcRuntimeSym { const char* name; u32 offset; };\n")
     out.write(f"constexpr int CC_RUNTIME_SYM_COUNT = {len(names)};\n")
+    out.write("static const CcRuntimeSym CC_RUNTIME_SYMS[] = {\n")
+    for n in names:
+        out.write(f'    {{ "{n}", {syms[n] - base} }},\n')
