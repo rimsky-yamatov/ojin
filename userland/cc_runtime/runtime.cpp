@@ -105,3 +105,6 @@ void fputs(const char* s, int f) {
 // them a non-zero initializer forces the whole array into .data (an
 // all-zero array would land in .bss, which isn't part of the extracted
 // blob -- see build_cc_runtime.sh).
+static uint8_t g_heap_arena[8192] = { 4, 0, 0, 0 };
+void* malloc(unsigned int size) {
+    uint32_t* next = (uint32_t*)g_heap_arena;
