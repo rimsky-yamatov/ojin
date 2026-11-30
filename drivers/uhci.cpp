@@ -18,3 +18,7 @@ namespace {
     void delay_ms(u32 ms) {
         u64 start = pit::ticks();
         u64 target_ticks = (u64)ms * pit::frequency() / 1000;
+        if (target_ticks == 0) target_ticks = 1;
+        while (pit::ticks() - start < target_ticks) asm volatile("hlt");
+    }
+}
