@@ -44,3 +44,6 @@ with open("userland/cc/cc_runtime_blob.h", "w") as out:
         if (i + 1) % 16 == 0: out.write("\n    ")
     out.write("\n};\n")
 print("wrote userland/cc/cc_runtime_blob.h")
+for n in names:
+    print(f"  {n} @ +{syms[n]-base}")
+PYEOF
