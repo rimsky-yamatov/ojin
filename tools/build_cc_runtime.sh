@@ -40,3 +40,7 @@ with open("userland/cc/cc_runtime_blob.h", "w") as out:
     out.write("};\n")
     out.write("static const u8 CC_RUNTIME_BLOB[] = {\n    ")
     for i, b in enumerate(data):
+        out.write(f"0x{b:02x},")
+        if (i + 1) % 16 == 0: out.write("\n    ")
+    out.write("\n};\n")
+print("wrote userland/cc/cc_runtime_blob.h")
