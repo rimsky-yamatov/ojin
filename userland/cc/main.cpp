@@ -589,3 +589,7 @@ void gen_expr(int idx) {
     }
     debug_print("[cc] codegen error: bad expr node\n"); g_had_error=true;
 }
+void gen_stmt(int idx);
+void gen_block(int idx) { Node& n=g_nodes[idx]; for (int i=0;i<n.list_count;i++) gen_stmt(n.list[i]); }
+void gen_stmt(int idx) {
+    Node& n = g_nodes[idx];
