@@ -186,3 +186,8 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
             "    memcpy(copy, buf, 13);\n"
             "    printf(\"memcpy copy: %s\\n\", copy);\n"
             "    exit(0);\n"
+            "}\n";
+        fs::create_file("/home/ojin/libtest.c");
+        int fd = fs::open("/home/ojin/libtest.c", false);
+        if (fd >= 0) { fs::write(fd, lib_test, sizeof(lib_test) - 1); fs::close(fd); }
+    }
