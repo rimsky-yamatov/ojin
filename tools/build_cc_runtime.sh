@@ -37,3 +37,6 @@ with open("userland/cc/cc_runtime_blob.h", "w") as out:
     out.write("static const CcRuntimeSym CC_RUNTIME_SYMS[] = {\n")
     for n in names:
         out.write(f'    {{ "{n}", {syms[n] - base} }},\n')
+    out.write("};\n")
+    out.write("static const u8 CC_RUNTIME_BLOB[] = {\n    ")
+    for i, b in enumerate(data):
