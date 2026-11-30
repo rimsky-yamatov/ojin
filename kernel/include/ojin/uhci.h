@@ -7,3 +7,6 @@
 namespace uhci {
     bool init();
     struct PortStatus { bool connected; bool low_speed; };
+    PortStatus port_status(int port);
+    int port_count();
+}
