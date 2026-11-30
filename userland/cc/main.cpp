@@ -600,3 +600,6 @@ void gen_stmt(int idx) {
         if (n.c == 1) {
             g_next_local_off -= n.ival * 4;
             g_locals[g_local_count].offset = g_next_local_off;
+            strcpy(g_locals[g_local_count].name, n.name);
+            g_locals[g_local_count].is_array = true;
+        } else {
