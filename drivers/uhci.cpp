@@ -23,3 +23,8 @@ namespace {
     }
 }
 
+namespace uhci {
+bool init() {
+    PciDevice dev;
+    if (!pci::find_by_class(0x0C, 0x03, 0x00, dev)) { serial::printf("[ojin] uhci: no controller found\n"); return false; }
+    pci::enable_bus_mastering(dev);
