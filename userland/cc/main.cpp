@@ -612,3 +612,4 @@ void gen_stmt(int idx) {
         g_local_count++;
         return;
     }
+    if (n.type==N_IF) {
