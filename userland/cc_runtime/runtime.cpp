@@ -108,3 +108,9 @@ void fputs(const char* s, int f) {
 static uint8_t g_heap_arena[8192] = { 4, 0, 0, 0 };
 void* malloc(unsigned int size) {
     uint32_t* next = (uint32_t*)g_heap_arena;
+    uint32_t aligned = (size + 7u) & ~7u;
+    if (*next + aligned > sizeof(g_heap_arena)) return 0;
+    void* result = g_heap_arena + *next;
+    *next += aligned;
+    return result;
+}
