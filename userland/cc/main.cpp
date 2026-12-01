@@ -613,3 +613,9 @@ void gen_stmt(int idx) {
         return;
     }
     if (n.type==N_IF) {
+        gen_expr(n.a); op_test_eax_eax(); u32 j1=op_jz_placeholder();
+        gen_stmt(n.b);
+        if (n.c>=0) { u32 j2=op_jmp_placeholder(); patch32(j1,g_code_len-j1-4); gen_stmt(n.c); patch32(j2,g_code_len-j2-4); }
+        else patch32(j1,g_code_len-j1-4);
+        return;
+    }
