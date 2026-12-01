@@ -609,3 +609,6 @@ void gen_stmt(int idx) {
             g_locals[g_local_count].is_array = false;
             if (n.a >= 0) { gen_expr(n.a); op_mov_mem_ebp_eax(g_locals[g_local_count].offset); }
         }
+        g_local_count++;
+        return;
+    }
