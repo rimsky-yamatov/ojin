@@ -114,3 +114,4 @@ void* malloc(unsigned int size) {
     *next += aligned;
     return result;
 }
+void free(void* ptr) { (void)ptr; }
