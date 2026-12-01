@@ -28,3 +28,7 @@ bool init() {
     PciDevice dev;
     if (!pci::find_by_class(0x0C, 0x03, 0x00, dev)) { serial::printf("[ojin] uhci: no controller found\n"); return false; }
     pci::enable_bus_mastering(dev);
+    g_io_base = (u16)(dev.bar[4] & ~0x3u);
+    if (g_io_base == 0) { serial::printf("[ojin] uhci: BAR4 not an I/O BAR\n"); return false; }
+    serial::printf("[ojin] uhci: found at %d:%d.%d io_base=%x\n", dev.bus, dev.slot, dev.func, g_io_base);
+
