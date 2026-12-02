@@ -8,3 +8,6 @@
 
 namespace {
 
+struct __attribute__((packed)) Rsdp {
+    char sig[8]; u8 checksum; char oem_id[6]; u8 revision; u32 rsdt_addr;
+};
