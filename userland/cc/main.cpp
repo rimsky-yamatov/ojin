@@ -620,3 +620,6 @@ void gen_stmt(int idx) {
         return;
     }
     if (n.type==N_WHILE) {
+        u32 loop_start=g_code_len;
+        gen_expr(n.a); op_test_eax_eax(); u32 j1=op_jz_placeholder();
+        gen_stmt(n.b);
