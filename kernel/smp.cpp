@@ -5,3 +5,6 @@
 #include "ojin/serial.h"
 #include "ojin/ap_trampoline_blob.h"
 #include "liteclib.h"
+
+namespace {
+
