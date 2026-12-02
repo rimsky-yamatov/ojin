@@ -115,3 +115,6 @@ void* malloc(unsigned int size) {
     return result;
 }
 void free(void* ptr) { (void)ptr; }
+int atoi(const char* s) {
+    int i = 0, sign = 1, v = 0;
+    while (s[i] == ' ' || s[i] == '\t') i++;
