@@ -619,3 +619,4 @@ void gen_stmt(int idx) {
         else patch32(j1,g_code_len-j1-4);
         return;
     }
+    if (n.type==N_WHILE) {
