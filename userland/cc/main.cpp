@@ -627,3 +627,6 @@ void gen_stmt(int idx) {
         patch32(j1, g_code_len-j1-4);
         return;
     }
+    if (n.type==N_FOR) {
+        if (n.a>=0) gen_expr(n.a);
+        u32 loop_start=g_code_len; u32 j1=0; bool has_cond=(n.b>=0);
