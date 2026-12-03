@@ -623,3 +623,7 @@ void gen_stmt(int idx) {
         u32 loop_start=g_code_len;
         gen_expr(n.a); op_test_eax_eax(); u32 j1=op_jz_placeholder();
         gen_stmt(n.b);
+        u32 jb=op_jmp_placeholder(); patch32(jb, loop_start-jb-4);
+        patch32(j1, g_code_len-j1-4);
+        return;
+    }
