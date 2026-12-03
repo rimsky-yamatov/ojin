@@ -35,3 +35,6 @@ bool init() {
     outw(g_io_base + REG_CMD, CMD_GRESET);
     delay_ms(50);
     outw(g_io_base + REG_CMD, 0);
+
+    outw(g_io_base + REG_CMD, CMD_HCRESET);
+    for (int i = 0; i < 1000; i++) { if (!(inw(g_io_base + REG_CMD) & CMD_HCRESET)) break; delay_ms(1); }
