@@ -630,3 +630,6 @@ void gen_stmt(int idx) {
     if (n.type==N_FOR) {
         if (n.a>=0) gen_expr(n.a);
         u32 loop_start=g_code_len; u32 j1=0; bool has_cond=(n.b>=0);
+        if (has_cond) { gen_expr(n.b); op_test_eax_eax(); j1=op_jz_placeholder(); }
+        gen_stmt(n.d);
+        if (n.c>=0) gen_expr(n.c);
