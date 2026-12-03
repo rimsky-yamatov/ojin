@@ -633,3 +633,8 @@ void gen_stmt(int idx) {
         if (has_cond) { gen_expr(n.b); op_test_eax_eax(); j1=op_jz_placeholder(); }
         gen_stmt(n.d);
         if (n.c>=0) gen_expr(n.c);
+        u32 jb=op_jmp_placeholder(); patch32(jb, loop_start-jb-4);
+        if (has_cond) patch32(j1, g_code_len-j1-4);
+        return;
+    }
+    // TODO: finish this
