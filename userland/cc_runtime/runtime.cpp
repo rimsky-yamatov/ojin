@@ -118,3 +118,7 @@ void free(void* ptr) { (void)ptr; }
 int atoi(const char* s) {
     int i = 0, sign = 1, v = 0;
     while (s[i] == ' ' || s[i] == '\t') i++;
+    if (s[i] == '-') { sign = -1; i++; } else if (s[i] == '+') i++;
+    while (s[i] >= '0' && s[i] <= '9') { v = v * 10 + (s[i] - '0'); i++; }
+    return v * sign;
+}
