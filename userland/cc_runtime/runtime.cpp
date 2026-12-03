@@ -122,3 +122,6 @@ int atoi(const char* s) {
     while (s[i] >= '0' && s[i] <= '9') { v = v * 10 + (s[i] - '0'); i++; }
     return v * sign;
 }
+int abs(int x) { return x < 0 ? -x : x; }
+
+} // extern "C"
