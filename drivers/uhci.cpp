@@ -32,3 +32,6 @@ bool init() {
     if (g_io_base == 0) { serial::printf("[ojin] uhci: BAR4 not an I/O BAR\n"); return false; }
     serial::printf("[ojin] uhci: found at %d:%d.%d io_base=%x\n", dev.bus, dev.slot, dev.func, g_io_base);
 
+    outw(g_io_base + REG_CMD, CMD_GRESET);
+    delay_ms(50);
+    outw(g_io_base + REG_CMD, 0);
