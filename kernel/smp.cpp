@@ -15,3 +15,6 @@ struct __attribute__((packed)) SdtHeader {
     char sig[4]; u32 length; u8 revision; u8 checksum; char oem_id[6];
     char oem_table_id[8]; u32 oem_revision; u32 creator_id; u32 creator_revision;
 };
+
+constexpr u32 LAPIC_PHYS = 0xFEE00000;
+volatile u32* g_lapic = nullptr;
