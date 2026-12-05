@@ -643,3 +643,6 @@ void gen_function(int idx) {
     Node& n = g_nodes[idx];
     for (int i=0;i<g_func_count;i++) if (strcmp(g_funcs[i].name,n.name)==0) { debug_print("[cc] error: duplicate function\n"); g_had_error=true; return; }
     strcpy(g_funcs[g_func_count].name, n.name);
+    g_funcs[g_func_count].code_addr = LOAD_BASE + g_code_len;
+    g_func_count++;
+    op_push_ebp(); op_mov_ebp_esp();
