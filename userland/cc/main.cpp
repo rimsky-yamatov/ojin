@@ -637,3 +637,5 @@ void gen_stmt(int idx) {
         if (has_cond) patch32(j1, g_code_len-j1-4);
         return;
     }
+    debug_print("[cc] codegen error: bad stmt node\n"); g_had_error=true;
+}
