@@ -22,3 +22,9 @@ volatile u32* g_lapic = nullptr;
 u32 lapic_read(u32 reg) { return g_lapic[reg / 4]; }
 void lapic_write(u32 reg, u32 val) { g_lapic[reg / 4] = val; }
 
+bool checksum_ok(const void* data, u32 len) {
+    const u8* p = (const u8*)data;
+    u8 sum = 0;
+    for (u32 i = 0; i < len; i++) sum = (u8)(sum + p[i]);
+    return sum == 0;
+}
