@@ -646,3 +646,7 @@ void gen_function(int idx) {
     g_funcs[g_func_count].code_addr = LOAD_BASE + g_code_len;
     g_func_count++;
     op_push_ebp(); op_mov_ebp_esp();
+    u32 frame_fix = g_code_len;
+    op_sub_esp_imm(0);
+    g_local_count = 0; g_next_local_off = 8;
+    for (int i=0;i<n.list_count;i++) {
