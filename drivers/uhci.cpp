@@ -38,3 +38,8 @@ bool init() {
 
     outw(g_io_base + REG_CMD, CMD_HCRESET);
     for (int i = 0; i < 1000; i++) { if (!(inw(g_io_base + REG_CMD) & CMD_HCRESET)) break; delay_ms(1); }
+
+    u32 frame_list_phys = pmm::alloc_frame();
+    if (!frame_list_phys) { serial::printf("[ojin] uhci: OOM frame list\n"); return false; }
+    g_frame_list = (u32*)frame_list_phys;
+    for (int i = 0; i < 1024; i++) g_frame_list[i] = 1; // terminate bit set -- no transfers scheduled, detection-only
