@@ -639,3 +639,7 @@ void gen_stmt(int idx) {
     }
     debug_print("[cc] codegen error: bad stmt node\n"); g_had_error=true;
 }
+void gen_function(int idx) {
+    Node& n = g_nodes[idx];
+    for (int i=0;i<g_func_count;i++) if (strcmp(g_funcs[i].name,n.name)==0) { debug_print("[cc] error: duplicate function\n"); g_had_error=true; return; }
+    strcpy(g_funcs[g_func_count].name, n.name);
