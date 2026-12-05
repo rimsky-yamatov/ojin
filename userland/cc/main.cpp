@@ -637,4 +637,3 @@ void gen_stmt(int idx) {
         if (has_cond) patch32(j1, g_code_len-j1-4);
         return;
     }
-    // TODO: finish this
