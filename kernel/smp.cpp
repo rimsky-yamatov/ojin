@@ -33,3 +33,4 @@ const Rsdp* find_rsdp() {
     for (u32 addr = 0xE0000; addr < 0x100000; addr += 16) {
         if (memcmp((const void*)addr, "RSD PTR ", 8) == 0 && checksum_ok((const void*)addr, 20)) return (const Rsdp*)addr;
     }
+    u16 ebda_seg = *(volatile u16*)0x40E;
