@@ -43,3 +43,4 @@ bool init() {
     if (!frame_list_phys) { serial::printf("[ojin] uhci: OOM frame list\n"); return false; }
     g_frame_list = (u32*)frame_list_phys;
     for (int i = 0; i < 1024; i++) g_frame_list[i] = 1; // terminate bit set -- no transfers scheduled, detection-only
+
