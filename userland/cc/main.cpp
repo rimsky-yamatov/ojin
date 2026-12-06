@@ -655,3 +655,5 @@ void gen_function(int idx) {
         g_locals[g_local_count].is_array = false;
         g_next_local_off += 4; g_local_count++;
     }
+    g_next_local_off = 0;
+    // FIXME
