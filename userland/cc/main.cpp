@@ -656,4 +656,3 @@ void gen_function(int idx) {
         g_next_local_off += 4; g_local_count++;
     }
     g_next_local_off = 0;
-    // FIXME
