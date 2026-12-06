@@ -5,3 +5,6 @@ ap_trampoline_start:
     cli
     cld
     ljmp $0x0000, $(1f - ap_trampoline_start + 0x8000)
+1:
+    xor %ax, %ax
+    mov %ax, %ds
