@@ -28,3 +28,8 @@ bool checksum_ok(const void* data, u32 len) {
     for (u32 i = 0; i < len; i++) sum = (u8)(sum + p[i]);
     return sum == 0;
 }
+
+const Rsdp* find_rsdp() {
+    for (u32 addr = 0xE0000; addr < 0x100000; addr += 16) {
+        if (memcmp((const void*)addr, "RSD PTR ", 8) == 0 && checksum_ok((const void*)addr, 20)) return (const Rsdp*)addr;
+    }
