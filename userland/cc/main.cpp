@@ -650,3 +650,8 @@ void gen_function(int idx) {
     op_sub_esp_imm(0);
     g_local_count = 0; g_next_local_off = 8;
     for (int i=0;i<n.list_count;i++) {
+        strcpy(g_locals[g_local_count].name, g_nodes[n.list[i]].name);
+        g_locals[g_local_count].offset = g_next_local_off;
+        g_locals[g_local_count].is_array = false;
+        g_next_local_off += 4; g_local_count++;
+    }
