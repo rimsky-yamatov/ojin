@@ -44,3 +44,9 @@ bool init() {
     g_frame_list = (u32*)frame_list_phys;
     for (int i = 0; i < 1024; i++) g_frame_list[i] = 1; // terminate bit set -- no transfers scheduled, detection-only
 
+    outw(g_io_base + REG_FRNUM, 0);
+    outl(g_io_base + REG_FRBASEADD, frame_list_phys);
+    outw(g_io_base + REG_SOFMOD, 64);
+    outw(g_io_base + REG_INTR, 0);
+    outw(g_io_base + REG_STS, 0xFFFF);
+    outw(g_io_base + REG_CMD, CMD_RS);
