@@ -656,3 +656,7 @@ void gen_function(int idx) {
         g_next_local_off += 4; g_local_count++;
     }
     g_next_local_off = 0;
+    gen_stmt(n.a);
+    op_mov_eax_imm(0);
+    op_mov_ebp_esp(); op_pop_ebp(); op_ret();
+    i32 frame_size = -g_next_local_off;
