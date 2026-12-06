@@ -660,3 +660,7 @@ void gen_function(int idx) {
     op_mov_eax_imm(0);
     op_mov_ebp_esp(); op_pop_ebp(); op_ret();
     i32 frame_size = -g_next_local_off;
+    if (frame_size < 0) frame_size = 0;
+    frame_size = (frame_size + 15) & ~15;
+    patch32(frame_fix + 2, (u32)frame_size);
+}
