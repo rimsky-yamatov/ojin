@@ -7,3 +7,6 @@
 // prove it's alive with a heartbeat counter. APs are NOT integrated into
 // the scheduler (that would need a locking retrofit through the PMM, heap,
 // filesystem, and process table) -- they just prove real multicore bring-up
+// works. See smp.cpp for details.
+namespace smp {
+    void init();
