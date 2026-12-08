@@ -51,3 +51,6 @@ u32 g_bsp_apic_id = 0;
 void parse_madt(const SdtHeader* madt) {
     const u8* p = (const u8*)madt + sizeof(SdtHeader) + 8; // skip local_apic_address(4) + flags(4)
     const u8* end = (const u8*)madt + madt->length;
+    while (p < end) {
+        u8 type = p[0], len = p[1];
+        if (len == 0) break;
