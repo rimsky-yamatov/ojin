@@ -39,3 +39,6 @@ const Rsdp* find_rsdp() {
         for (u32 addr = ebda_addr; addr < ebda_addr + 1024; addr += 16) {
             if (memcmp((const void*)addr, "RSD PTR ", 8) == 0 && checksum_ok((const void*)addr, 20)) return (const Rsdp*)addr;
         }
+    }
+    return nullptr;
+}
