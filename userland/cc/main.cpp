@@ -693,3 +693,5 @@ bool write_elf(const char* out_path, u32 entry_addr, u32 total_size) {
     return true;
 }
 
+} // namespace
+
