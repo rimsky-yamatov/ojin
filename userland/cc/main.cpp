@@ -679,3 +679,7 @@ bool write_elf(const char* out_path, u32 entry_addr, u32 total_size) {
     eh.e_ident[4]=1; eh.e_ident[5]=1; eh.e_ident[6]=1;
     eh.e_type=2; eh.e_machine=3; eh.e_version=1; eh.e_entry=entry_addr;
     eh.e_phoff=sizeof(Elf32_Ehdr); eh.e_ehsize=sizeof(Elf32_Ehdr); eh.e_phentsize=sizeof(Elf32_Phdr); eh.e_phnum=1;
+    Elf32_Phdr ph{};
+    ph.p_type=1; ph.p_offset=0; ph.p_vaddr=LOAD_BASE; ph.p_paddr=LOAD_BASE;
+    ph.p_filesz = sizeof(Elf32_Ehdr)+sizeof(Elf32_Phdr)+total_size;
+    ph.p_memsz = ph.p_filesz; ph.p_flags = 7;
