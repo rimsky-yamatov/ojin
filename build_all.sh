@@ -33,3 +33,7 @@ g++ -m32 -ffreestanding -nostdlib -static -T linker/kernel.ld -o build/kernel.el
     build/obj/*.o build/initrd_embed.o -lgcc
 grub-file --is-x86-multiboot2 build/kernel.elf && echo "MULTIBOOT2: OK"
 
+echo "############ iso ############"
+cp build/kernel.elf iso/boot/kernel.elf
+grub-mkrescue -o build/ojin.iso iso 2>&1 | tail -3
+echo "== build_all.sh complete: build/ojin.iso =="
