@@ -63,3 +63,7 @@ void parse_madt(const SdtHeader* madt) {
     }
 }
 
+constexpr u32 MAX_APS = MAX_APIC_IDS - 1;
+volatile u32 g_heartbeats[MAX_APS];
+u32 g_ap_stack_tops[MAX_APS];
+u32 g_started_aps = 0;
