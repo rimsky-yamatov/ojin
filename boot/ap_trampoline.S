@@ -11,3 +11,7 @@ ap_trampoline_start:
 
     lgdt (gdt_ptr_field - ap_trampoline_start + 0x8000)
 
+    mov %cr0, %eax
+    or $1, %eax
+    mov %eax, %cr0
+
