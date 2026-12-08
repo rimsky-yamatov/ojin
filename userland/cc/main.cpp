@@ -664,3 +664,4 @@ void gen_function(int idx) {
     frame_size = (frame_size + 15) & ~15;
     patch32(frame_fix + 2, (u32)frame_size);
 }
+
