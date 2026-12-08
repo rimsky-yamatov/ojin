@@ -43,3 +43,7 @@ const Rsdp* find_rsdp() {
     return nullptr;
 }
 
+constexpr u32 MAX_APIC_IDS = 16;
+u8 g_apic_ids[MAX_APIC_IDS];
+u32 g_apic_id_count = 0;
+u32 g_bsp_apic_id = 0;
