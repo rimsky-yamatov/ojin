@@ -55,3 +55,7 @@ bool init() {
     serial::printf("[ojin] uhci: controller running\n");
     for (int p = 0; p < 2; p++) {
         u16 reg = (p == 0) ? REG_PORTSC1 : REG_PORTSC2;
+        u16 v = inw(g_io_base + reg);
+        outw(g_io_base + reg, (u16)(v | PORTSC_PR));
+        delay_ms(50);
+        v = inw(g_io_base + reg);
