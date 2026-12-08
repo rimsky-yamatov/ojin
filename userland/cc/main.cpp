@@ -713,3 +713,6 @@ int main() {
     fs_close(fd);
     src[total] = 0;
 
+    static char preprocessed[32768];
+    preprocess(src, preprocessed, sizeof(preprocessed));
+
