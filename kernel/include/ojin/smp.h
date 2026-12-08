@@ -10,3 +10,6 @@
 // works. See smp.cpp for details.
 namespace smp {
     void init();
+    u32  cpu_count();
+    u32  heartbeat(u32 cpu_index);
+}
