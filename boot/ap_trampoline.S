@@ -8,3 +8,6 @@ ap_trampoline_start:
 1:
     xor %ax, %ax
     mov %ax, %ds
+
+    lgdt (gdt_ptr_field - ap_trampoline_start + 0x8000)
+
