@@ -704,3 +704,4 @@ int main() {
     u32 n = (u32)(sp - arg);
     memcpy(src_path, arg, n); src_path[n]=0;
     strncpy(out_path, sp+1, sizeof(out_path)-1);
+
