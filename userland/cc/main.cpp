@@ -705,3 +705,7 @@ int main() {
     memcpy(src_path, arg, n); src_path[n]=0;
     strncpy(out_path, sp+1, sizeof(out_path)-1);
 
+    int fd = fs_open(src_path, false);
+    if (fd < 0) { debug_print("[cc] cannot open source file\n"); return 1; }
+    static char src[32768];
+    u32 total=0, got;
