@@ -671,3 +671,9 @@ struct __attribute__((packed)) Elf32_Ehdr {
 };
 struct __attribute__((packed)) Elf32_Phdr { u32 p_type, p_offset, p_vaddr, p_paddr, p_filesz, p_memsz, p_flags, p_align; };
 
+bool write_elf(const char* out_path, u32 entry_addr, u32 total_size) {
+    static u8 file[CODE_CAP + MAX_STRINGS*200 + 4096];
+    u32 pos = 0;
+    Elf32_Ehdr eh{};
+    eh.e_ident[0]=0x7F; eh.e_ident[1]='E'; eh.e_ident[2]='L'; eh.e_ident[3]='F';
+    // XXX not done yet
