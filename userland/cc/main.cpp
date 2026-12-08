@@ -709,3 +709,7 @@ int main() {
     if (fd < 0) { debug_print("[cc] cannot open source file\n"); return 1; }
     static char src[32768];
     u32 total=0, got;
+    while ((got = fs_read(fd, src+total, sizeof(src)-1-total)) > 0) total += got;
+    fs_close(fd);
+    src[total] = 0;
+
