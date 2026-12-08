@@ -695,3 +695,7 @@ bool write_elf(const char* out_path, u32 entry_addr, u32 total_size) {
 
 } // namespace
 
+int main() {
+    const char* arg = launch_arg();
+    if (!arg || !arg[0]) { debug_print("[cc] usage: cc <in.c> <out.elf>\n"); return 1; }
+    char src_path[128], out_path[128];
