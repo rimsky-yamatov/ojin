@@ -689,3 +689,7 @@ bool write_elf(const char* out_path, u32 entry_addr, u32 total_size) {
     for (int i=0;i<g_string_count;i++) { memcpy(file+pos,g_strings[i],200); pos+=200; }
     int fd = fs_open(out_path, true);
     if (fd < 0) return false;
+    fs_write(fd, file, pos); fs_close(fd);
+    return true;
+}
+
