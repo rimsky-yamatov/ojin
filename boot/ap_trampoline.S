@@ -17,3 +17,7 @@ ap_trampoline_start:
 
     ljmp $0x08, $(pmode_entry - ap_trampoline_start + 0x8000)
 
+.align 4
+gdt_ptr_field:
+    .word 0
+    .long 0
