@@ -59,3 +59,5 @@ void parse_madt(const SdtHeader* madt) {
             u32 flags = p[4] | (p[5] << 8) | (p[6] << 16) | (p[7] << 24);
             if ((flags & 1) && g_apic_id_count < MAX_APIC_IDS) g_apic_ids[g_apic_id_count++] = apic_id;
         }
+        p += len;
+    }
