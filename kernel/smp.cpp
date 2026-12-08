@@ -42,3 +42,4 @@ const Rsdp* find_rsdp() {
     }
     return nullptr;
 }
+
