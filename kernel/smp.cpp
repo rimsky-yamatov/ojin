@@ -67,3 +67,8 @@ constexpr u32 MAX_APS = MAX_APIC_IDS - 1;
 volatile u32 g_heartbeats[MAX_APS];
 u32 g_ap_stack_tops[MAX_APS];
 u32 g_started_aps = 0;
+
+extern "C" void ap_entry(u32 cpu_index) {
+    if (cpu_index < MAX_APS) {
+        for (int i = 0; i < 50; i++) { g_heartbeats[cpu_index]++; for (volatile int j = 0; j < 20000; j++) {} }
+    }
