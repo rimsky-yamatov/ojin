@@ -28,3 +28,7 @@ next_stack_index_field:
 stack_array_base_field:
     .long 0
 
+.code32
+pmode_entry:
+    mov $0x10, %ax
+    mov %ax, %ds
