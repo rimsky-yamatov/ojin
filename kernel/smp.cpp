@@ -61,3 +61,5 @@ void parse_madt(const SdtHeader* madt) {
         }
         p += len;
     }
+}
+
