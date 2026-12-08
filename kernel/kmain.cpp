@@ -192,3 +192,6 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
         if (fd >= 0) { fs::write(fd, lib_test, sizeof(lib_test) - 1); fs::close(fd); }
     }
 
+    u32 initrd_size = (u32)(_binary_initrd_bin_end - _binary_initrd_bin_start);
+    initrd::extract_to_fs(_binary_initrd_bin_start, initrd_size);
+
