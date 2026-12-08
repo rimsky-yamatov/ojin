@@ -53,3 +53,9 @@ Requires: gcc-multilib/g++-multilib, grub-pc-bin, xorriso, mtools.
   `<string.h>` / `<stdlib.h>` for a genuine variadic
   `printf`/`putchar`/`puts`, `fopen`/`fclose`/`fread`/`fwrite`/`fgets`/
   `fputs`, `malloc`/`free` (a simple bump allocator — `free` is a
+  documented no-op), `atoi`/`abs`, and `strlen`/`strcmp`/`strncmp`/
+  `strcpy`/`strncpy`/`strcat`/`strchr`/`strrchr`/`memcpy`/`memset`/
+  `memmove`/`memcmp` (the stdio/string/stdlib runtime is compiled
+  separately with a real compiler and spliced into cc's output as
+  machine code — see userland/cc_runtime/)
+- An animated 応神 boot splash
