@@ -21,3 +21,9 @@ ap_trampoline_start:
 gdt_ptr_field:
     .word 0
     .long 0
+entry_point_field:
+    .long 0
+next_stack_index_field:
+    .long 0
+stack_array_base_field:
+    .long 0
