@@ -50,3 +50,4 @@ bool init() {
     outw(g_io_base + REG_INTR, 0);
     outw(g_io_base + REG_STS, 0xFFFF);
     outw(g_io_base + REG_CMD, CMD_RS);
+
