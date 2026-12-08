@@ -67,3 +67,5 @@ bool init() {
         if (v & PORTSC_CCS) serial::printf("[ojin] uhci: port %d - device present (%s speed)\n", p + 1, (v & PORTSC_LSDA) ? "low" : "full");
         else serial::printf("[ojin] uhci: port %d - no device\n", p + 1);
     }
+    return true;
+}
