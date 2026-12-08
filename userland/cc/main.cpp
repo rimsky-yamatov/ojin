@@ -699,3 +699,8 @@ int main() {
     const char* arg = launch_arg();
     if (!arg || !arg[0]) { debug_print("[cc] usage: cc <in.c> <out.elf>\n"); return 1; }
     char src_path[128], out_path[128];
+    const char* sp = strchr(arg, ' ');
+    if (!sp) { debug_print("[cc] usage: cc <in.c> <out.elf>\n"); return 1; }
+    u32 n = (u32)(sp - arg);
+    memcpy(src_path, arg, n); src_path[n]=0;
+    strncpy(out_path, sp+1, sizeof(out_path)-1);
