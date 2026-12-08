@@ -15,3 +15,5 @@ ap_trampoline_start:
     or $1, %eax
     mov %eax, %cr0
 
+    ljmp $0x08, $(pmode_entry - ap_trampoline_start + 0x8000)
+
