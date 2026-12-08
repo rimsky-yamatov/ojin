@@ -27,3 +27,4 @@ next_stack_index_field:
     .long 0
 stack_array_base_field:
     .long 0
+
