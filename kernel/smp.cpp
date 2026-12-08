@@ -54,3 +54,8 @@ void parse_madt(const SdtHeader* madt) {
     while (p < end) {
         u8 type = p[0], len = p[1];
         if (len == 0) break;
+        if (type == 0) { // Processor Local APIC
+            u8 apic_id = p[3];
+            u32 flags = p[4] | (p[5] << 8) | (p[6] << 16) | (p[7] << 24);
+            if ((flags & 1) && g_apic_id_count < MAX_APIC_IDS) g_apic_ids[g_apic_id_count++] = apic_id;
+        }
