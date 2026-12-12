@@ -719,3 +719,7 @@ int main() {
     lex(preprocessed);
     g_pos = 0;
     int prog = parse_program();
+    if (g_had_error) { debug_print("[cc] compilation failed (parse errors)\n"); return 1; }
+    if (g_want_stdio) { memcpy(g_code, CC_RUNTIME_BLOB, CC_RUNTIME_SIZE); g_code_len = CC_RUNTIME_SIZE; }
+    for (int i=0;i<g_nodes[prog].list_count;i++) gen_function(g_nodes[prog].list[i]);
+    if (g_had_error) { debug_print("[cc] compilation failed (codegen errors)\n"); return 1; }
