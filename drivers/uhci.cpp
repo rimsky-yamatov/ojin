@@ -72,3 +72,8 @@ bool init() {
 PortStatus port_status(int port) {
     PortStatus s{false, false};
     if (!g_present || port < 0 || port > 1) return s;
+    u16 v = inw(g_io_base + (port == 0 ? REG_PORTSC1 : REG_PORTSC2));
+    s.connected = v & PORTSC_CCS;
+    s.low_speed = v & PORTSC_LSDA;
+    return s;
+}
