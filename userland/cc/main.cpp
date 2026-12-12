@@ -728,3 +728,4 @@ int main() {
     g_code_len = 0; g_func_count = 0; g_had_error = false;
     if (g_want_stdio) { memcpy(g_code, CC_RUNTIME_BLOB, CC_RUNTIME_SIZE); g_code_len = CC_RUNTIME_SIZE; }
     for (int i=0;i<g_nodes[prog].list_count;i++) gen_function(g_nodes[prog].list[i]);
+
