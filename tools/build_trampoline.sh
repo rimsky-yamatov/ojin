@@ -8,3 +8,6 @@ objcopy -O binary build/ap_trampoline.elf build/ap_trampoline.bin
 SIZE=$(stat -c%s build/ap_trampoline.bin)
 echo "AP trampoline: $SIZE bytes"
 python3 - "$SIZE" <<'PYEOF'
+import sys, subprocess
+size = int(sys.argv[1])
+with open("build/ap_trampoline.bin", "rb") as f:
