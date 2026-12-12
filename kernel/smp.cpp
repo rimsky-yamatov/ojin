@@ -75,3 +75,4 @@ extern "C" void ap_entry(u32 cpu_index) {
     asm volatile("cli");
     for (;;) asm volatile("hlt"); // proven alive; now halt permanently so we stop contending with the BSP for CPU time
 }
+
