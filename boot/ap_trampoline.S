@@ -36,3 +36,4 @@ pmode_entry:
     mov %ax, %fs
     mov %ax, %gs
     mov %ax, %ss
+
