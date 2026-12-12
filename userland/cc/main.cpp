@@ -716,3 +716,6 @@ int main() {
     static char preprocessed[32768];
     preprocess(src, preprocessed, sizeof(preprocessed));
 
+    lex(preprocessed);
+    g_pos = 0;
+    int prog = parse_program();
