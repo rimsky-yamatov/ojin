@@ -69,3 +69,6 @@ bool init() {
     }
     return true;
 }
+PortStatus port_status(int port) {
+    PortStatus s{false, false};
+    if (!g_present || port < 0 || port > 1) return s;
