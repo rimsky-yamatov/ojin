@@ -37,3 +37,9 @@ pmode_entry:
     mov %ax, %gs
     mov %ax, %ss
 
+    mov $1, %eax
+    lock xadd %eax, (next_stack_index_field - ap_trampoline_start + 0x8000)
+    # eax now holds this AP's unique 0-based index; each stack slot is 4
+    # bytes holding that AP's stack-top physical address (filled in by the BSP).
+    mov (stack_array_base_field - ap_trampoline_start + 0x8000), %ebx
+    # TODO
