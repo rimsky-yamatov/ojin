@@ -15,3 +15,6 @@ with open("build/ap_trampoline.bin", "rb") as f:
 syms = {}
 out = subprocess.check_output(["nm", "build/ap_trampoline.elf"]).decode()
 for line in out.splitlines():
+    parts = line.split()
+    if len(parts) == 3:
+        addr, _, name = parts
