@@ -732,3 +732,7 @@ int main() {
     u32 entry = find_func("main");
     if (entry == 0) { debug_print("[cc] error: no main() function\n"); return 1; }
     entry += sizeof(Elf32_Ehdr) + sizeof(Elf32_Phdr); // code_addr is header-relative; e_entry must be absolute
+    u32 total_size = g_code_len + (u32)g_string_count * 200;
+    if (!write_elf(out_path, entry, total_size)) { debug_print("[cc] failed to write output\n"); return 1; }
+    debug_print("[cc] compiled successfully -> ");
+    debug_print(out_path);
