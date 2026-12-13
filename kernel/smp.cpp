@@ -87,3 +87,6 @@ void lapic_send_ipi(u8 apic_id, u32 icr_low) {
 namespace smp {
 void init() {
     const Rsdp* rsdp = find_rsdp();
+    if (!rsdp) { serial::printf("[ojin] smp: no ACPI RSDP found, single-core only\n"); return; }
+    const SdtHeader* rsdt = (const SdtHeader*)(u32)rsdp->rsdt_addr;
+    if (memcmp(rsdt->sig, "RSDT", 4) != 0) { serial::printf("[ojin] smp: RSDT signature mismatch\n"); return; }
