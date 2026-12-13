@@ -84,3 +84,6 @@ void lapic_send_ipi(u8 apic_id, u32 icr_low) {
 
 } // namespace
 
+namespace smp {
+void init() {
+    const Rsdp* rsdp = find_rsdp();
