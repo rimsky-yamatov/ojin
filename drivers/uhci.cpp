@@ -77,3 +77,5 @@ PortStatus port_status(int port) {
     s.low_speed = v & PORTSC_LSDA;
     return s;
 }
+int port_count() { return g_present ? 2 : 0; }
+}
