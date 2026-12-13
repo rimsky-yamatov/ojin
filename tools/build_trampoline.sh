@@ -11,3 +11,7 @@ python3 - "$SIZE" <<'PYEOF'
 import sys, subprocess
 size = int(sys.argv[1])
 with open("build/ap_trampoline.bin", "rb") as f:
+    data = f.read()
+syms = {}
+out = subprocess.check_output(["nm", "build/ap_trampoline.elf"]).decode()
+for line in out.splitlines():
