@@ -81,3 +81,6 @@ void lapic_send_ipi(u8 apic_id, u32 icr_low) {
     lapic_write(0x300, icr_low);
     for (int i = 0; i < 100000; i++) if (!(lapic_read(0x300) & (1 << 12))) break;
 }
+
+} // namespace
+
