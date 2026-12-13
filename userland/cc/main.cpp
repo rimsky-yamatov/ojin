@@ -736,3 +736,6 @@ int main() {
     if (!write_elf(out_path, entry, total_size)) { debug_print("[cc] failed to write output\n"); return 1; }
     debug_print("[cc] compiled successfully -> ");
     debug_print(out_path);
+    debug_print("\n");
+    return 0;
+}
