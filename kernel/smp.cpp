@@ -101,3 +101,7 @@ void init() {
     parse_madt(madt);
     serial::printf("[ojin] smp: found %d logical CPU(s) via ACPI\n", g_apic_id_count);
     if (g_apic_id_count <= 1) return;
+
+    paging::map_page(paging::kernel_address_space(), LAPIC_PHYS, LAPIC_PHYS, paging::PTE_WRITABLE);
+    g_lapic = (volatile u32*)LAPIC_PHYS;
+    g_bsp_apic_id = lapic_read(0x20) >> 24;
