@@ -105,3 +105,4 @@ void init() {
     paging::map_page(paging::kernel_address_space(), LAPIC_PHYS, LAPIC_PHYS, paging::PTE_WRITABLE);
     g_lapic = (volatile u32*)LAPIC_PHYS;
     g_bsp_apic_id = lapic_read(0x20) >> 24;
+
