@@ -50,3 +50,6 @@ pmode_entry:
 .hang:
     hlt
     jmp .hang
+
+.global ap_trampoline_end
+ap_trampoline_end:
