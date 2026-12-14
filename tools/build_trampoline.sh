@@ -25,3 +25,6 @@ with open("kernel/include/ojin/ap_trampoline_blob.h", "w") as out:
     out.write("#pragma once\n#include \"ojin/types.h\"\n")
     out.write(f"constexpr u32 AP_TRAMPOLINE_SIZE = {size};\n")
     out.write(f"constexpr u32 AP_TRAMPOLINE_OFF_GDT_PTR = {syms['gdt_ptr_field'] - base};\n")
+    out.write(f"constexpr u32 AP_TRAMPOLINE_OFF_ENTRY_POINT = {syms['entry_point_field'] - base};\n")
+    out.write(f"constexpr u32 AP_TRAMPOLINE_OFF_NEXT_STACK_INDEX = {syms['next_stack_index_field'] - base};\n")
+    out.write(f"constexpr u32 AP_TRAMPOLINE_OFF_STACK_ARRAY_BASE = {syms['stack_array_base_field'] - base};\n")
