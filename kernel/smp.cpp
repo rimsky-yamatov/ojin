@@ -97,3 +97,7 @@ void init() {
         const SdtHeader* t = (const SdtHeader*)(u32)entries[i];
         if (memcmp(t->sig, "APIC", 4) == 0) { madt = t; break; }
     }
+    if (!madt) { serial::printf("[ojin] smp: no MADT found, single-core only\n"); return; }
+    parse_madt(madt);
+    serial::printf("[ojin] smp: found %d logical CPU(s) via ACPI\n", g_apic_id_count);
+    if (g_apic_id_count <= 1) return;
