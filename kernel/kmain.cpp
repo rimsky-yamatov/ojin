@@ -195,3 +195,7 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     u32 initrd_size = (u32)(_binary_initrd_bin_end - _binary_initrd_bin_start);
     initrd::extract_to_fs(_binary_initrd_bin_start, initrd_size);
 
+    process::init();
+    spawn_from_fs("/bin/terminal.elf", "terminal");
+    spawn_from_fs("/bin/filemanager.elf", "filemanager");
+
