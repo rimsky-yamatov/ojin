@@ -94,3 +94,6 @@ void init() {
     const u32* entries = (const u32*)((const u8*)rsdt + sizeof(SdtHeader));
     const SdtHeader* madt = nullptr;
     for (u32 i = 0; i < entry_count; i++) {
+        const SdtHeader* t = (const SdtHeader*)(u32)entries[i];
+        if (memcmp(t->sig, "APIC", 4) == 0) { madt = t; break; }
+    }
