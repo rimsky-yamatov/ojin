@@ -90,3 +90,8 @@ void init() {
     if (!rsdp) { serial::printf("[ojin] smp: no ACPI RSDP found, single-core only\n"); return; }
     const SdtHeader* rsdt = (const SdtHeader*)(u32)rsdp->rsdt_addr;
     if (memcmp(rsdt->sig, "RSDT", 4) != 0) { serial::printf("[ojin] smp: RSDT signature mismatch\n"); return; }
+    u32 entry_count = (rsdt->length - sizeof(SdtHeader)) / 4;
+    const u32* entries = (const u32*)((const u8*)rsdt + sizeof(SdtHeader));
+    const SdtHeader* madt = nullptr;
+    for (u32 i = 0; i < entry_count; i++) {
+    // XXX not done yet
