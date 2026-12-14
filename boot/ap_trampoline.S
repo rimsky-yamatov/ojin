@@ -45,3 +45,8 @@ pmode_entry:
     mov (%ebx, %eax, 4), %esp
     push %eax
     # ap_entry(u32 cpu_index)
+    mov (entry_point_field - ap_trampoline_start + 0x8000), %ecx
+    call *%ecx
+.hang:
+    hlt
+    jmp .hang
