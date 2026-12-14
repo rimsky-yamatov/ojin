@@ -28,3 +28,7 @@ with open("kernel/include/ojin/ap_trampoline_blob.h", "w") as out:
     out.write(f"constexpr u32 AP_TRAMPOLINE_OFF_ENTRY_POINT = {syms['entry_point_field'] - base};\n")
     out.write(f"constexpr u32 AP_TRAMPOLINE_OFF_NEXT_STACK_INDEX = {syms['next_stack_index_field'] - base};\n")
     out.write(f"constexpr u32 AP_TRAMPOLINE_OFF_STACK_ARRAY_BASE = {syms['stack_array_base_field'] - base};\n")
+    out.write("static const u8 AP_TRAMPOLINE_BLOB[] = {\n    ")
+    for i, b in enumerate(data):
+        out.write(f"0x{b:02x},")
+        if (i + 1) % 16 == 0: out.write("\n    ")
