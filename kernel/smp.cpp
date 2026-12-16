@@ -129,3 +129,8 @@ void init() {
     *(u32*)((u8*)tramp_dst + AP_TRAMPOLINE_OFF_STACK_ARRAY_BASE) = (u32)g_ap_stack_tops;
     memset((void*)g_heartbeats, 0, sizeof(g_heartbeats));
 
+    for (u32 i = 0; i < g_apic_id_count; i++) {
+        u8 id = g_apic_ids[i];
+        if (id == g_bsp_apic_id) continue;
+        lapic_send_ipi(id, 0x4500); // INIT
+    }
