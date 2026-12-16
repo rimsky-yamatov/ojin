@@ -141,3 +141,5 @@ void init() {
             if (id == g_bsp_apic_id) continue;
             lapic_send_ipi(id, 0x4608); // SIPI, vector 0x08 -> physical 0x8000
         }
+        for (volatile u32 i = 0; i < 2000000; i++) {}
+    }
