@@ -199,3 +199,6 @@ extern "C" void kmain(u32 mb_magic, u32 mb_info_addr) {
     spawn_from_fs("/bin/terminal.elf", "terminal");
     spawn_from_fs("/bin/filemanager.elf", "filemanager");
 
+    serial::printf("[ojin] STARTING\n");
+    process::start();
+}
