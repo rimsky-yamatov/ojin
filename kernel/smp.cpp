@@ -143,3 +143,4 @@ void init() {
         }
         for (volatile u32 i = 0; i < 2000000; i++) {}
     }
+
