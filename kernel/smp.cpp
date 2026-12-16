@@ -113,3 +113,8 @@ void init() {
         if (g_apic_ids[i] == g_bsp_apic_id) continue;
         u32 stack_phys = pmm::alloc_frames_contiguous(4); // 16KB stack per AP
         if (!stack_phys) continue;
+        g_ap_stack_tops[ap_idx] = stack_phys + 4 * pmm::FRAME_SIZE;
+        ap_idx++;
+    }
+    num_aps = ap_idx;
+    if (num_aps == 0) { serial::printf("[ojin] smp: no AP stacks allocated\n"); return; }
