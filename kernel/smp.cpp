@@ -137,3 +137,7 @@ void init() {
     for (volatile u32 i = 0; i < 5000000; i++) {}
     for (int rep = 0; rep < 2; rep++) {
         for (u32 i = 0; i < g_apic_id_count; i++) {
+            u8 id = g_apic_ids[i];
+            if (id == g_bsp_apic_id) continue;
+            lapic_send_ipi(id, 0x4608); // SIPI, vector 0x08 -> physical 0x8000
+        }
