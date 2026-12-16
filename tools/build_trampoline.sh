@@ -32,3 +32,6 @@ with open("kernel/include/ojin/ap_trampoline_blob.h", "w") as out:
     for i, b in enumerate(data):
         out.write(f"0x{b:02x},")
         if (i + 1) % 16 == 0: out.write("\n    ")
+    out.write("\n};\n")
+print("wrote kernel/include/ojin/ap_trampoline_blob.h")
+PYEOF
