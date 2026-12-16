@@ -53,3 +53,5 @@ pmode_entry:
 
 .global ap_trampoline_end
 ap_trampoline_end:
+
+.section .note.GNU-stack,"",@progbits
