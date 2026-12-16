@@ -106,3 +106,7 @@ void init() {
     g_lapic = (volatile u32*)LAPIC_PHYS;
     g_bsp_apic_id = lapic_read(0x20) >> 24;
 
+    u32 num_aps = g_apic_id_count - 1; // all entries except the BSP itself
+    if (num_aps > MAX_APS) num_aps = MAX_APS;
+    u32 ap_idx = 0;
+    for (u32 i = 0; i < g_apic_id_count && ap_idx < num_aps; i++) {
