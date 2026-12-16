@@ -150,3 +150,6 @@ void init() {
     g_started_aps = alive;
     serial::printf("[ojin] smp: %d/%d application processor(s) alive (heartbeating)\n", alive, num_aps);
 }
+u32 cpu_count() { return 1 + g_started_aps; }
+u32 heartbeat(u32 cpu_index) { return cpu_index < MAX_APS ? g_heartbeats[cpu_index] : 0; }
+}
