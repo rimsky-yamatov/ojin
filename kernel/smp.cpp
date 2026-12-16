@@ -118,3 +118,4 @@ void init() {
     }
     num_aps = ap_idx;
     if (num_aps == 0) { serial::printf("[ojin] smp: no AP stacks allocated\n"); return; }
+
