@@ -144,3 +144,9 @@ void init() {
         for (volatile u32 i = 0; i < 2000000; i++) {}
     }
 
+    for (volatile u32 i = 0; i < 20000000; i++) {}
+    u32 alive = 0;
+    for (u32 i = 0; i < num_aps; i++) if (g_heartbeats[i] > 0) alive++;
+    g_started_aps = alive;
+    serial::printf("[ojin] smp: %d/%d application processor(s) alive (heartbeating)\n", alive, num_aps);
+}
