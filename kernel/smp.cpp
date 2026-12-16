@@ -119,3 +119,7 @@ void init() {
     num_aps = ap_idx;
     if (num_aps == 0) { serial::printf("[ojin] smp: no AP stacks allocated\n"); return; }
 
+    void* tramp_dst = (void*)0x8000;
+    memcpy(tramp_dst, AP_TRAMPOLINE_BLOB, AP_TRAMPOLINE_SIZE);
+    struct __attribute__((packed)) GdtPtr { u16 limit; u32 base; } gdtr;
+    asm volatile("sgdt %0" : "=m"(gdtr));
