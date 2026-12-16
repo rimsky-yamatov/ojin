@@ -128,3 +128,4 @@ void init() {
     *(u32*)((u8*)tramp_dst + AP_TRAMPOLINE_OFF_NEXT_STACK_INDEX) = 0;
     *(u32*)((u8*)tramp_dst + AP_TRAMPOLINE_OFF_STACK_ARRAY_BASE) = (u32)g_ap_stack_tops;
     memset((void*)g_heartbeats, 0, sizeof(g_heartbeats));
+
