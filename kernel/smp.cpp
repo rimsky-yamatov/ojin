@@ -110,3 +110,6 @@ void init() {
     if (num_aps > MAX_APS) num_aps = MAX_APS;
     u32 ap_idx = 0;
     for (u32 i = 0; i < g_apic_id_count && ap_idx < num_aps; i++) {
+        if (g_apic_ids[i] == g_bsp_apic_id) continue;
+        u32 stack_phys = pmm::alloc_frames_contiguous(4); // 16KB stack per AP
+        if (!stack_phys) continue;
