@@ -123,3 +123,8 @@ void init() {
     memcpy(tramp_dst, AP_TRAMPOLINE_BLOB, AP_TRAMPOLINE_SIZE);
     struct __attribute__((packed)) GdtPtr { u16 limit; u32 base; } gdtr;
     asm volatile("sgdt %0" : "=m"(gdtr));
+    *(GdtPtr*)((u8*)tramp_dst + AP_TRAMPOLINE_OFF_GDT_PTR) = gdtr;
+    *(u32*)((u8*)tramp_dst + AP_TRAMPOLINE_OFF_ENTRY_POINT) = (u32)&ap_entry;
+    *(u32*)((u8*)tramp_dst + AP_TRAMPOLINE_OFF_NEXT_STACK_INDEX) = 0;
+    *(u32*)((u8*)tramp_dst + AP_TRAMPOLINE_OFF_STACK_ARRAY_BASE) = (u32)g_ap_stack_tops;
+    memset((void*)g_heartbeats, 0, sizeof(g_heartbeats));
