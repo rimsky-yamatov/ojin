@@ -16,3 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc-multilib g++-multilib binutils grub-pc-bin grub-common \
+            xorriso mtools file python3
+
