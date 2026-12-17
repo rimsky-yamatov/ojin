@@ -23,3 +23,17 @@ jobs:
             gcc-multilib g++-multilib binutils grub-pc-bin grub-common \
             xorriso mtools file python3
 
+      - name: Build ISO
+        run: |
+          chmod +x build.sh build_all.sh build_userland.sh tools/*.sh
+          ./build_all.sh
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist
+          cp build/ojin.iso dist/ojin.iso
+          cp build/kernel.elf dist/kernel.elf
+          cp build/initrd.bin dist/initrd.bin
+          (cd dist && sha256sum ojin.iso kernel.elf initrd.bin > SHA256SUMS)
+          ls -lh dist
+
