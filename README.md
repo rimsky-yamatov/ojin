@@ -1,5 +1,7 @@
 # Ojin (応神) — a self-made OS
 
+[![build](https://github.com/rimsky-yamatov/ojin/actions/workflows/build.yml/badge.svg)](https://github.com/rimsky-yamatov/ojin/actions/workflows/build.yml)
+
 ## Quick start
 Run the prebuilt ISO in QEMU (or import into VirtualBox/VMware as a CD):
 
