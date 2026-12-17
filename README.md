@@ -25,6 +25,10 @@ Requires: gcc-multilib/g++-multilib, grub-pc-bin, xorriso, mtools.
 
     ./build_all.sh   # produces build/ojin.iso
 
+Every push to `main` is built by GitHub Actions (`.github/workflows/build.yml`);
+the ISO, `kernel.elf` and checksums are attached to each run as artifacts, and
+pushing a `v*` tag publishes them as a GitHub release.
+
 ## What's inside
 - i386 protected-mode kernel in freestanding C++17: GDT/IDT/PIC/PIT,
   physical/virtual memory management (paging), a heap allocator
