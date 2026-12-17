@@ -37,3 +37,11 @@ jobs:
           (cd dist && sha256sum ojin.iso kernel.elf initrd.bin > SHA256SUMS)
           ls -lh dist
 
+      - name: Boot test (QEMU)
+        run: |
+          sudo apt-get install -y --no-install-recommends qemu-system-x86
+          timeout 20 qemu-system-i386 -cdrom dist/ojin.iso -m 128M \
+            -display none -serial file:serial.log -no-reboot || true
+          echo "--- serial output ---"
+          cat serial.log || true
+
